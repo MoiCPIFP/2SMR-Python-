@@ -418,16 +418,42 @@ const side = document.getElementById('side'), menu = document.getElementById('me
 const narrow = window.matchMedia('(max-width:960px)');
 const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch (_) { v = null; } return v; };
 const label = open => { const t = open ? 'Ocultar el menú' : 'Mostrar el menú'; menu.setAttribute('aria-label', t); menu.title = t; menu.setAttribute('aria-expanded', open); };
-const sync = () => label(narrow.matches ? document.body.classList.contains('nav-open') : !document.body.classList.contains('side-hidden'));
-const toggleNav = on => { document.body.classList.toggle('nav-open', on); sync(); };
+const layout = document.querySelector('.layout'), B = document.body;
+/* en la portada el menú queda debajo de la imagen: entonces se abre como panel flotante */
+const offscreen = () => !narrow.matches && layout.getBoundingClientRect().top > innerHeight * .45;
+const sync = () => label(narrow.matches ? B.classList.contains('nav-open')
+  : (B.classList.contains('float-open') || (!offscreen() && !B.classList.contains('side-hidden'))));
+let floatT;
+const floatNav = on => {
+  clearTimeout(floatT);
+  if (on) { B.classList.add('float'); side.offsetWidth; B.classList.add('float-open'); side.scrollTop = 0; }
+  else if (B.classList.contains('float')) { B.classList.remove('float-open'); floatT = setTimeout(() => B.classList.remove('float'), 400); }
+  sync();
+};
+const toggleNav = on => { B.classList.toggle('nav-open', on); if (!on) floatNav(false); sync(); };
 if (store('menu-oculto') === '1') document.body.classList.add('side-hidden');
 sync();
-(narrow.addEventListener ? narrow.addEventListener('change', sync) : narrow.addListener(sync));
+const onNarrow = () => { floatNav(false); sync(); };
+(narrow.addEventListener ? narrow.addEventListener('change', onNarrow) : narrow.addListener(onNarrow));
 menu.addEventListener('click', () => {
-  if (narrow.matches) toggleNav(!document.body.classList.contains('nav-open'));
+  if (narrow.matches) toggleNav(!B.classList.contains('nav-open'));
+  else if (B.classList.contains('float-open') || offscreen()) floatNav(!B.classList.contains('float-open'));
   else { const hide = !document.body.classList.contains('side-hidden'); document.body.classList.toggle('side-hidden', hide); store('menu-oculto', hide ? '1' : '0'); sync(); }
 });
 document.getElementById('backdrop').addEventListener('click', () => toggleNav(false));
 side.addEventListener('click', e => { if (e.target.closest('a')) toggleNav(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleNav(false); });
+/* al bajar hasta el contenido, el panel flotante deja paso al menú normal */
+addEventListener('scroll', () => {
+  if (B.classList.contains('float-open') && !offscreen()) floatNav(false); else sync();
+}, {passive: true});
+/* los editores se crean al aparecer y cambian la altura: tras saltar a un apartado, se reajusta */
+side.addEventListener('click', e => {
+  const a = e.target.closest('a[href*="#"]'); if (!a || a.pathname !== location.pathname) return;
+  const el = document.getElementById(decodeURIComponent(a.hash.slice(1))); if (!el) return;
+  [700, 1300, 2000].forEach(ms => setTimeout(() => {
+    const d = el.getBoundingClientRect().top - 130;
+    if (Math.abs(d) > 30) scrollBy({top: d, behavior: 'auto'});
+  }, ms));
+});
 }
