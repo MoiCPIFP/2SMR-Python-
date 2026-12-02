@@ -319,7 +319,7 @@ function fallbackCopy(ex){
 /* ---------- presentaciones (modal) ---------- */
 const decks = {};
 document.querySelectorAll('script.pres-deck').forEach(s => { try { decks[s.dataset.deck] = JSON.parse(s.textContent); } catch (_) {} });
-const fit = box => { const w = box.clientWidth; if (w) box.style.setProperty('--k', w / 1280); };
+const fit = box => { const w = box.clientWidth, h = box.clientHeight; if (w) box.style.setProperty('--k', h ? Math.min(w / 1280, h / 720) : w / 1280); };
 const fitRO = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => fit(e.target))) : null;
 const watch = box => { fit(box); if (fitRO) fitRO.observe(box); };
 document.querySelectorAll('.sl-box').forEach(watch);
