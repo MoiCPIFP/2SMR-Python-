@@ -12,7 +12,7 @@ En la web cada ejemplo es un editor: se cambia el código y se pulsa **▶ Ejecu
 
 | Nº | Capítulo | Teoría | Programas |
 | --- | --- | --- | --- |
-| 1 | Introducción y preparación del entorno | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/01-introduccion.html) | [4 archivos](capitulos/01-introduccion) |
+| 1 | Introducción y preparación del entorno | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/01-introduccion.html) | [5 archivos](capitulos/01-introduccion) |
 | 2 | Variables y tipos de datos | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/02-variables.html) | [7 archivos](capitulos/02-variables) |
 | 3 | Cadenas de texto (strings) | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/03-cadenas.html) | [10 archivos](capitulos/03-cadenas) |
 | 4 | Operadores | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/04-operadores.html) | [3 archivos](capitulos/04-operadores) |

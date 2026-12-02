@@ -28,13 +28,13 @@
 <p>Un <strong>módulo</strong> es simplemente un archivo <code>.py</code> con funciones, variables o clases que otros archivos pueden usar con <code>import</code>. Un <strong>paquete</strong> es una carpeta que agrupa varios módulos. Así se organiza un programa grande y se reutiliza código.</p>
 <h3>Crear y usar tu propio módulo</h3>
 <p>Archivo <code>mundo.py</code>:</p>
-<div class="ex" data-n="85" data-kind="module" data-file="mundo.py"><div class="ex-head"><span>Archivo mundo.py</span><span class="tag">Módulo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Archivo mundo.py">def hola_mundo():
+<div class="ex" data-n="86" data-kind="module" data-file="mundo.py"><div class="ex-head"><span>Archivo mundo.py</span><span class="tag">Módulo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Archivo mundo.py">def hola_mundo():
     print("¡Hola Mundo!")
 
 def adios_mundo():
     print("¡Adiós Mundo!")</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><a class="dlb" href="../descargas/14-modulos-paquetes/mundo.py" download>Descargar .py</a><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div></div>
 <p>Archivo <code>app.py</code>, en la <strong>misma carpeta</strong>:</p>
-<div class="ex" data-n="86" data-kind="run" data-file="app.py"><div class="ex-head"><span>Ejemplo · app.py</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo · app.py">import mundo
+<div class="ex" data-n="87" data-kind="run" data-file="app.py"><div class="ex-head"><span>Ejemplo · app.py</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo · app.py">import mundo
 
 mundo.hola_mundo()
 mundo.adios_mundo()</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><a class="dlb" href="../descargas/14-modulos-paquetes/app.py" download>Descargar .py</a><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>¡Hola Mundo!
@@ -72,7 +72,7 @@ mundo.adios_mundo()</textarea><div class="bar"><button class="run" data-a="run">
 </table></div>
 <h3>Módulos que ya trae Python</h3>
 <p>Python incluye muchos módulos listos para usar. Algunos útiles:</p>
-<div class="ex" data-n="87" data-kind="run"><div class="ex-head"><span>Ejemplo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo">import math
+<div class="ex" data-n="88" data-kind="run"><div class="ex-head"><span>Ejemplo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo">import math
 print(math.sqrt(16))    # 4.0  (raíz cuadrada)
 print(math.pi)          # 3.141592653589793
 
@@ -88,7 +88,7 @@ print(choice(["piedra", "papel", "tijera"]))   # elige uno al azar</textarea><di
     ├── __init__.py
     └── mundo.py</code></pre>
 <p>Desde <code>app.py</code>:</p>
-<div class="ex" data-n="89" data-kind="run" data-file="app.py"><div class="ex-head"><span>Ejemplo · app.py</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo · app.py">from utilidades import mundo
+<div class="ex" data-n="90" data-kind="run" data-file="app.py"><div class="ex-head"><span>Ejemplo · app.py</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo · app.py">from utilidades import mundo
 mundo.hola_mundo()
 
 # o bien
@@ -98,7 +98,7 @@ adios_mundo()</textarea><div class="bar"><button class="run" data-a="run">▶ Ej
 <h3>Ejercicio resuelto</h3>
 <p><strong>Ejercicio 14.1.</strong> Crea un módulo <code>geometria.py</code> con funciones para el área de un círculo y de un rectángulo, y úsalo desde <code>principal.py</code>.</p>
 <p><code>geometria.py</code>:</p>
-<div class="ex" data-n="90" data-kind="module" data-file="geometria.py"><div class="ex-head"><span>Archivo geometria.py</span><span class="tag">Módulo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Archivo geometria.py">import math
+<div class="ex" data-n="91" data-kind="module" data-file="geometria.py"><div class="ex-head"><span>Archivo geometria.py</span><span class="tag">Módulo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Archivo geometria.py">import math
 
 def area_circulo(radio):
     return math.pi * radio ** 2
@@ -106,7 +106,7 @@ def area_circulo(radio):
 def area_rectangulo(base, altura):
     return base * altura</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><a class="dlb" href="../descargas/14-modulos-paquetes/geometria.py" download>Descargar .py</a><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div></div>
 <p><code>principal.py</code>:</p>
-<div class="ex" data-n="91" data-kind="run" data-file="principal.py"><div class="ex-head"><span>Ejemplo · principal.py</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo · principal.py">from geometria import area_circulo, area_rectangulo
+<div class="ex" data-n="92" data-kind="run" data-file="principal.py"><div class="ex-head"><span>Ejemplo · principal.py</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo · principal.py">from geometria import area_circulo, area_rectangulo
 
 print("Círculo de radio 2:", round(area_circulo(2), 2))
 print("Rectángulo 3 x 4:", area_rectangulo(3, 4))</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><a class="dlb" href="../descargas/14-modulos-paquetes/principal.py" download>Descargar .py</a><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>Círculo de radio 2: 12.57
@@ -116,7 +116,7 @@ Rectángulo 3 x 4: 12</code></pre></details></div>
 <nav class="pager"><a class="prev" href="13-herencia.html"><small>← Anterior</small>13. Herencia</a><a class="next" href="15-tkinter.html"><small>Siguiente →</small>15. Interfaces gráficas con Tkinter</a></nav>
 </main>
 </div>
-<script type="application/json" id="data">{"85": {"c": "def hola_mundo():\n    print(\"¡Hola Mundo!\")\n\ndef adios_mundo():\n    print(\"¡Adiós Mundo!\")", "h": false, "e": null, "f": "mundo.py"}, "86": {"c": "import mundo\n\nmundo.hola_mundo()\nmundo.adios_mundo()", "h": false, "e": "¡Hola Mundo!\n¡Adiós Mundo!", "f": "app.py"}, "87": {"c": "import math\nprint(math.sqrt(16))    # 4.0  (raíz cuadrada)\nprint(math.pi)          # 3.141592653589793\n\nfrom random import randint, choice\nprint(randint(1, 6))                     # un dado: número al azar del 1 al 6\nprint(choice([\"piedra\", \"papel\", \"tijera\"]))   # elige uno al azar", "h": false, "e": null, "f": null}, "89": {"c": "from utilidades import mundo\nmundo.hola_mundo()\n\n# o bien\nfrom utilidades.mundo import adios_mundo\nadios_mundo()", "h": false, "e": null, "f": "app.py"}, "90": {"c": "import math\n\ndef area_circulo(radio):\n    return math.pi * radio ** 2\n\ndef area_rectangulo(base, altura):\n    return base * altura", "h": false, "e": null, "f": "geometria.py"}, "91": {"c": "from geometria import area_circulo, area_rectangulo\n\nprint(\"Círculo de radio 2:\", round(area_circulo(2), 2))\nprint(\"Rectángulo 3 x 4:\", area_rectangulo(3, 4))", "h": false, "e": "Círculo de radio 2: 12.57\nRectángulo 3 x 4: 12", "f": "principal.py"}}</script>
+<script type="application/json" id="data">{"86": {"c": "def hola_mundo():\n    print(\"¡Hola Mundo!\")\n\ndef adios_mundo():\n    print(\"¡Adiós Mundo!\")", "h": false, "e": null, "f": "mundo.py"}, "87": {"c": "import mundo\n\nmundo.hola_mundo()\nmundo.adios_mundo()", "h": false, "e": "¡Hola Mundo!\n¡Adiós Mundo!", "f": "app.py"}, "88": {"c": "import math\nprint(math.sqrt(16))    # 4.0  (raíz cuadrada)\nprint(math.pi)          # 3.141592653589793\n\nfrom random import randint, choice\nprint(randint(1, 6))                     # un dado: número al azar del 1 al 6\nprint(choice([\"piedra\", \"papel\", \"tijera\"]))   # elige uno al azar", "h": false, "e": null, "f": null}, "90": {"c": "from utilidades import mundo\nmundo.hola_mundo()\n\n# o bien\nfrom utilidades.mundo import adios_mundo\nadios_mundo()", "h": false, "e": null, "f": "app.py"}, "91": {"c": "import math\n\ndef area_circulo(radio):\n    return math.pi * radio ** 2\n\ndef area_rectangulo(base, altura):\n    return base * altura", "h": false, "e": null, "f": "geometria.py"}, "92": {"c": "from geometria import area_circulo, area_rectangulo\n\nprint(\"Círculo de radio 2:\", round(area_circulo(2), 2))\nprint(\"Rectángulo 3 x 4:\", area_rectangulo(3, 4))", "h": false, "e": "Círculo de radio 2: 12.57\nRectángulo 3 x 4: 12", "f": "principal.py"}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
 <script src="../assets/js/manual.js"></script>
