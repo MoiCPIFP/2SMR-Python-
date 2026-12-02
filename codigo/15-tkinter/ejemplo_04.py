@@ -1,0 +1,22 @@
+# Manual de Python 4º ESO · 15. Interfaces gráficas con Tkinter
+
+from tkinter import *
+
+ventana = Tk()
+ventana.title("Mi primera App")
+ventana.geometry("350x200")
+
+etiqueta = Label(ventana, text="Escribe tu nombre:")
+etiqueta.grid(column=0, row=0)
+
+caja = Entry(ventana, width=15)
+caja.grid(column=1, row=0)
+
+def saludar():
+    nombre = caja.get()
+    etiqueta.config(text="¡Hola, " + nombre + "!")
+
+boton = Button(ventana, text="Saludar", command=saludar)
+boton.grid(column=2, row=0)
+
+ventana.mainloop()

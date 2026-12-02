@@ -1,0 +1,14 @@
+# Manual de Python 4º ESO · 6. Bucles: while y for
+# Ejercicio 6.4 (solución)
+
+intentos = 3
+while intentos > 0:
+    usuario = input("Introduce el nombre de usuario: ")
+    clave = input("Introduce la contraseña: ")
+    if usuario == "root" and clave == "toor":
+        print("¡Bienvenido!")
+        break
+    intentos -= 1
+    print(f"Datos incorrectos. Le quedan {intentos} intentos.")
+else:
+    print("Has agotado todos tus intentos.")

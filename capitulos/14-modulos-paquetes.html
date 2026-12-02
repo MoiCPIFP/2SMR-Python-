@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14. Módulos y paquetes · Manual de Python 4º ESO</title>
+<meta name="description" content="Manual de Python para 4º ESO con ejemplos interactivos, depurador de VS Code y Tkinter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body>
+<header class="top">
+ <button class="menu" id="menu" aria-expanded="false" aria-controls="side">Índice</button>
+ <a href="../index.html"><b>Python <span>4º ESO</span></b></a>
+ <span class="sp"></span>
+ <span class="status" id="status">Python se carga al ejecutar el primer ejemplo</span>
+</header>
+<div class="backdrop" id="backdrop"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="Capítulos del manual"><a class="home" href="../index.html">Portada e índice</a><span class="grp">Primeros pasos</span><a href="../capitulos/01-introduccion.html">1. Introducción y preparación del entorno</a><span class="grp">Fundamentos</span><a href="../capitulos/02-variables.html">2. Variables y tipos de datos</a><a href="../capitulos/03-cadenas.html">3. Cadenas de texto (strings)</a><a href="../capitulos/04-operadores.html">4. Operadores</a><a href="../capitulos/05-condicionales.html">5. Condicionales: if, elif, else</a><a href="../capitulos/06-bucles.html">6. Bucles: while y for</a><a href="../capitulos/07-depurador.html">7. El depurador de VS Code</a><span class="grp">Estructuras de datos y funciones</span><a href="../capitulos/08-listas-tuplas.html">8. Listas y tuplas</a><a href="../capitulos/09-diccionarios.html">9. Diccionarios</a><a href="../capitulos/10-funciones.html">10. Funciones</a><a href="../capitulos/11-excepciones.html">11. Excepciones: try y except</a><span class="grp">Programación orientada a objetos</span><a href="../capitulos/12-clases-objetos.html">12. Clases y objetos</a><a href="../capitulos/13-herencia.html">13. Herencia</a><a class="on" aria-current="page" href="../capitulos/14-modulos-paquetes.html">14. Módulos y paquetes</a><span class="grp">Interfaces gráficas</span><a href="../capitulos/15-tkinter.html">15. Interfaces gráficas con Tkinter</a><a href="../capitulos/16-proyectos-tkinter.html">16. Proyectos resueltos con Tkinter</a><span class="grp">Repaso</span><a href="../capitulos/17-chuleta.html">Chuleta final</a></nav>
+<main>
+<p class="crumb"><a href="../index.html">Manual de Python</a> › Capítulo 14</p>
+<h2 id="tema-14">14. Módulos y paquetes</h2>
+<p>Un <strong>módulo</strong> es simplemente un archivo <code>.py</code> con funciones, variables o clases que otros archivos pueden usar con <code>import</code>. Un <strong>paquete</strong> es una carpeta que agrupa varios módulos. Así se organiza un programa grande y se reutiliza código.</p>
+<h3>Crear y usar tu propio módulo</h3>
+<p>Archivo <code>mundo.py</code>:</p>
+<div class="ex" data-n="85" data-kind="module" data-file="mundo.py"><div class="ex-head"><span>Archivo mundo.py</span><span class="tag">Módulo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Archivo mundo.py">def hola_mundo():
+    print("¡Hola Mundo!")
+
+def adios_mundo():
+    print("¡Adiós Mundo!")</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div></div>
+<p>Archivo <code>app.py</code>, en la <strong>misma carpeta</strong>:</p>
+<div class="ex" data-n="86" data-kind="run" data-file="app.py"><div class="ex-head"><span>Ejemplo · app.py</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo · app.py">import mundo
+
+mundo.hola_mundo()
+mundo.adios_mundo()</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>¡Hola Mundo!
+¡Adiós Mundo!</code></pre></details></div>
+<h3>Formas de importar</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>Cómo se usa después</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>import mundo</code></td>
+<td><code>mundo.hola_mundo()</code></td>
+</tr>
+<tr>
+<td><code>from mundo import hola_mundo</code></td>
+<td><code>hola_mundo()</code> (sin el prefijo)</td>
+</tr>
+<tr>
+<td><code>from mundo import hola_mundo, adios_mundo</code></td>
+<td>Varias a la vez</td>
+</tr>
+<tr>
+<td><code>import mundo as m</code></td>
+<td><code>m.hola_mundo()</code> (nombre corto)</td>
+</tr>
+<tr>
+<td><code>from mundo import *</code></td>
+<td>Todo, sin prefijo (poco recomendable: no se sabe de dónde viene cada cosa)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Módulos que ya trae Python</h3>
+<p>Python incluye muchos módulos listos para usar. Algunos útiles:</p>
+<div class="ex" data-n="87" data-kind="run"><div class="ex-head"><span>Ejemplo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo">import math
+print(math.sqrt(16))    # 4.0  (raíz cuadrada)
+print(math.pi)          # 3.141592653589793
+
+from random import randint, choice
+print(randint(1, 6))                     # un dado: número al azar del 1 al 6
+print(choice(["piedra", "papel", "tijera"]))   # elige uno al azar</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div></div>
+<p>Tkinter, que veremos en el siguiente tema, también es un paquete que viene con Python.</p>
+<h3>Paquetes</h3>
+<p>Un paquete es una carpeta con módulos y un archivo <code>__init__.py</code> (puede estar vacío) que le dice a Python que es un paquete.</p>
+<pre class="console"><code>mi_proyecto/
+├── app.py
+└── utilidades/
+    ├── __init__.py
+    └── mundo.py</code></pre>
+<p>Desde <code>app.py</code>:</p>
+<div class="ex" data-n="89" data-kind="run" data-file="app.py"><div class="ex-head"><span>Ejemplo · app.py</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo · app.py">from utilidades import mundo
+mundo.hola_mundo()
+
+# o bien
+from utilidades.mundo import adios_mundo
+adios_mundo()</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div></div>
+<p>Python busca los módulos primero en la carpeta actual, luego en las rutas de la variable <code>PYTHONPATH</code> y por último en la carpeta de instalación de Python.</p>
+<h3>Ejercicio resuelto</h3>
+<p><strong>Ejercicio 14.1.</strong> Crea un módulo <code>geometria.py</code> con funciones para el área de un círculo y de un rectángulo, y úsalo desde <code>principal.py</code>.</p>
+<p><code>geometria.py</code>:</p>
+<div class="ex" data-n="90" data-kind="module" data-file="geometria.py"><div class="ex-head"><span>Archivo geometria.py</span><span class="tag">Módulo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Archivo geometria.py">import math
+
+def area_circulo(radio):
+    return math.pi * radio ** 2
+
+def area_rectangulo(base, altura):
+    return base * altura</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div></div>
+<p><code>principal.py</code>:</p>
+<div class="ex" data-n="91" data-kind="run" data-file="principal.py"><div class="ex-head"><span>Ejemplo · principal.py</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo · principal.py">from geometria import area_circulo, area_rectangulo
+
+print("Círculo de radio 2:", round(area_circulo(2), 2))
+print("Rectángulo 3 x 4:", area_rectangulo(3, 4))</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>Círculo de radio 2: 12.57
+Rectángulo 3 x 4: 12</code></pre></details></div>
+
+<p class="dl">Los programas de este capítulo, listos para abrir en VS Code, están en la carpeta <code>codigo/14-modulos-paquetes/</code> del repositorio.</p>
+<nav class="pager"><a class="prev" href="13-herencia.html"><small>← Anterior</small>13. Herencia</a><a class="next" href="15-tkinter.html"><small>Siguiente →</small>15. Interfaces gráficas con Tkinter</a></nav>
+</main>
+</div>
+<script type="application/json" id="data">{"85": {"c": "def hola_mundo():\n    print(\"¡Hola Mundo!\")\n\ndef adios_mundo():\n    print(\"¡Adiós Mundo!\")", "h": false, "e": null, "f": "mundo.py"}, "86": {"c": "import mundo\n\nmundo.hola_mundo()\nmundo.adios_mundo()", "h": false, "e": "¡Hola Mundo!\n¡Adiós Mundo!", "f": "app.py"}, "87": {"c": "import math\nprint(math.sqrt(16))    # 4.0  (raíz cuadrada)\nprint(math.pi)          # 3.141592653589793\n\nfrom random import randint, choice\nprint(randint(1, 6))                     # un dado: número al azar del 1 al 6\nprint(choice([\"piedra\", \"papel\", \"tijera\"]))   # elige uno al azar", "h": false, "e": null, "f": null}, "89": {"c": "from utilidades import mundo\nmundo.hola_mundo()\n\n# o bien\nfrom utilidades.mundo import adios_mundo\nadios_mundo()", "h": false, "e": null, "f": "app.py"}, "90": {"c": "import math\n\ndef area_circulo(radio):\n    return math.pi * radio ** 2\n\ndef area_rectangulo(base, altura):\n    return base * altura", "h": false, "e": null, "f": "geometria.py"}, "91": {"c": "from geometria import area_circulo, area_rectangulo\n\nprint(\"Círculo de radio 2:\", round(area_circulo(2), 2))\nprint(\"Rectángulo 3 x 4:\", area_rectangulo(3, 4))", "h": false, "e": "Círculo de radio 2: 12.57\nRectángulo 3 x 4: 12", "f": "principal.py"}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+
+{
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const PY = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+const statusEl = document.getElementById('status');
+const setStatus = t => { statusEl.textContent = t; };
+
+/* ---------- editors ---------- */
+const cms = new Map();
+function initEditor(ex){
+  if (cms.has(ex) || typeof CodeMirror === 'undefined') return;
+  const ta = ex.querySelector('textarea.src');
+  const cm = CodeMirror.fromTextArea(ta, {
+    mode: 'python', lineNumbers: true, indentUnit: 4, tabSize: 4, smartIndent: true,
+    viewportMargin: Infinity, matchBrackets: true, lineWrapping: false,
+    extraKeys: {
+      Tab: c => c.somethingSelected() ? c.indentSelection('add') : c.replaceSelection('    '),
+      'Shift-Tab': c => c.indentSelection('subtract'),
+      'Ctrl-Enter': () => run(ex), 'Cmd-Enter': () => run(ex)
+    }
+  });
+  cms.set(ex, cm);
+}
+const getCode = ex => cms.has(ex) ? cms.get(ex).getValue() : ex.querySelector('textarea.src').value;
+function setCode(ex, s){ if (cms.has(ex)) cms.get(ex).setValue(s); else ex.querySelector('textarea.src').value = s; }
+const exs = [...document.querySelectorAll('.ex')];
+const startCode = new Map(exs.map(ex => [ex, ex.querySelector('textarea.src').value]));
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { initEditor(e.target); io.unobserve(e.target); } }), {rootMargin: '800px 0px'});
+  exs.forEach(ex => io.observe(ex));
+} else exs.forEach(initEditor);
+document.addEventListener('keydown', e => {
+  const ta = e.target;
+  if (!ta.matches || !ta.matches('textarea.src')) return;
+  if (e.key === 'Tab') { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText('    ', s, ta.selectionEnd, 'end'); }
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(ta.closest('.ex')); }
+});
+
+/* ---------- Python runner (Web Worker, fallback in page) ---------- */
+const PRELUDE = `
+import sys, builtins, os, traceback, importlib, linecache
+class _W:
+    def __init__(self, k): self.k = k
+    def write(self, t):
+        if t: js_send(self.k, t)
+        return len(t)
+    def flush(self): pass
+_inp = []
+def _input(prompt=''):
+    sys.stdout.write(str(prompt))
+    if not _inp:
+        raise EOFError('No quedan entradas. Escribe más valores en la caja «Entradas» (uno por línea).')
+    v = _inp.pop(0)
+    js_send('in', v + '\\n')
+    return v
+builtins.input = _input
+_D = '/home/pyodide/ej'
+os.makedirs(_D, exist_ok=True)
+os.chdir(_D)
+if _D not in sys.path: sys.path.insert(0, _D)
+def __run(code, inputs, files):
+    global _inp
+    sys.stdout = _W('out'); sys.stderr = _W('err')
+    _inp = list(inputs.to_py()) if hasattr(inputs, 'to_py') else list(inputs)
+    fl = files.to_py() if hasattr(files, 'to_py') else dict(files)
+    for name, src in fl.items():
+        d = os.path.dirname(name)
+        if d:
+            os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, '__init__.py'), 'w').close()
+        with open(name, 'w') as f: f.write(src)
+        mod = name[:-3].replace('/', '.')
+        for m in (mod, mod.split('.')[0]): sys.modules.pop(m, None)
+    importlib.invalidate_caches()
+    linecache.cache['programa.py'] = (len(code), None, code.splitlines(True), 'programa.py')
+    g = {'__name__': '__main__'}
+    try:
+        exec(compile(code, 'programa.py', 'exec'), g)
+    except SystemExit:
+        pass
+    except BaseException as e:
+        out = []
+        for chunk in traceback.format_exception(type(e), e, e.__traceback__):
+            if chunk.startswith('  File "') and 'programa.py' not in chunk and _D not in chunk:
+                continue
+            out.append(chunk.replace(_D + '/', ''))
+        sys.stderr.write(''.join(out))
+    finally:
+        sys.stdout.flush()
+`;
+const WORKER = `
+let py;
+const send = (t, s) => postMessage({t, s});
+(async () => {
+  try {
+    importScripts('${PY}pyodide.js');
+    py = await loadPyodide({indexURL: '${PY}'});
+    py.globals.set('js_send', send);
+    py.runPython(${JSON.stringify(PRELUDE)});
+    postMessage({t: 'ready'});
+  } catch (e) { postMessage({t: 'fail', s: String(e && e.message || e)}); }
+})();
+onmessage = e => {
+  const {code, inputs, files} = e.data;
+  try { py.globals.get('__run')(code, inputs, files); }
+  catch (err) { send('err', String(err && err.message || err)); }
+  postMessage({t: 'done'});
+};`;
+
+let mode = null, worker = null, bootP = null, pyMain = null, current = null;
+function onMsg(m){
+  if (!current) return;
+  if (m.t === 'out' || m.t === 'err' || m.t === 'in') write(current, m.s, m.t);
+  else if (m.t === 'done') finish(current);
+}
+function bootWorker(){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(new Blob([WORKER], {type: 'text/javascript'}));
+    let w;
+    try { w = new Worker(url); } catch (e) { return rej(e); }
+    const t = setTimeout(() => rej(new Error('timeout')), 60000);
+    w.onmessage = e => {
+      const m = e.data;
+      if (m.t === 'ready') { clearTimeout(t); worker = w; w.onmessage = ev => onMsg(ev.data); res(); }
+      else if (m.t === 'fail') { clearTimeout(t); w.terminate(); rej(new Error(m.s)); }
+    };
+    w.onerror = e => { clearTimeout(t); w.terminate(); rej(new Error(e.message || 'worker')); };
+  });
+}
+function loadScript(src){ return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); }); }
+async function bootMain(){
+  if (typeof loadPyodide === 'undefined') await loadScript(PY + 'pyodide.js');
+  pyMain = await loadPyodide({indexURL: PY});
+  pyMain.globals.set('js_send', (t, s) => onMsg({t, s}));
+  pyMain.runPython(PRELUDE);
+}
+function boot(){
+  if (bootP) return bootP;
+  setStatus('Cargando Python…');
+  bootP = bootWorker().then(() => { mode = 'worker'; })
+    .catch(() => bootMain().then(() => { mode = 'main'; }))
+    .then(() => setStatus('Python listo'))
+    .catch(e => { bootP = null; setStatus('No se pudo cargar Python'); throw e; });
+  return bootP;
+}
+
+function write(ex, s, t){
+  const scr = ex.querySelector('.screen');
+  const span = document.createElement('span');
+  if (t === 'err') span.className = 'e';
+  if (t === 'in') span.className = 'in';
+  span.textContent = s;
+  scr.append(span);
+  scr.scrollTop = scr.scrollHeight;
+}
+function moduleFiles(){
+  const files = {};
+  document.querySelectorAll('.ex[data-kind=module]').forEach(m => {
+    const f = m.dataset.file, src = getCode(m);
+    files[f] = src;
+    if (f === 'mundo.py') files['utilidades/mundo.py'] = src;
+  });
+  return files;
+}
+function setRunning(ex, on){
+  ex.querySelector('[data-a=run]').disabled = on;
+  const st = ex.querySelector('[data-a=stop]');
+  if (st) st.hidden = !(on && mode === 'worker');
+}
+async function run(ex){
+  if (!ex || !ex.querySelector('[data-a=run]')) return;
+  if (current) return;
+  initEditor(ex);
+  const scr = ex.querySelector('.screen'), v = ex.querySelector('.verdict');
+  scr.textContent = ''; v.hidden = true;
+  current = ex; setRunning(ex, true);
+  if (!mode) {
+    const d = document.createElement('span'); d.className = 'dim';
+    d.textContent = 'Cargando Python en tu navegador (solo la primera vez, unos segundos)…';
+    scr.append(d);
+    try { await boot(); } catch (e) {
+      scr.textContent = 'No se pudo cargar Python. Comprueba la conexión a Internet y vuelve a intentarlo.';
+      current = null; setRunning(ex, false); return;
+    }
+    scr.textContent = '';
+  }
+  const ta = ex.querySelector('.inp textarea');
+  const inputs = ta ? ta.value.replace(/\r/g, '').split('\n').filter((l, i, a) => i < a.length - 1 || l !== '') : [];
+  const msg = {code: getCode(ex), inputs, files: moduleFiles()};
+  if (mode === 'worker') worker.postMessage(msg);
+  else {
+    await new Promise(r => setTimeout(r, 20));
+    try { pyMain.globals.get('__run')(msg.code, pyMain.toPy(msg.inputs), pyMain.toPy(msg.files)); }
+    catch (e) { write(ex, String(e.message || e), 'err'); }
+    finish(ex);
+  }
+}
+function finish(ex){
+  current = null; setRunning(ex, false);
+  const scr = ex.querySelector('.screen');
+  if (!scr.textContent) { const d = document.createElement('span'); d.className = 'dim'; d.textContent = 'El programa ha terminado sin mostrar nada en pantalla.'; scr.append(d); }
+  const d = DATA[+ex.dataset.n], v = ex.querySelector('.verdict');
+  if (d.e && !scr.querySelector('.e')) {
+    const norm = s => s.replace(/\r/g, '').split('\n').map(l => l.replace(/\s+$/, '')).join('\n').trim();
+    const ok = norm(scr.textContent) === norm(d.e);
+    if (ok) { v.textContent = '✔ Coincide con el resultado esperado.'; v.className = 'verdict good'; v.hidden = false; }
+    else if (d.h) { v.textContent = 'Aún no coincide con el resultado esperado: ábrelo abajo y compara (mira también las Entradas).'; v.className = 'verdict meh'; v.hidden = false; }
+  }
+}
+function stop(ex){
+  if (mode !== 'worker' || !worker) return;
+  worker.terminate(); worker = null; mode = null; bootP = null;
+  write(ex, '\n■ Ejecución detenida.\n', 'err');
+  current = null; setRunning(ex, false);
+  setStatus('Python se recargará en la próxima ejecución');
+}
+
+/* ---------- buttons ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('.bar button'); if (!b) return;
+  const ex = b.closest('.ex'), a = b.dataset.a, d = DATA[+ex.dataset.n];
+  if (a === 'run') run(ex);
+  else if (a === 'stop') stop(ex);
+  else if (a === 'reset') setCode(ex, startCode.get(ex));
+  else if (a === 'sol') { setCode(ex, d.c); b.textContent = 'Solución cargada'; }
+  else if (a === 'copy') {
+    const txt = getCode(ex), done = () => { b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1500); };
+    try { navigator.clipboard.writeText(txt).then(done, () => fallbackCopy(ex)); } catch (_) { fallbackCopy(ex); }
+  }
+});
+function fallbackCopy(ex){
+  initEditor(ex);
+  const cm = cms.get(ex);
+  if (cm) { cm.focus(); cm.execCommand('selectAll'); }
+  const b = ex.querySelector('[data-a=copy]'); b.textContent = 'Pulsa Ctrl+C';
+  setTimeout(() => b.textContent = 'Copiar', 2500);
+}
+
+/* ---------- navigation ---------- */
+const side = document.getElementById('side'), menu = document.getElementById('menu');
+const toggleNav = on => { document.body.classList.toggle('nav-open', on); menu.setAttribute('aria-expanded', on); };
+menu.addEventListener('click', () => toggleNav(!document.body.classList.contains('nav-open')));
+document.getElementById('backdrop').addEventListener('click', () => toggleNav(false));
+side.addEventListener('click', e => { if (e.target.closest('a')) toggleNav(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleNav(false); });
+}

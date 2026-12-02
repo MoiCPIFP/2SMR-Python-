@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16. Proyectos resueltos con Tkinter · Manual de Python 4º ESO</title>
+<meta name="description" content="Manual de Python para 4º ESO con ejemplos interactivos, depurador de VS Code y Tkinter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body>
+<header class="top">
+ <button class="menu" id="menu" aria-expanded="false" aria-controls="side">Índice</button>
+ <a href="../index.html"><b>Python <span>4º ESO</span></b></a>
+ <span class="sp"></span>
+ <span class="status" id="status">Python se carga al ejecutar el primer ejemplo</span>
+</header>
+<div class="backdrop" id="backdrop"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="Capítulos del manual"><a class="home" href="../index.html">Portada e índice</a><span class="grp">Primeros pasos</span><a href="../capitulos/01-introduccion.html">1. Introducción y preparación del entorno</a><span class="grp">Fundamentos</span><a href="../capitulos/02-variables.html">2. Variables y tipos de datos</a><a href="../capitulos/03-cadenas.html">3. Cadenas de texto (strings)</a><a href="../capitulos/04-operadores.html">4. Operadores</a><a href="../capitulos/05-condicionales.html">5. Condicionales: if, elif, else</a><a href="../capitulos/06-bucles.html">6. Bucles: while y for</a><a href="../capitulos/07-depurador.html">7. El depurador de VS Code</a><span class="grp">Estructuras de datos y funciones</span><a href="../capitulos/08-listas-tuplas.html">8. Listas y tuplas</a><a href="../capitulos/09-diccionarios.html">9. Diccionarios</a><a href="../capitulos/10-funciones.html">10. Funciones</a><a href="../capitulos/11-excepciones.html">11. Excepciones: try y except</a><span class="grp">Programación orientada a objetos</span><a href="../capitulos/12-clases-objetos.html">12. Clases y objetos</a><a href="../capitulos/13-herencia.html">13. Herencia</a><a href="../capitulos/14-modulos-paquetes.html">14. Módulos y paquetes</a><span class="grp">Interfaces gráficas</span><a href="../capitulos/15-tkinter.html">15. Interfaces gráficas con Tkinter</a><a class="on" aria-current="page" href="../capitulos/16-proyectos-tkinter.html">16. Proyectos resueltos con Tkinter</a><span class="grp">Repaso</span><a href="../capitulos/17-chuleta.html">Chuleta final</a></nav>
+<main>
+<p class="crumb"><a href="../index.html">Manual de Python</a> › Capítulo 16</p>
+<h2 id="tema-16">16. Proyectos resueltos con Tkinter</h2>
+<p>Cuatro programas completos que juntan lo aprendido en el manual (variables, condicionales, funciones, excepciones, diccionarios) con una interfaz gráfica. Todos están probados y funcionan copiándolos tal cual.</p>
+<h3>Proyecto 1. Calculadora</h3>
+<p>Dos cajas para los números, cuatro botones de operación y una etiqueta con el resultado. Controla errores con <code>try</code> / <code>except</code>.</p>
+<div class="ex" data-n="107" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">from tkinter import *
+from tkinter import messagebox
+
+ventana = Tk()
+ventana.title("Calculadora")
+ventana.resizable(False, False)
+
+Label(ventana, text="Número 1:").grid(row=0, column=0, padx=5, pady=5, sticky=E)
+num1 = Entry(ventana, width=12)
+num1.grid(row=0, column=1, columnspan=3, padx=5, pady=5, sticky=W)
+
+Label(ventana, text="Número 2:").grid(row=1, column=0, padx=5, pady=5, sticky=E)
+num2 = Entry(ventana, width=12)
+num2.grid(row=1, column=1, columnspan=3, padx=5, pady=5, sticky=W)
+
+resultado = Label(ventana, text="Resultado: ", font=("Arial", 14, "bold"))
+resultado.grid(row=3, column=0, columnspan=4, pady=10)
+
+def calcular(operacion):
+    try:
+        a = float(num1.get())
+        b = float(num2.get())
+        if operacion == "+":
+            r = a + b
+        elif operacion == "-":
+            r = a - b
+        elif operacion == "*":
+            r = a * b
+        else:
+            r = a / b
+        resultado.config(text=f"Resultado: {round(r, 2)}")
+    except ValueError:
+        messagebox.showerror("Error", "Escribe dos números válidos")
+    except ZeroDivisionError:
+        messagebox.showerror("Error", "No se puede dividir entre 0")
+
+Button(ventana, text="+", width=4, command=lambda: calcular("+")).grid(row=2, column=0, padx=3)
+Button(ventana, text="−", width=4, command=lambda: calcular("-")).grid(row=2, column=1, padx=3)
+Button(ventana, text="×", width=4, command=lambda: calcular("*")).grid(row=2, column=2, padx=3)
+Button(ventana, text="÷", width=4, command=lambda: calcular("/")).grid(row=2, column=3, padx=3)
+
+ventana.mainloop()</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<figure class="shot"><img src="../assets/img/t16_p1_calculadora.png" alt="Calculadora dividiendo 8 entre 3"><figcaption>Captura: 8 ÷ 3 = 2.67.</figcaption></figure>
+<p><strong>Novedad: <code>lambda</code></strong>. <code>command</code> necesita una función sin paréntesis, pero aquí queremos pasarle un dato (la operación). <code>lambda: calcular("+")</code> crea una mini-función que, al pulsar, llama a <code>calcular("+")</code>. Así una sola función sirve para los cuatro botones.</p>
+<h3>Proyecto 2. Conversor de temperatura</h3>
+<p>Radiobutton para elegir el sentido de la conversión y una variable de control para el resultado.</p>
+<div class="ex" data-n="108" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">from tkinter import *
+
+ventana = Tk()
+ventana.title("Conversor de temperatura")
+
+Label(ventana, text="Temperatura:").grid(row=0, column=0, padx=5, pady=5)
+entrada = Entry(ventana, width=10)
+entrada.grid(row=0, column=1, padx=5, pady=5)
+
+modo = StringVar(value="C_F")
+Radiobutton(ventana, text="°C → °F", value="C_F", variable=modo).grid(row=1, column=0)
+Radiobutton(ventana, text="°F → °C", value="F_C", variable=modo).grid(row=1, column=1)
+
+resultado = StringVar()
+Label(ventana, textvariable=resultado, font=("Arial", 14), fg="blue").grid(row=3, column=0, columnspan=2, pady=10)
+
+def convertir():
+    try:
+        t = float(entrada.get())
+    except ValueError:
+        resultado.set("Escribe un número")
+        return
+    if modo.get() == "C_F":
+        resultado.set(f"{t} °C = {round(t * 9 / 5 + 32, 1)} °F")
+    else:
+        resultado.set(f"{t} °F = {round((t - 32) * 5 / 9, 1)} °C")
+
+Button(ventana, text="Convertir", command=convertir).grid(row=2, column=0, columnspan=2)
+
+ventana.mainloop()</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<figure class="shot"><img src="../assets/img/t16_p2_conversor.png" alt="Conversor: 100 °C son 212 °F"><figcaption>Captura: 100 °C convertidos a Fahrenheit.</figcaption></figure>
+<p>Resultado: con 100 y "°C → °F" muestra <code>100.0 °C = 212.0 °F</code>; con "°F → °C" muestra <code>100.0 °F = 37.8 °C</code>.</p>
+<p><code>return</code> sin valor termina la función antes de tiempo si el dato no es válido.</p>
+<h3>Proyecto 3. Inicio de sesión con 3 intentos</h3>
+<p>Es el ejercicio 9.3 con ventana: los usuarios están en un diccionario y los avisos salen en ventanas de mensaje.</p>
+<div class="ex" data-n="109" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">from tkinter import *
+from tkinter import messagebox
+
+usuarios = {
+    "iperurena": {"nombre": "Iñaki", "password": "123123"},
+    "fmuguruza": {"nombre": "Fermín", "password": "654321"},
+}
+intentos = 3
+
+ventana = Tk()
+ventana.title("Inicio de sesión")
+
+Label(ventana, text="Usuario:").grid(row=0, column=0, padx=5, pady=5, sticky=E)
+caja_usuario = Entry(ventana)
+caja_usuario.grid(row=0, column=1, padx=5, pady=5)
+
+Label(ventana, text="Contraseña:").grid(row=1, column=0, padx=5, pady=5, sticky=E)
+caja_clave = Entry(ventana, show="*")
+caja_clave.grid(row=1, column=1, padx=5, pady=5)
+
+def entrar():
+    global intentos
+    usuario = caja_usuario.get()
+    clave = caja_clave.get()
+    if usuario in usuarios and usuarios[usuario]["password"] == clave:
+        messagebox.showinfo("Bienvenido", "¡Hola, " + usuarios[usuario]["nombre"] + "!")
+        ventana.destroy()
+    else:
+        intentos -= 1
+        if intentos == 0:
+            messagebox.showerror("Bloqueado", "Has agotado todos tus intentos.")
+            ventana.destroy()
+        else:
+            messagebox.showwarning("Error", f"Datos incorrectos. Te quedan {intentos} intentos.")
+            caja_clave.delete(0, END)
+
+Button(ventana, text="Entrar", command=entrar).grid(row=2, column=0, columnspan=2, pady=10)
+
+ventana.mainloop()</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<figure class="shot"><img src="../assets/img/t16_p3_login.png" alt="Ventana de inicio de sesión"><figcaption>Captura: la contraseña se ve con asteriscos.</figcaption></figure>
+<figure class="shot"><img src="../assets/img/t16_p3_aviso.png" alt="Aviso de datos incorrectos"><figcaption>Captura: el aviso tras un intento fallido.</figcaption></figure>
+<ul>
+<li><code>show="*"</code> oculta la contraseña con asteriscos.</li>
+<li><code>global intentos</code> es necesario porque la función <strong>modifica</strong> una variable creada fuera de ella (tema 10).</li>
+</ul>
+<h3>Proyecto 4. Adivina el número</h3>
+<p>El ejercicio 10.2 con ventana, ahora del 1 al 100 y contando los intentos.</p>
+<div class="ex" data-n="110" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">from tkinter import *
+from random import randint
+
+secreto = randint(1, 100)
+intentos = 0
+
+ventana = Tk()
+ventana.title("Adivina el número")
+
+Label(ventana, text="He pensado un número del 1 al 100").pack(pady=5)
+caja = Entry(ventana, width=8, font=("Arial", 16), justify="center")
+caja.pack()
+
+pista = Label(ventana, text="", font=("Arial", 12))
+pista.pack(pady=5)
+
+def comprobar():
+    global intentos
+    try:
+        n = int(caja.get())
+    except ValueError:
+        pista.config(text="Escribe un número entero", fg="black")
+        return
+    intentos += 1
+    if n &lt; secreto:
+        pista.config(text="Más alto ↑", fg="orange")
+    elif n &gt; secreto:
+        pista.config(text="Más bajo ↓", fg="orange")
+    else:
+        pista.config(text=f"¡Acertaste en {intentos} intentos!", fg="green")
+        boton.config(state="disabled")
+    caja.delete(0, END)
+
+boton = Button(ventana, text="Probar", command=comprobar)
+boton.pack(pady=5)
+
+ventana.mainloop()</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<figure class="shot"><img src="../assets/img/t16_p4_adivina.png" alt="Adivina el número: acertado en 3 intentos"><figcaption>Captura: partida terminada; el botón Probar queda desactivado.</figcaption></figure>
+<p>Al acertar, el botón se desactiva con <code>state="disabled"</code>.</p>
+<h3>Retos para seguir practicando</h3>
+<ul>
+<li>[ ] Añade a la calculadora un botón <em>Borrar</em> que vacíe las dos cajas y la etiqueta.</li>
+<li>[ ] Añade al conversor la opción de grados Kelvin.</li>
+<li>[ ] En "Adivina el número", añade un botón <em>Nueva partida</em> que elija otro número secreto y reactive el botón.</li>
+<li>[ ] Convierte el <code>Robot</code> del ejercicio 12.2 en una app con cuatro botones (A, R, I, D) y una etiqueta con la posición.</li>
+</ul>
+
+<p class="dl">Los programas de este capítulo, listos para abrir en VS Code, están en la carpeta <code>codigo/16-proyectos-tkinter/</code> del repositorio.</p>
+<nav class="pager"><a class="prev" href="15-tkinter.html"><small>← Anterior</small>15. Interfaces gráficas con Tkinter</a><a class="next" href="17-chuleta.html"><small>Siguiente →</small>Chuleta final</a></nav>
+</main>
+</div>
+<script type="application/json" id="data">{"107": {"c": "from tkinter import *\nfrom tkinter import messagebox\n\nventana = Tk()\nventana.title(\"Calculadora\")\nventana.resizable(False, False)\n\nLabel(ventana, text=\"Número 1:\").grid(row=0, column=0, padx=5, pady=5, sticky=E)\nnum1 = Entry(ventana, width=12)\nnum1.grid(row=0, column=1, columnspan=3, padx=5, pady=5, sticky=W)\n\nLabel(ventana, text=\"Número 2:\").grid(row=1, column=0, padx=5, pady=5, sticky=E)\nnum2 = Entry(ventana, width=12)\nnum2.grid(row=1, column=1, columnspan=3, padx=5, pady=5, sticky=W)\n\nresultado = Label(ventana, text=\"Resultado: \", font=(\"Arial\", 14, \"bold\"))\nresultado.grid(row=3, column=0, columnspan=4, pady=10)\n\ndef calcular(operacion):\n    try:\n        a = float(num1.get())\n        b = float(num2.get())\n        if operacion == \"+\":\n            r = a + b\n        elif operacion == \"-\":\n            r = a - b\n        elif operacion == \"*\":\n            r = a * b\n        else:\n            r = a / b\n        resultado.config(text=f\"Resultado: {round(r, 2)}\")\n    except ValueError:\n        messagebox.showerror(\"Error\", \"Escribe dos números válidos\")\n    except ZeroDivisionError:\n        messagebox.showerror(\"Error\", \"No se puede dividir entre 0\")\n\nButton(ventana, text=\"+\", width=4, command=lambda: calcular(\"+\")).grid(row=2, column=0, padx=3)\nButton(ventana, text=\"−\", width=4, command=lambda: calcular(\"-\")).grid(row=2, column=1, padx=3)\nButton(ventana, text=\"×\", width=4, command=lambda: calcular(\"*\")).grid(row=2, column=2, padx=3)\nButton(ventana, text=\"÷\", width=4, command=lambda: calcular(\"/\")).grid(row=2, column=3, padx=3)\n\nventana.mainloop()", "h": false, "e": null, "f": null}, "108": {"c": "from tkinter import *\n\nventana = Tk()\nventana.title(\"Conversor de temperatura\")\n\nLabel(ventana, text=\"Temperatura:\").grid(row=0, column=0, padx=5, pady=5)\nentrada = Entry(ventana, width=10)\nentrada.grid(row=0, column=1, padx=5, pady=5)\n\nmodo = StringVar(value=\"C_F\")\nRadiobutton(ventana, text=\"°C → °F\", value=\"C_F\", variable=modo).grid(row=1, column=0)\nRadiobutton(ventana, text=\"°F → °C\", value=\"F_C\", variable=modo).grid(row=1, column=1)\n\nresultado = StringVar()\nLabel(ventana, textvariable=resultado, font=(\"Arial\", 14), fg=\"blue\").grid(row=3, column=0, columnspan=2, pady=10)\n\ndef convertir():\n    try:\n        t = float(entrada.get())\n    except ValueError:\n        resultado.set(\"Escribe un número\")\n        return\n    if modo.get() == \"C_F\":\n        resultado.set(f\"{t} °C = {round(t * 9 / 5 + 32, 1)} °F\")\n    else:\n        resultado.set(f\"{t} °F = {round((t - 32) * 5 / 9, 1)} °C\")\n\nButton(ventana, text=\"Convertir\", command=convertir).grid(row=2, column=0, columnspan=2)\n\nventana.mainloop()", "h": false, "e": null, "f": null}, "109": {"c": "from tkinter import *\nfrom tkinter import messagebox\n\nusuarios = {\n    \"iperurena\": {\"nombre\": \"Iñaki\", \"password\": \"123123\"},\n    \"fmuguruza\": {\"nombre\": \"Fermín\", \"password\": \"654321\"},\n}\nintentos = 3\n\nventana = Tk()\nventana.title(\"Inicio de sesión\")\n\nLabel(ventana, text=\"Usuario:\").grid(row=0, column=0, padx=5, pady=5, sticky=E)\ncaja_usuario = Entry(ventana)\ncaja_usuario.grid(row=0, column=1, padx=5, pady=5)\n\nLabel(ventana, text=\"Contraseña:\").grid(row=1, column=0, padx=5, pady=5, sticky=E)\ncaja_clave = Entry(ventana, show=\"*\")\ncaja_clave.grid(row=1, column=1, padx=5, pady=5)\n\ndef entrar():\n    global intentos\n    usuario = caja_usuario.get()\n    clave = caja_clave.get()\n    if usuario in usuarios and usuarios[usuario][\"password\"] == clave:\n        messagebox.showinfo(\"Bienvenido\", \"¡Hola, \" + usuarios[usuario][\"nombre\"] + \"!\")\n        ventana.destroy()\n    else:\n        intentos -= 1\n        if intentos == 0:\n            messagebox.showerror(\"Bloqueado\", \"Has agotado todos tus intentos.\")\n            ventana.destroy()\n        else:\n            messagebox.showwarning(\"Error\", f\"Datos incorrectos. Te quedan {intentos} intentos.\")\n            caja_clave.delete(0, END)\n\nButton(ventana, text=\"Entrar\", command=entrar).grid(row=2, column=0, columnspan=2, pady=10)\n\nventana.mainloop()", "h": false, "e": null, "f": null}, "110": {"c": "from tkinter import *\nfrom random import randint\n\nsecreto = randint(1, 100)\nintentos = 0\n\nventana = Tk()\nventana.title(\"Adivina el número\")\n\nLabel(ventana, text=\"He pensado un número del 1 al 100\").pack(pady=5)\ncaja = Entry(ventana, width=8, font=(\"Arial\", 16), justify=\"center\")\ncaja.pack()\n\npista = Label(ventana, text=\"\", font=(\"Arial\", 12))\npista.pack(pady=5)\n\ndef comprobar():\n    global intentos\n    try:\n        n = int(caja.get())\n    except ValueError:\n        pista.config(text=\"Escribe un número entero\", fg=\"black\")\n        return\n    intentos += 1\n    if n < secreto:\n        pista.config(text=\"Más alto ↑\", fg=\"orange\")\n    elif n > secreto:\n        pista.config(text=\"Más bajo ↓\", fg=\"orange\")\n    else:\n        pista.config(text=f\"¡Acertaste en {intentos} intentos!\", fg=\"green\")\n        boton.config(state=\"disabled\")\n    caja.delete(0, END)\n\nboton = Button(ventana, text=\"Probar\", command=comprobar)\nboton.pack(pady=5)\n\nventana.mainloop()", "h": false, "e": null, "f": null}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

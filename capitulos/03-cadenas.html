@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Cadenas de texto (strings) · Manual de Python 4º ESO</title>
+<meta name="description" content="Manual de Python para 4º ESO con ejemplos interactivos, depurador de VS Code y Tkinter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body>
+<header class="top">
+ <button class="menu" id="menu" aria-expanded="false" aria-controls="side">Índice</button>
+ <a href="../index.html"><b>Python <span>4º ESO</span></b></a>
+ <span class="sp"></span>
+ <span class="status" id="status">Python se carga al ejecutar el primer ejemplo</span>
+</header>
+<div class="backdrop" id="backdrop"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="Capítulos del manual"><a class="home" href="../index.html">Portada e índice</a><span class="grp">Primeros pasos</span><a href="../capitulos/01-introduccion.html">1. Introducción y preparación del entorno</a><span class="grp">Fundamentos</span><a href="../capitulos/02-variables.html">2. Variables y tipos de datos</a><a class="on" aria-current="page" href="../capitulos/03-cadenas.html">3. Cadenas de texto (strings)</a><a href="../capitulos/04-operadores.html">4. Operadores</a><a href="../capitulos/05-condicionales.html">5. Condicionales: if, elif, else</a><a href="../capitulos/06-bucles.html">6. Bucles: while y for</a><a href="../capitulos/07-depurador.html">7. El depurador de VS Code</a><span class="grp">Estructuras de datos y funciones</span><a href="../capitulos/08-listas-tuplas.html">8. Listas y tuplas</a><a href="../capitulos/09-diccionarios.html">9. Diccionarios</a><a href="../capitulos/10-funciones.html">10. Funciones</a><a href="../capitulos/11-excepciones.html">11. Excepciones: try y except</a><span class="grp">Programación orientada a objetos</span><a href="../capitulos/12-clases-objetos.html">12. Clases y objetos</a><a href="../capitulos/13-herencia.html">13. Herencia</a><a href="../capitulos/14-modulos-paquetes.html">14. Módulos y paquetes</a><span class="grp">Interfaces gráficas</span><a href="../capitulos/15-tkinter.html">15. Interfaces gráficas con Tkinter</a><a href="../capitulos/16-proyectos-tkinter.html">16. Proyectos resueltos con Tkinter</a><span class="grp">Repaso</span><a href="../capitulos/17-chuleta.html">Chuleta final</a></nav>
+<main>
+<p class="crumb"><a href="../index.html">Manual de Python</a> › Capítulo 3</p>
+<h2 id="tema-3">3. Cadenas de texto (strings)</h2>
+<p>Un <strong>string</strong> es un texto. Se escribe entre comillas simples <code>' '</code> o dobles <code>" "</code>; las dos valen igual.</p>
+<div class="ex" data-n="17" data-kind="run"><div class="ex-head"><span>Ejemplo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo">saludo = 'Hola'
+saludo = "Hola"</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div></div>
+<p>Las dobles vienen bien si el texto lleva un apóstrofo: <code>"I'm John"</code>. Para textos de varias líneas se usan tres comillas:</p>
+<div class="ex" data-n="18" data-kind="run"><div class="ex-head"><span>Ejemplo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo">frase = """Esto es una frase
+muy larga de más
+de una línea"""</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div></div>
+<h3>Unir textos (concatenar)</h3>
+<p>Con <code>+</code> se pegan dos textos:</p>
+<div class="ex" data-n="19" data-kind="run"><div class="ex-head"><span>Ejemplo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo">nombre = "mundo"
+print("Hola, " + nombre)</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>Hola, mundo</code></pre></details></div>
+<p>No se puede sumar texto y número directamente. Esto da error:</p>
+<div class="ex" data-n="20" data-kind="run"><div class="ex-head"><span>Ejemplo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo">edad = 25
+print("Tengo " + edad + " años")
+# TypeError: can only concatenate str (not "int") to str</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div></div>
+<p>Solución: convertir con <code>str()</code> → <code>"Tengo " + str(edad) + " años"</code>.</p>
+<h3>f-strings: la forma más cómoda</h3>
+<p>Pon una <code>f</code> delante de las comillas y mete las variables entre llaves <code>{ }</code>. También admite operaciones.</p>
+<div class="ex" data-n="21" data-kind="run"><div class="ex-head"><span>Ejemplo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo">nombre = "Nora"
+edad = 22
+print(f"Me llamo {nombre} y tengo {edad} años.")
+
+a = 4
+b = 3
+print(f"{a} x {b} = {a * b}")</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>Me llamo Nora y tengo 22 años.
+4 x 3 = 12</code></pre></details></div>
+<p>Otras formas que verás en código antiguo: <code>"Meses: {} y {}".format("Enero", "Febrero")</code> y <code>" - ".join(["do", "re", "mi"])</code>, que da <code>do - re - mi</code>.</p>
+<h3>Acceder a letras: índices</h3>
+<p>Cada letra tiene una posición que <strong>empieza en 0</strong>. Los índices negativos cuentan desde el final.</p>
+<div class="ex" data-n="22" data-kind="run"><div class="ex-head"><span>Ejemplo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo">frase = "Python"
+print(frase[0])    # P
+print(frase[1])    # y
+print(frase[-1])   # n (la última)</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div></div>
+<h3>Trozos: slicing</h3>
+<p><code>texto[inicio:fin]</code> devuelve desde <code>inicio</code> hasta <code>fin</code>, <strong>sin incluir</strong> <code>fin</code>.</p>
+<div class="ex" data-n="23" data-kind="run"><div class="ex-head"><span>Ejemplo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo">frase = "Aprendiendo Python"
+print(frase[1:5])   # pren
+print(frase[:5])    # Apren  (desde el principio)
+print(frase[12:])   # Python (hasta el final)</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div></div>
+<h3>Métodos útiles</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Qué hace</th>
+<th>Ejemplo con <code>t = "hola mundo"</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>len(t)</code></td>
+<td>Número de caracteres</td>
+<td><code>10</code></td>
+</tr>
+<tr>
+<td><code>t.upper()</code></td>
+<td>Mayúsculas</td>
+<td><code>"HOLA MUNDO"</code></td>
+</tr>
+<tr>
+<td><code>t.lower()</code></td>
+<td>Minúsculas</td>
+<td><code>"hola mundo"</code></td>
+</tr>
+<tr>
+<td><code>t.title()</code></td>
+<td>Mayúscula inicial en cada palabra</td>
+<td><code>"Hola Mundo"</code></td>
+</tr>
+<tr>
+<td><code>t.count("o")</code></td>
+<td>Cuántas veces aparece</td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td><code>t.find("m")</code></td>
+<td>Posición de la primera aparición (−1 si no está)</td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>t.replace("o", "0")</code></td>
+<td>Reemplaza</td>
+<td><code>"h0la mund0"</code></td>
+</tr>
+<tr>
+<td><code>"mun" in t</code></td>
+<td>¿Contiene el texto?</td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>t.isnumeric()</code></td>
+<td>¿Son todo cifras?</td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Ejercicios resueltos</h3>
+<p><strong>Ejercicio 3.1.</strong> Pide un texto y forma otro con sus 3 primeros y sus 3 últimos caracteres. Ejemplo: <code>aprendiendo</code> → <code>aprndo</code>.</p>
+<div class="ex" data-n="24" data-kind="run"><div class="ex-head"><span>Ejercicio 3.1 · tu solución</span><span class="tag">Escribe y ejecuta</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejercicio 3.1 · tu solución"># Ejercicio 3.1: escribe aquí tu solución
+
+</textarea><label class="inp"><span>Entradas: lo que el usuario teclea en cada <code>input()</code>, una línea por cada una</span><textarea rows="3" spellcheck="false" placeholder="Escribe aquí las respuestas, una por línea">aprendiendo</textarea></label><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="sol">Ver solución</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>Escribe una palabra: aprendiendo
+aprndo</code></pre></details></div>
+<p><code>texto[-3:]</code> coge los 3 últimos sin necesidad de calcular <code>len()</code>.</p>
+<p><strong>Ejercicio 3.2.</strong> Pide una posición, una longitud y una frase, y muestra el trozo que empieza en esa posición y tiene esa longitud.</p>
+<div class="ex" data-n="25" data-kind="run"><div class="ex-head"><span>Ejercicio 3.2 · tu solución</span><span class="tag">Escribe y ejecuta</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejercicio 3.2 · tu solución"># Ejercicio 3.2: escribe aquí tu solución
+
+</textarea><label class="inp"><span>Entradas: lo que el usuario teclea en cada <code>input()</code>, una línea por cada una</span><textarea rows="3" spellcheck="false" placeholder="Escribe aquí las respuestas, una por línea">8
+11
+Bienvenido a la clase de programación</textarea></label><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="sol">Ver solución</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>Posición: 8
+Longitud: 11
+Frase: Bienvenido a la clase de programación
+"do a la cla"</code></pre></details></div>
+<p><strong>Ejercicio 3.3.</strong> Pide una frase, la letra a reemplazar y la nueva letra. Muestra cuántas veces aparece y la frase cambiada.</p>
+<div class="ex" data-n="26" data-kind="run"><div class="ex-head"><span>Ejercicio 3.3 · tu solución</span><span class="tag">Escribe y ejecuta</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejercicio 3.3 · tu solución"># Ejercicio 3.3: escribe aquí tu solución
+
+</textarea><label class="inp"><span>Entradas: lo que el usuario teclea en cada <code>input()</code>, una línea por cada una</span><textarea rows="3" spellcheck="false" placeholder="Escribe aquí las respuestas, una por línea">Desarrollar es mi nuevo pasatiempo
+a
+e</textarea></label><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="sol">Ver solución</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>Frase: Desarrollar es mi nuevo pasatiempo
+Letra a reemplazar: a
+Nueva letra: e
+4 apariciones. 'Deserroller es mi nuevo pesetiempo'</code></pre></details></div>
+
+<p class="dl">Los programas de este capítulo, listos para abrir en VS Code, están en la carpeta <code>codigo/03-cadenas/</code> del repositorio.</p>
+<nav class="pager"><a class="prev" href="02-variables.html"><small>← Anterior</small>2. Variables y tipos de datos</a><a class="next" href="04-operadores.html"><small>Siguiente →</small>4. Operadores</a></nav>
+</main>
+</div>
+<script type="application/json" id="data">{"17": {"c": "saludo = 'Hola'\nsaludo = \"Hola\"", "h": false, "e": null, "f": null}, "18": {"c": "frase = \"\"\"Esto es una frase\nmuy larga de más\nde una línea\"\"\"", "h": false, "e": null, "f": null}, "19": {"c": "nombre = \"mundo\"\nprint(\"Hola, \" + nombre)", "h": false, "e": "Hola, mundo", "f": null}, "20": {"c": "edad = 25\nprint(\"Tengo \" + edad + \" años\")\n# TypeError: can only concatenate str (not \"int\") to str", "h": false, "e": null, "f": null}, "21": {"c": "nombre = \"Nora\"\nedad = 22\nprint(f\"Me llamo {nombre} y tengo {edad} años.\")\n\na = 4\nb = 3\nprint(f\"{a} x {b} = {a * b}\")", "h": false, "e": "Me llamo Nora y tengo 22 años.\n4 x 3 = 12", "f": null}, "22": {"c": "frase = \"Python\"\nprint(frase[0])    # P\nprint(frase[1])    # y\nprint(frase[-1])   # n (la última)", "h": false, "e": null, "f": null}, "23": {"c": "frase = \"Aprendiendo Python\"\nprint(frase[1:5])   # pren\nprint(frase[:5])    # Apren  (desde el principio)\nprint(frase[12:])   # Python (hasta el final)", "h": false, "e": null, "f": null}, "24": {"c": "texto = input(\"Escribe una palabra: \")\nresultado = texto[:3] + texto[-3:]\nprint(resultado)", "h": true, "e": "Escribe una palabra: aprendiendo\naprndo", "f": null}, "25": {"c": "posicion = int(input(\"Posición: \"))\nlongitud = int(input(\"Longitud: \"))\nfrase = input(\"Frase: \")\n\ntrozo = frase[posicion:posicion + longitud]\nprint(f'\"{trozo}\"')", "h": true, "e": "Posición: 8\nLongitud: 11\nFrase: Bienvenido a la clase de programación\n\"do a la cla\"", "f": null}, "26": {"c": "frase = input(\"Frase: \")\nvieja = input(\"Letra a reemplazar: \")\nnueva = input(\"Nueva letra: \")\n\nveces = frase.count(vieja)\nprint(f\"{veces} apariciones. '{frase.replace(vieja, nueva)}'\")", "h": true, "e": "Frase: Desarrollar es mi nuevo pasatiempo\nLetra a reemplazar: a\nNueva letra: e\n4 apariciones. 'Deserroller es mi nuevo pesetiempo'", "f": null}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

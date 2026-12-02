@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. Listas y tuplas · Manual de Python 4º ESO</title>
+<meta name="description" content="Manual de Python para 4º ESO con ejemplos interactivos, depurador de VS Code y Tkinter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body>
+<header class="top">
+ <button class="menu" id="menu" aria-expanded="false" aria-controls="side">Índice</button>
+ <a href="../index.html"><b>Python <span>4º ESO</span></b></a>
+ <span class="sp"></span>
+ <span class="status" id="status">Python se carga al ejecutar el primer ejemplo</span>
+</header>
+<div class="backdrop" id="backdrop"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="Capítulos del manual"><a class="home" href="../index.html">Portada e índice</a><span class="grp">Primeros pasos</span><a href="../capitulos/01-introduccion.html">1. Introducción y preparación del entorno</a><span class="grp">Fundamentos</span><a href="../capitulos/02-variables.html">2. Variables y tipos de datos</a><a href="../capitulos/03-cadenas.html">3. Cadenas de texto (strings)</a><a href="../capitulos/04-operadores.html">4. Operadores</a><a href="../capitulos/05-condicionales.html">5. Condicionales: if, elif, else</a><a href="../capitulos/06-bucles.html">6. Bucles: while y for</a><a href="../capitulos/07-depurador.html">7. El depurador de VS Code</a><span class="grp">Estructuras de datos y funciones</span><a class="on" aria-current="page" href="../capitulos/08-listas-tuplas.html">8. Listas y tuplas</a><a href="../capitulos/09-diccionarios.html">9. Diccionarios</a><a href="../capitulos/10-funciones.html">10. Funciones</a><a href="../capitulos/11-excepciones.html">11. Excepciones: try y except</a><span class="grp">Programación orientada a objetos</span><a href="../capitulos/12-clases-objetos.html">12. Clases y objetos</a><a href="../capitulos/13-herencia.html">13. Herencia</a><a href="../capitulos/14-modulos-paquetes.html">14. Módulos y paquetes</a><span class="grp">Interfaces gráficas</span><a href="../capitulos/15-tkinter.html">15. Interfaces gráficas con Tkinter</a><a href="../capitulos/16-proyectos-tkinter.html">16. Proyectos resueltos con Tkinter</a><span class="grp">Repaso</span><a href="../capitulos/17-chuleta.html">Chuleta final</a></nav>
+<main>
+<p class="crumb"><a href="../index.html">Manual de Python</a> › Capítulo 8</p>
+<h2 id="tema-8">8. Listas y tuplas</h2>
+<p>Una <strong>lista</strong> guarda varios valores, en orden, dentro de una sola variable. Se escribe entre corchetes <code>[ ]</code> y puede crecer o cambiar.</p>
+<div class="ex" data-n="50" data-kind="run"><div class="ex-head"><span>Ejemplo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo">alumnos = ["Ane", "Unai", "Itziar", "Mikel"]
+vacia = []
+
+print(alumnos[0])    # Ane (la posición empieza en 0)
+print(alumnos[-1])   # Mikel (la última)
+print(len(alumnos))  # 4 elementos
+
+alumnos[0] = "Nora"  # cambiar un elemento
+print(alumnos)</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>Ane
+Mikel
+4
+['Nora', 'Unai', 'Itziar', 'Mikel']</code></pre></details></div>
+<h3>Métodos de las listas</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lista.append(x)</code></td>
+<td>Añade <code>x</code> al final</td>
+</tr>
+<tr>
+<td><code>lista.insert(0, x)</code></td>
+<td>Inserta <code>x</code> en la posición 0</td>
+</tr>
+<tr>
+<td><code>lista.remove(x)</code></td>
+<td>Borra la primera aparición de <code>x</code></td>
+</tr>
+<tr>
+<td><code>lista.pop()</code></td>
+<td>Saca y devuelve el último elemento</td>
+</tr>
+<tr>
+<td><code>lista.pop(2)</code></td>
+<td>Saca y devuelve el elemento de la posición 2</td>
+</tr>
+<tr>
+<td><code>lista.index(x)</code></td>
+<td>Posición de la primera aparición de <code>x</code></td>
+</tr>
+<tr>
+<td><code>lista.sort()</code></td>
+<td>Ordena la lista de menor a mayor</td>
+</tr>
+<tr>
+<td><code>lista.reverse()</code></td>
+<td>Le da la vuelta</td>
+</tr>
+<tr>
+<td><code>lista.extend(otra)</code></td>
+<td>Añade al final los elementos de <code>otra</code></td>
+</tr>
+<tr>
+<td><code>lista.clear()</code></td>
+<td>La vacía</td>
+</tr>
+<tr>
+<td><code>x in lista</code></td>
+<td><code>True</code> si <code>x</code> está en la lista</td>
+</tr>
+<tr>
+<td><code>sum(lista)</code>, <code>max(lista)</code>, <code>min(lista)</code></td>
+<td>Suma, mayor y menor</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Trozos de una lista</h3>
+<p>Funciona igual que con los textos:</p>
+<div class="ex" data-n="51" data-kind="run"><div class="ex-head"><span>Ejemplo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo">letras = ['a', 'b', 'c', 'd', 'e', 'f']
+print(letras[1:3])   # ['b', 'c']
+print(letras[:3])    # ['a', 'b', 'c']
+print(letras[2:])    # ['c', 'd', 'e', 'f']</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div></div>
+<h3>Recorrer una lista</h3>
+<div class="ex" data-n="52" data-kind="run"><div class="ex-head"><span>Ejemplo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo">for lenguaje in ["Python", "JavaScript", "Java"]:
+    print("Programo en", lenguaje)</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div></div>
+<h3>Tuplas</h3>
+<p>Una <strong>tupla</strong> es como una lista pero <strong>no se puede modificar</strong>. Se escribe entre paréntesis. Sirve para datos fijos, como coordenadas o los días de la semana.</p>
+<div class="ex" data-n="53" data-kind="run"><div class="ex-head"><span>Ejemplo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo">punto = (3, 5)
+print(punto[0])    # 3
+
+# Desempaquetar: repartir los valores en variables
+x, y = punto
+print(x, y)        # 3 5</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div></div>
+<p>Si intentas <code>punto[0] = 7</code> da error: <code>TypeError: 'tuple' object does not support item assignment</code>.</p>
+<h3>Ejercicios resueltos</h3>
+<p><strong>Ejercicio 8.1.</strong> Partiendo de <code>[12, 23, 5, 29, 92, 64]</code>, haz estas operaciones mostrando la lista tras cada una.</p>
+<div class="ex" data-n="54" data-kind="run"><div class="ex-head"><span>Ejercicio 8.1 · tu solución</span><span class="tag">Escribe y ejecuta</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejercicio 8.1 · tu solución"># Ejercicio 8.1: escribe aquí tu solución
+
+</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="sol">Ver solución</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>[64, 12, 23, 5, 29, 92]
+[64, 23, 5, 29, 92, 12]
+[14, 64, 23, 5, 29, 92, 12]
+[14, 64, 23, 5, 29, 92, 12, 239]
+[14, 64, 23, 5, 29, 92, 12, 239, 4, 11, 32]
+[14, 64, 92, 12, 4, 32]
+[4, 12, 14, 32, 64, 92]
+[]</code></pre></details></div>
+<p>En el paso 6 no se borra dentro del mismo bucle que recorre la lista: al borrar, los elementos se desplazan y algunos se saltarían.</p>
+<p><strong>Ejercicio 8.2.</strong> Pide 5 números para una lista y otros 5 para otra, y muestra los que tienen en común.</p>
+<div class="ex" data-n="55" data-kind="run"><div class="ex-head"><span>Ejercicio 8.2 · tu solución</span><span class="tag">Escribe y ejecuta</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejercicio 8.2 · tu solución"># Ejercicio 8.2: escribe aquí tu solución
+
+</textarea><label class="inp"><span>Entradas: lo que el usuario teclea en cada <code>input()</code>, una línea por cada una</span><textarea rows="3" spellcheck="false" placeholder="Escribe aquí las respuestas, una por línea">6
+14
+11
+78
+5
+3
+14
+22
+78
+9</textarea></label><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="sol">Ver solución</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div></div>
+<p>Con <code>[6, 14, 11, 78, 5]</code> y <code>[3, 14, 22, 78, 9]</code> el resultado es <code>En común: [14, 78]</code>.</p>
+
+<p class="dl">Los programas de este capítulo, listos para abrir en VS Code, están en la carpeta <code>codigo/08-listas-tuplas/</code> del repositorio.</p>
+<nav class="pager"><a class="prev" href="07-depurador.html"><small>← Anterior</small>7. El depurador de VS Code</a><a class="next" href="09-diccionarios.html"><small>Siguiente →</small>9. Diccionarios</a></nav>
+</main>
+</div>
+<script type="application/json" id="data">{"50": {"c": "alumnos = [\"Ane\", \"Unai\", \"Itziar\", \"Mikel\"]\nvacia = []\n\nprint(alumnos[0])    # Ane (la posición empieza en 0)\nprint(alumnos[-1])   # Mikel (la última)\nprint(len(alumnos))  # 4 elementos\n\nalumnos[0] = \"Nora\"  # cambiar un elemento\nprint(alumnos)", "h": false, "e": "Ane\nMikel\n4\n['Nora', 'Unai', 'Itziar', 'Mikel']", "f": null}, "51": {"c": "letras = ['a', 'b', 'c', 'd', 'e', 'f']\nprint(letras[1:3])   # ['b', 'c']\nprint(letras[:3])    # ['a', 'b', 'c']\nprint(letras[2:])    # ['c', 'd', 'e', 'f']", "h": false, "e": null, "f": null}, "52": {"c": "for lenguaje in [\"Python\", \"JavaScript\", \"Java\"]:\n    print(\"Programo en\", lenguaje)", "h": false, "e": null, "f": null}, "53": {"c": "punto = (3, 5)\nprint(punto[0])    # 3\n\n# Desempaquetar: repartir los valores en variables\nx, y = punto\nprint(x, y)        # 3 5", "h": false, "e": null, "f": null}, "54": {"c": "lista = [12, 23, 5, 29, 92, 64]\n\n# 1. Quita el último y ponlo al principio\nultimo = lista.pop()\nlista.insert(0, ultimo)\nprint(lista)\n\n# 2. Mueve el segundo elemento al final\nsegundo = lista.pop(1)\nlista.append(segundo)\nprint(lista)\n\n# 3. Añade 14 al principio\nlista.insert(0, 14)\nprint(lista)\n\n# 4. Añade al final la suma de todos\nlista.append(sum(lista))\nprint(lista)\n\n# 5. Fusiona con [4, 11, 32]\nlista.extend([4, 11, 32])\nprint(lista)\n\n# 6. Elimina los impares (creamos una lista nueva solo con los pares)\npares = []\nfor n in lista:\n    if n % 2 == 0:\n        pares.append(n)\nlista = pares\nprint(lista)\n\n# 7. Ordena de menor a mayor\nlista.sort()\nprint(lista)\n\n# 8. Vacía la lista\nlista.clear()\nprint(lista)", "h": true, "e": "[64, 12, 23, 5, 29, 92]\n[64, 23, 5, 29, 92, 12]\n[14, 64, 23, 5, 29, 92, 12]\n[14, 64, 23, 5, 29, 92, 12, 239]\n[14, 64, 23, 5, 29, 92, 12, 239, 4, 11, 32]\n[14, 64, 92, 12, 4, 32]\n[4, 12, 14, 32, 64, 92]\n[]", "f": null}, "55": {"c": "lista1 = []\nlista2 = []\n\nfor i in range(5):\n    lista1.append(int(input(\"Número para la lista 1: \")))\nfor i in range(5):\n    lista2.append(int(input(\"Número para la lista 2: \")))\n\ncomunes = []\nfor n in lista1:\n    if n in lista2 and n not in comunes:\n        comunes.append(n)\nprint(\"En común:\", comunes)", "h": true, "e": null, "f": null}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+
+/* VOICE: claro y cercano, como un buen libro de texto de 4º ESO; nada de adornos.
+   IDEA: el cuaderno de prácticas junto al ordenador: cada ejemplo es un editor que se ejecuta.
+   PICTURE: la portada (editor + ventana Tkinter) y, en cada tema, el propio editor con su visor.
+   COLOUR and TYPE: azul Python profundo + amarillo de acento sobre blanco; Source Sans 3 y JetBrains Mono.
+   LAYOUT: índice lateral fijo en escritorio, cajón en móvil; columna de lectura de 860px. */
+/* BASICS */
+
+.CodeMirror {
+  /* Set height, width, borders, and global font properties here */
+  font-family: monospace;
+  height: 300px;
+  color: black;
+  direction: ltr;
+}
+
+/* PADDING */
+
+.CodeMirror-lines {
+  padding: 4px 0; /* Vertical padding around content */
+}
+.CodeMirror pre.CodeMirror-line,
+.CodeMirror pre.CodeMirror-line-like {
+  padding: 0 4px; /* Horizontal padding of content */
+}
+
+.CodeMirror-scrollbar-filler, .CodeMirror-gutter-filler {
+  background-color: white; /* The little square between H and V scrollbars */
+}
+
+/* GUTTER */
+
+.CodeMirror-gutters {
+  border-right: 1px solid #ddd;
+  background-color: #f7f7f7;
+  white-space: nowrap;
+}
+.CodeMirror-linenumbers {}
+.CodeMirror-linenumber {
+  padding: 0 3px 0 5px;
+  min-width: 20px;
+  text-align: right;
+  color: #999;
+  white-space: nowrap;
+}
+
+.CodeMirror-guttermarker { color: black; }
+.CodeMirror-guttermarker-subtle { color: #999; }
+
+/* CURSOR */
+
+.CodeMirror-cursor {
+  border-left: 1px solid black;
+  border-right: none;
+  width: 0;
+}
+/* Shown when moving in bi-directional text */
+.CodeMirror div.CodeMirror-secondarycursor {
+  border-left: 1px solid silver;
+}
+.cm-fat-cursor .CodeMirror-cursor {
+  width: auto;
+  border: 0 !important;
+  background: #7e7;
+}
+.cm-fat-cursor div.CodeMirror-cursors {
+  z-index: 1;
+}
+.cm-fat-cursor .CodeMirror-line::selection,
+.cm-fat-cursor .CodeMirror-line > span::selection, 
+.cm-fat-cursor .CodeMirror-line > span > span::selection { background: transparent; }
+.cm-fat-cursor .CodeMirror-line::-moz-selection,
+.cm-fat-cursor .CodeMirror-line > span::-moz-selection,
+.cm-fat-cursor .CodeMirror-line > span > span::-moz-selection { background: transparent; }
+.cm-fat-cursor { caret-color: transparent; }
+@-moz-keyframes blink {
+  0% {}
+  50% { background-color: transparent; }
+  100% {}
+}
+@-webkit-keyframes blink {
+  0% {}
+  50% { background-color: transparent; }
+  100% {}
+}
+@keyframes blink {
+  0% {}
+  50% { background-color: transparent; }
+  100% {}
+}
+
+/* Can style cursor different in overwrite (non-insert) mode */
+.CodeMirror-overwrite .CodeMirror-cursor {}
+
+.cm-tab { display: inline-block; text-decoration: inherit; }
+
+.CodeMirror-rulers {
+  position: absolute;
+  left: 0; right: 0; top: -50px; bottom: 0;
+  overflow: hidden;
+}
+.CodeMirror-ruler {
+  border-left: 1px solid #ccc;
+  top: 0; bottom: 0;
+  position: absolute;
+}
+
+/* DEFAULT THEME */
+
+.cm-s-default .cm-header {color: blue;}
+.cm-s-default .cm-quote {color: #090;}
+.cm-negative {color: #d44;}
+.cm-positive {color: #292;}
+.cm-header, .cm-strong {font-weight: bold;}
+.cm-em {font-style: italic;}
+.cm-link {text-decoration: underline;}
+.cm-strikethrough {text-decoration: line-through;}
+
+.cm-s-default .cm-keyword {color: #708;}
+.cm-s-default .cm-atom {color: #219;}
+.cm-s-default .cm-number {color: #164;}
+.cm-s-default .cm-def {color: #00f;}
+.cm-s-default .cm-variable,
+.cm-s-default .cm-punctuation,
+.cm-s-default .cm-property,
+.cm-s-default .cm-operator {}
+.cm-s-default .cm-variable-2 {color: #05a;}
+.cm-s-default .cm-variable-3, .cm-s-default .cm-type {color: #085;}
+.cm-s-default .cm-comment {color: #a50;}
+.cm-s-default .cm-string {color: #a11;}
+.cm-s-default .cm-string-2 {color: #f50;}
+.cm-s-default .cm-meta {color: #555;}
+.cm-s-default .cm-qualifier {color: #555;}
+.cm-s-default .cm-builtin {color: #30a;}
+.cm-s-default .cm-bracket {color: #997;}
+.cm-s-default .cm-tag {color: #170;}
+.cm-s-default .cm-attribute {color: #00c;}
+.cm-s-default .cm-hr {color: #999;}
+.cm-s-default .cm-link {color: #00c;}
+
+.cm-s-default .cm-error {color: #f00;}
+.cm-invalidchar {color: #f00;}
+
+.CodeMirror-composing { border-bottom: 2px solid; }
+
+/* Default styles for common addons */
+
+div.CodeMirror span.CodeMirror-matchingbracket {color: #0b0;}
+div.CodeMirror span.CodeMirror-nonmatchingbracket {color: #a22;}
+.CodeMirror-matchingtag { background: rgba(255, 150, 0, .3); }
+.CodeMirror-activeline-background {background: #e8f2ff;}
+
+/* STOP */
+
+/* The rest of this file contains styles related to the mechanics of
+   the editor. You probably shouldn't touch them. */
+
+.CodeMirror {
+  position: relative;
+  overflow: hidden;
+  background: white;
+}
+
+.CodeMirror-scroll {
+  overflow: scroll !important; /* Things will break if this is overridden */
+  /* 50px is the magic margin used to hide the element's real scrollbars */
+  /* See overflow: hidden in .CodeMirror */
+  margin-bottom: -50px; margin-right: -50px;
+  padding-bottom: 50px;
+  height: 100%;
+  outline: none; /* Prevent dragging from highlighting the element */
+  position: relative;
+  z-index: 0;
+}
+.CodeMirror-sizer {
+  position: relative;
+  border-right: 50px solid transparent;
+}
+
+/* The fake, visible scrollbars. Used to force redraw during scrolling
+   before actual scrolling happens, thus preventing shaking and
+   flickering artifacts. */
+.CodeMirror-vscrollbar, .CodeMirror-hscrollbar, .CodeMirror-scrollbar-filler, .CodeMirror-gutter-filler {
+  position: absolute;
+  z-index: 6;
+  display: none;
+  outline: none;
+}
+.CodeMirror-vscrollbar {
+  right: 0; top: 0;
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+.CodeMirror-hscrollbar {
+  bottom: 0; left: 0;
+  overflow-y: hidden;
+  overflow-x: scroll;
+}
+.CodeMirror-scrollbar-filler {
+  right: 0; bottom: 0;
+}
+.CodeMirror-gutter-filler {
+  left: 0; bottom: 0;
+}
+
+.CodeMirror-gutters {
+  position: absolute; left: 0; top: 0;
+  min-height: 100%;
+  z-index: 3;
+}
+.CodeMirror-gutter {
+  white-space: normal;
+  height: 100%;
+  display: inline-block;
+  vertical-align: top;
+  margin-bottom: -50px;
+}
+.CodeMirror-gutter-wrapper {
+  position: absolute;
+  z-index: 4;
+  background: none !important;
+  border: none !important;
+}
+.CodeMirror-gutter-background {
+  position: absolute;
+  top: 0; bottom: 0;
+  z-index: 4;
+}
+.CodeMirror-gutter-elt {
+  position: absolute;
+  cursor: default;
+  z-index: 4;
+}
+.CodeMirror-gutter-wrapper ::selection { background-color: transparent }
+.CodeMirror-gutter-wrapper ::-moz-selection { background-color: transparent }
+
+.CodeMirror-lines {
+  cursor: text;
+  min-height: 1px; /* prevents collapsing before first draw */
+}
+.CodeMirror pre.CodeMirror-line,
+.CodeMirror pre.CodeMirror-line-like {
+  /* Reset some styles that the rest of the page might have set */
+  -moz-border-radius: 0; -webkit-border-radius: 0; border-radius: 0;
+  border-width: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  margin: 0;
+  white-space: pre;
+  word-wrap: normal;
+  line-height: inherit;
+  color: inherit;
+  z-index: 2;
+  position: relative;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-variant-ligatures: contextual;
+  font-variant-ligatures: contextual;
+}
+.CodeMirror-wrap pre.CodeMirror-line,
+.CodeMirror-wrap pre.CodeMirror-line-like {
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  word-break: normal;
+}
+
+.CodeMirror-linebackground {
+  position: absolute;
+  left: 0; right: 0; top: 0; bottom: 0;
+  z-index: 0;
+}
+
+.CodeMirror-linewidget {
+  position: relative;
+  z-index: 2;
+  padding: 0.1px; /* Force widget margins to stay inside of the container */
+}
+
+.CodeMirror-widget {}
+
+.CodeMirror-rtl pre { direction: rtl; }
+
+.CodeMirror-code {
+  outline: none;
+}
+
+/* Force content-box sizing for the elements where we expect it */
+.CodeMirror-scroll,
+.CodeMirror-sizer,
+.CodeMirror-gutter,
+.CodeMirror-gutters,
+.CodeMirror-linenumber {
+  -moz-box-sizing: content-box;
+  box-sizing: content-box;
+}
+
+.CodeMirror-measure {
+  position: absolute;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.CodeMirror-cursor {
+  position: absolute;
+  pointer-events: none;
+}
+.CodeMirror-measure pre { position: static; }
+
+div.CodeMirror-cursors {
+  visibility: hidden;
+  position: relative;
+  z-index: 3;
+}
+div.CodeMirror-dragcursors {
+  visibility: visible;
+}
+
+.CodeMirror-focused div.CodeMirror-cursors {
+  visibility: visible;
+}
+
+.CodeMirror-selected { background: #d9d9d9; }
+.CodeMirror-focused .CodeMirror-selected { background: #d7d4f0; }
+.CodeMirror-crosshair { cursor: crosshair; }
+.CodeMirror-line::selection, .CodeMirror-line > span::selection, .CodeMirror-line > span > span::selection { background: #d7d4f0; }
+.CodeMirror-line::-moz-selection, .CodeMirror-line > span::-moz-selection, .CodeMirror-line > span > span::-moz-selection { background: #d7d4f0; }
+
+.cm-searching {
+  background-color: #ffa;
+  background-color: rgba(255, 255, 0, .4);
+}
+
+/* Used to force a border model for a node */
+.cm-force-border { padding-right: .1px; }
+
+@media print {
+  /* Hide the cursor when printing */
+  .CodeMirror div.CodeMirror-cursors {
+    visibility: hidden;
+  }
+}
+
+/* See issue #2901 */
+.cm-tab-wrap-hack:after { content: ''; }
+
+/* Help users use markselection to safely style text background */
+span.CodeMirror-selectedtext { background: none; }
+
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1621);--ink:light-dark(#1b2430,#e3e9f1);--mute:light-dark(#5b6878,#9aa8ba);
+ --line:light-dark(#dde3ea,#253244);--soft:light-dark(#f3f6f9,#16202d);--blue:light-dark(#2b5b84,#7fb2e5);
+ --blue-d:light-dark(#1f4466,#a9cdf2);--yel:#ffd43b;--ok:light-dark(#1b7f45,#6fd39a);--err:light-dark(#b3261e,#ff8a80);
+ --ed:#1e1e1e;--ed-ink:#d4d4d4;--scr:light-dark(#f7f9fb,#0b1119)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+code,pre,.CodeMirror,textarea.src{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+a{color:var(--blue)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:56px;padding:0 max(3vw,14px);
+ background:#1f4466;color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.top b{font-size:18px;letter-spacing:.2px}.top b span{color:var(--yel)}
+.top .sp{flex:1}
+.top .status{font-size:14px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu{display:none;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:8px;height:40px;padding:0 14px;font:inherit;font-size:15px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1240px;margin:0 auto}
+.side{position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;padding:20px 10px 40px 16px;border-right:1px solid var(--line)}
+.side a{display:block;padding:7px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35}
+.side a:hover{background:var(--soft)}
+.side a.on{background:var(--blue);color:#fff}
+main{padding:28px clamp(16px,4vw,56px) 80px;max-width:900px}
+.hero img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 10px 30px rgba(15,30,51,.25)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:26px 0 6px;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.15;margin:56px 0 14px;padding-top:18px;border-top:3px solid var(--yel);text-wrap:balance}
+h3{font-size:21px;margin:30px 0 8px}
+p,li{max-width:70ch}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+:not(pre)>code{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:.88em}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+pre{overflow-x:auto;margin:12px 0;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5}
+pre.console{background:var(--scr);border:1px solid var(--line)}
+pre.static{background:var(--ed);color:var(--ed-ink)}
+.shot{margin:16px 0 22px;text-align:center}
+.shot img{max-width:100%;height:auto;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+figcaption{color:var(--mute);font-size:14.5px;margin-top:6px}
+.callout{background:light-dark(#fff8d6,#2a2410);border:1px solid light-dark(#f1d77a,#5a4a14);border-radius:12px;padding:14px 18px;margin:18px 0}
+.callout p{margin:.3em 0}
+/* example card */
+.ex{border:1px solid var(--line);border-radius:12px;margin:16px 0 22px;overflow:hidden;background:var(--bg)}
+.ex-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;background:var(--soft);
+ border-bottom:1px solid var(--line);font-weight:700;font-size:15px;color:var(--blue-d)}
+.tag{font-weight:600;font-size:13px;color:var(--mute);white-space:nowrap}
+textarea.src{display:block;width:100%;border:0;margin:0;padding:12px 14px;background:var(--ed);color:var(--ed-ink);font-size:14px;
+ line-height:1.5;resize:vertical;min-height:90px;tab-size:4;outline:none}
+.CodeMirror{height:auto;background:var(--ed);color:var(--ed-ink);font-size:14px;line-height:1.5;padding:6px 0}
+.CodeMirror-scroll{min-height:70px}
+.CodeMirror-gutters{background:#1a1a1a;border-right:1px solid #2c2c2c}
+.CodeMirror-linenumber{color:#6e7681}
+.CodeMirror-cursor{border-left:2px solid #fff}
+.CodeMirror-selected,.CodeMirror-focused .CodeMirror-selected{background:#264f78}
+.CodeMirror-matchingbracket{color:#fff !important;outline:1px solid #888}
+.cm-keyword{color:#c586c0}.cm-def{color:#dcdcaa}.cm-builtin{color:#4ec9b0}.cm-string{color:#ce9178}.cm-number{color:#b5cea8}
+.cm-comment{color:#6a9955;font-style:italic}.cm-variable-2,.cm-property{color:#9cdcfe}.cm-operator{color:#d4d4d4}.cm-meta{color:#dcdcaa}
+.cm-atom{color:#569cd6}.cm-variable{color:#9cdcfe}.cm-error{color:#f48771}
+.inp{display:block;padding:10px 14px;border-top:1px solid #333;background:#252526;color:#cfcfcf;font-size:14px}
+.inp span{display:block;margin-bottom:6px}
+.inp code{background:#333;border-color:#444;color:#eee}
+.inp textarea{width:100%;font:15px/1.45 "JetBrains Mono",monospace;background:#1b1b1b;color:#f0f0f0;border:1px solid #444;border-radius:6px;padding:8px 10px;resize:vertical}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);background:var(--soft)}
+.bar button{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.bar button:hover{border-color:var(--blue)}
+.bar button.run{background:#2b5b84;border-color:#2b5b84;color:#fff}
+.bar button.run:hover{background:#1f4466}
+.bar button.stop{background:var(--err);border-color:var(--err);color:#fff}
+.bar button:disabled{opacity:.6;cursor:wait}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.kbd{margin-left:auto;font-size:13px;color:var(--mute)}
+.out{border-top:1px solid var(--line)}
+.out-head{padding:6px 14px;font-size:13px;font-weight:700;color:var(--mute);background:var(--scr);border-bottom:1px dashed var(--line)}
+.screen{margin:0;border-radius:0;background:var(--scr);min-height:52px;max-height:420px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.screen .e{color:var(--err)}.screen .in{color:var(--blue);font-weight:600}.dim{color:var(--mute);font-family:"Source Sans 3",sans-serif;font-size:15px}
+.verdict{padding:8px 14px;font-size:15px;font-weight:600;border-top:1px solid var(--line)}
+.verdict.good{color:var(--ok)}.verdict.meh{color:var(--mute);font-weight:400}
+details.expected{border-top:1px solid var(--line);padding:6px 14px}
+details.expected summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:15px;min-height:32px;display:flex;align-items:center}
+details.expected pre{margin:8px 0}
+.note{margin:0;padding:10px 14px;font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
+.backdrop{display:none}
+@media (max-width:960px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .menu{display:inline-block}
+ .side{position:fixed;left:0;top:56px;bottom:0;width:min(86vw,320px);height:auto;background:var(--bg);z-index:30;transform:translateX(-102%);
+  transition:transform .2s;border-right:1px solid var(--line);box-shadow:4px 0 20px rgba(0,0,0,.2)}
+ body.nav-open .side{transform:none}
+ body.nav-open .backdrop{display:block;position:fixed;inset:56px 0 0 0;background:rgba(0,0,0,.35);z-index:25}
+ .top .status{display:none}
+}
+@media (max-width:600px){body{font-size:16px}table{font-size:13.5px}.kbd{display:none}main{padding-top:16px}}
+
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:56px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;max-width:48%;min-height:44px}
+.pager a small{color:var(--mute);font-size:13px}.pager a.next{margin-left:auto;text-align:right}
+.pager a:hover{border-color:var(--blue)}
+.crumb{font-size:15px;margin:0 0 4px}.crumb a{text-decoration:none}
+.side .grp{display:block;margin:16px 12px 4px;font-size:13px;font-weight:700;color:var(--mute)}
+.side .home{font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:12px 0 26px}
+.cards a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.cards a:hover{border-color:var(--blue);background:var(--soft)}
+.cards b{display:block;color:var(--blue-d);font-size:17px;line-height:1.3}
+.cards span{color:var(--mute);font-size:14px}
+.dl{font-size:15px;color:var(--mute)}
+main h2:first-of-type{border-top:0;margin-top:8px;padding-top:0}
+.top a{color:inherit;text-decoration:none}

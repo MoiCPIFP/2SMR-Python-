@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. Interfaces gráficas con Tkinter · Manual de Python 4º ESO</title>
+<meta name="description" content="Manual de Python para 4º ESO con ejemplos interactivos, depurador de VS Code y Tkinter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/manual.css">
+</head>
+<body>
+<header class="top">
+ <button class="menu" id="menu" aria-expanded="false" aria-controls="side">Índice</button>
+ <a href="../index.html"><b>Python <span>4º ESO</span></b></a>
+ <span class="sp"></span>
+ <span class="status" id="status">Python se carga al ejecutar el primer ejemplo</span>
+</header>
+<div class="backdrop" id="backdrop"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="Capítulos del manual"><a class="home" href="../index.html">Portada e índice</a><span class="grp">Primeros pasos</span><a href="../capitulos/01-introduccion.html">1. Introducción y preparación del entorno</a><span class="grp">Fundamentos</span><a href="../capitulos/02-variables.html">2. Variables y tipos de datos</a><a href="../capitulos/03-cadenas.html">3. Cadenas de texto (strings)</a><a href="../capitulos/04-operadores.html">4. Operadores</a><a href="../capitulos/05-condicionales.html">5. Condicionales: if, elif, else</a><a href="../capitulos/06-bucles.html">6. Bucles: while y for</a><a href="../capitulos/07-depurador.html">7. El depurador de VS Code</a><span class="grp">Estructuras de datos y funciones</span><a href="../capitulos/08-listas-tuplas.html">8. Listas y tuplas</a><a href="../capitulos/09-diccionarios.html">9. Diccionarios</a><a href="../capitulos/10-funciones.html">10. Funciones</a><a href="../capitulos/11-excepciones.html">11. Excepciones: try y except</a><span class="grp">Programación orientada a objetos</span><a href="../capitulos/12-clases-objetos.html">12. Clases y objetos</a><a href="../capitulos/13-herencia.html">13. Herencia</a><a href="../capitulos/14-modulos-paquetes.html">14. Módulos y paquetes</a><span class="grp">Interfaces gráficas</span><a class="on" aria-current="page" href="../capitulos/15-tkinter.html">15. Interfaces gráficas con Tkinter</a><a href="../capitulos/16-proyectos-tkinter.html">16. Proyectos resueltos con Tkinter</a><span class="grp">Repaso</span><a href="../capitulos/17-chuleta.html">Chuleta final</a></nav>
+<main>
+<p class="crumb"><a href="../index.html">Manual de Python</a> › Capítulo 15</p>
+<h2 id="tema-15">15. Interfaces gráficas con Tkinter</h2>
+<p><strong>Tkinter</strong> es el paquete de Python para crear programas con ventanas, botones y cajas de texto (interfaces gráficas o GUI). Viene incluido con Python, así que no hay que instalar nada (en Linux: <code>sudo apt install python3-tk</code>).</p>
+<p>Una ventana de Tkinter se construye con <strong>widgets</strong> (etiquetas, botones, cajas de texto…) colocados dentro de la ventana principal.</p>
+<h3>15.1 Tu primera ventana</h3>
+<div class="ex" data-n="92" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">from tkinter import *
+
+ventana = Tk()
+ventana.title("Bienvenido a mi App")
+ventana.geometry("350x200")   # ancho x alto en píxeles
+ventana.mainloop()</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<p>Resultado: se abre una ventana vacía de 350 × 200 píxeles con ese título.</p>
+<figure class="shot"><img src="../assets/img/t15_1_ventana.png" alt="Ventana vacía con el título «Bienvenido a mi App»"><figcaption>Captura: la primera ventana, de 350 × 200 píxeles.</figcaption></figure>
+<ul>
+<li><code>Tk()</code> crea la ventana principal (la raíz, donde van los demás widgets).</li>
+<li><code>mainloop()</code> mantiene la ventana abierta esperando a que el usuario haga algo. <strong>Va siempre al final</strong>. Si se te olvida, no aparece nada.</li>
+</ul>
+<p>Verás también la forma <code>import tkinter as tk</code>, que obliga a escribir <code>tk.Label</code>, <code>tk.Button</code>, etc. Funciona igual; en este manual usamos <code>from tkinter import *</code> por sencillez.</p>
+<h3>15.2 Etiquetas: Label</h3>
+<p>Una etiqueta muestra un texto. Se crea y después se <strong>coloca</strong> con un gestor de geometría (aquí, <code>grid</code>).</p>
+<div class="ex" data-n="93" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">from tkinter import *
+
+ventana = Tk()
+ventana.geometry("350x200")
+
+lbl = Label(ventana, text="Hola", font=("Arial", 30, "bold"))
+lbl.grid(column=0, row=0)
+
+ventana.mainloop()</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<figure class="shot"><img src="../assets/img/t15_2_label.png" alt="Etiqueta «Hola» en grande"><figcaption>Captura: la etiqueta en la fila 0, columna 0 (arriba a la izquierda).</figcaption></figure>
+<p><strong>Muy importante</strong>: un widget que no se coloca con <code>grid()</code>, <code>pack()</code> o <code>place()</code> existe pero <strong>no se ve</strong>.</p>
+<h3>15.3 Botones y el evento clic: Button</h3>
+<p>Un botón ejecuta una función al pulsarlo. La función se indica con <code>command</code>.</p>
+<div class="ex" data-n="94" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">from tkinter import *
+
+ventana = Tk()
+ventana.geometry("350x200")
+
+lbl = Label(ventana, text="Hola")
+lbl.grid(column=0, row=0)
+
+def clic():
+    lbl.config(text="¡Has pulsado el botón!")
+
+btn = Button(ventana, text="Púlsame", command=clic)
+btn.grid(column=1, row=0)
+
+ventana.mainloop()</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<figure class="shot"><img src="../assets/img/t15_3_boton.png" alt="Ventana tras pulsar el botón"><figcaption>Captura: después de pulsar el botón, la etiqueta ha cambiado su texto.</figcaption></figure>
+<ul>
+<li>Se escribe <code>command=clic</code>, <strong>sin paréntesis</strong>. Con paréntesis, la función se ejecutaría al crear el botón, no al pulsarlo.</li>
+<li><code>config()</code> (o <code>configure()</code>) cambia una propiedad de un widget ya creado.</li>
+<li>El botón va en la columna 1. Si lo pusieras en la 0, taparía a la etiqueta.</li>
+</ul>
+<h3>15.4 Cajas de texto: Entry</h3>
+<p><code>Entry</code> es una caja donde el usuario escribe. Con <code>get()</code> se lee lo escrito.</p>
+<div class="ex" data-n="95" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">from tkinter import *
+
+ventana = Tk()
+ventana.title("Mi primera App")
+ventana.geometry("350x200")
+
+etiqueta = Label(ventana, text="Escribe tu nombre:")
+etiqueta.grid(column=0, row=0)
+
+caja = Entry(ventana, width=15)
+caja.grid(column=1, row=0)
+
+def saludar():
+    nombre = caja.get()
+    etiqueta.config(text="¡Hola, " + nombre + "!")
+
+boton = Button(ventana, text="Saludar", command=saludar)
+boton.grid(column=2, row=0)
+
+ventana.mainloop()</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<p>Resultado: al escribir "Ane" y pulsar <em>Saludar</em>, la etiqueta cambia a "¡Hola, Ane!".</p>
+<figure class="shot"><img src="../assets/img/t15_4_entry.png" alt="Ventana que saluda a Ane"><figcaption>Captura: tras escribir «Ane» y pulsar Saludar.</figcaption></figure>
+<p>Otros métodos de <code>Entry</code>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>caja.get()</code></td>
+<td>Devuelve el texto escrito (siempre como texto: usa <code>int()</code> o <code>float()</code> para números)</td>
+</tr>
+<tr>
+<td><code>caja.delete(0, END)</code></td>
+<td>Borra todo el contenido</td>
+</tr>
+<tr>
+<td><code>caja.insert(0, "texto")</code></td>
+<td>Escribe un texto en la caja</td>
+</tr>
+<tr>
+<td><code>caja.focus()</code></td>
+<td>Pone el cursor en la caja</td>
+</tr>
+</tbody>
+</table></div>
+<h3>15.5 Variables de control</h3>
+<p>Son variables especiales de Tkinter que se <strong>enlazan</strong> a un widget: si cambia la variable, el widget se actualiza solo, y al revés.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Guarda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IntVar()</code></td>
+<td>Entero</td>
+</tr>
+<tr>
+<td><code>DoubleVar()</code></td>
+<td>Decimal</td>
+</tr>
+<tr>
+<td><code>StringVar()</code></td>
+<td>Texto</td>
+</tr>
+<tr>
+<td><code>BooleanVar()</code></td>
+<td>True/False</td>
+</tr>
+</tbody>
+</table></div>
+<p>Se crean después de <code>Tk()</code>. Con <code>set()</code> se cambia el valor y con <code>get()</code> se lee. Se enlazan con <code>textvariable</code> (en Label y Entry) o <code>variable</code> (en Radiobutton y Checkbutton).</p>
+<div class="ex" data-n="96" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">from tkinter import *
+
+ventana = Tk()
+contador = IntVar(value=0)
+
+def sumar():
+    contador.set(contador.get() + 1)
+
+Label(ventana, textvariable=contador, font=("Arial", 40)).pack(pady=10)
+Button(ventana, text="+1", command=sumar).pack()
+
+ventana.mainloop()</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<p>Resultado: cada clic en <em>+1</em> aumenta el número de la etiqueta, sin tener que llamar a <code>config()</code>.</p>
+<figure class="shot"><img src="../assets/img/t15_5_contador.png" alt="Contador mostrando 3"><figcaption>Captura: el contador tras tres clics.</figcaption></figure>
+<h3>15.6 Opciones: Radiobutton y Checkbutton</h3>
+<p>Los <strong>Radiobutton</strong> permiten elegir <strong>una</strong> opción de un grupo. Todos los del grupo comparten la misma variable de control y cada uno tiene un <code>value</code> <strong>distinto</strong>. Los <strong>Checkbutton</strong> son casillas que se marcan o desmarcan.</p>
+<div class="ex" data-n="97" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">from tkinter import *
+from tkinter import messagebox
+
+ventana = Tk()
+ventana.title("Elige tu asignatura")
+
+seleccion = StringVar(value="Mates")
+
+Radiobutton(ventana, text="Matemáticas", value="Mates", variable=seleccion).grid(column=0, row=0, sticky=W)
+Radiobutton(ventana, text="Tecnología", value="Tecno", variable=seleccion).grid(column=0, row=1, sticky=W)
+Radiobutton(ventana, text="Inglés", value="Inglés", variable=seleccion).grid(column=0, row=2, sticky=W)
+
+acepto = BooleanVar()
+Checkbutton(ventana, text="Acepto las normas", variable=acepto).grid(column=0, row=3, sticky=W)
+
+def enviar():
+    if acepto.get():
+        messagebox.showinfo("Elección", "Has elegido " + seleccion.get())
+    else:
+        messagebox.showwarning("Aviso", "Debes aceptar las normas")
+
+Button(ventana, text="Enviar", command=enviar).grid(column=0, row=4)
+
+ventana.mainloop()</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<figure class="shot"><img src="../assets/img/t15_6_opciones.png" alt="Radiobutton con Tecnología elegida y casilla marcada"><figcaption>Captura: Tecnología elegida y la casilla marcada.</figcaption></figure>
+<figure class="shot"><img src="../assets/img/t15_7_mensaje.png" alt="Mensaje «Has elegido Tecno»"><figcaption>Captura: el mensaje que aparece al pulsar Enviar.</figcaption></figure>
+<p>Un <code>Radiobutton</code> también admite <code>command=funcion</code> para reaccionar en cuanto se elige.</p>
+<h3>15.7 Ventanas de mensaje: messagebox</h3>
+<p>Hay que importarlo aparte: <code>from tkinter import messagebox</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Muestra</th>
+<th>Devuelve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>messagebox.showinfo("Título", "Texto")</code></td>
+<td>Información</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>messagebox.showwarning("Título", "Texto")</code></td>
+<td>Aviso</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>messagebox.showerror("Título", "Texto")</code></td>
+<td>Error</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>messagebox.askyesno("Título", "¿Seguro?")</code></td>
+<td>Pregunta Sí/No</td>
+<td><code>True</code> o <code>False</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="ex" data-n="98" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">def salir():
+    if messagebox.askyesno("Salir", "¿Quieres cerrar el programa?"):
+        ventana.destroy()   # cierra la ventana</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<h3>15.8 Configurar el aspecto</h3>
+<p>Estas opciones se pueden poner al crear el widget o después con <code>config()</code>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Qué cambia</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bg</code></td>
+<td>Color de fondo</td>
+<td><code>bg="lightblue"</code> o <code>bg="#aaaaaa"</code></td>
+</tr>
+<tr>
+<td><code>fg</code></td>
+<td>Color del texto</td>
+<td><code>fg="darkgreen"</code></td>
+</tr>
+<tr>
+<td><code>font</code></td>
+<td>Fuente: (nombre, tamaño, estilo)</td>
+<td><code>font=("Arial", 18, "bold")</code></td>
+</tr>
+<tr>
+<td><code>width</code> / <code>height</code></td>
+<td>Ancho (en caracteres) y alto (en líneas)</td>
+<td><code>width=20</code></td>
+</tr>
+<tr>
+<td><code>bd</code></td>
+<td>Grosor del borde</td>
+<td><code>bd=4</code></td>
+</tr>
+<tr>
+<td><code>relief</code></td>
+<td>Estilo del borde: flat, sunken, raised, groove, solid, ridge</td>
+<td><code>relief="ridge"</code></td>
+</tr>
+<tr>
+<td><code>padx</code> / <code>pady</code></td>
+<td>Espacio interior</td>
+<td><code>padx=10</code></td>
+</tr>
+<tr>
+<td><code>cursor</code></td>
+<td>Forma del ratón encima: hand2, cross, watch, pencil</td>
+<td><code>cursor="hand2"</code></td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>Activar o desactivar</td>
+<td><code>state="disabled"</code></td>
+</tr>
+<tr>
+<td><code>command</code></td>
+<td>Función al pulsar (botones)</td>
+<td><code>command=mi_funcion</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="ex" data-n="99" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">from tkinter import *
+
+ventana = Tk()
+ventana.title("Estilos")
+
+lbl = Label(ventana, text="Texto con estilo")
+lbl.config(bg="lightblue", fg="darkgreen", font=("Arial", 18, "bold"),
+           bd=4, relief="ridge", padx=10, pady=5, cursor="hand2")
+lbl.pack(pady=10)
+
+boton = Button(ventana, text="No disponible", state="disabled")
+boton.pack(pady=5)
+
+ventana.mainloop()</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<figure class="shot"><img src="../assets/img/t15_8_estilos.png" alt="Etiqueta con colores, borde y fuente, y botón desactivado"><figcaption>Captura: etiqueta con estilo y botón desactivado (en gris).</figcaption></figure>
+<p>En macOS no se puede cambiar el color de fondo de los botones: siempre salen blancos. Lo más parecido es <code>highlightbackground</code>, que colorea el borde exterior.</p>
+<h3>15.9 Imágenes: PhotoImage</h3>
+<p><code>PhotoImage</code> carga una imagen <strong>PNG o GIF</strong> para mostrarla en un Label o un Button.</p>
+<div class="ex" data-n="100" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">from tkinter import *
+
+ventana = Tk()
+ventana.title("Imagen")
+
+imagen = PhotoImage(file="logo.png")   # el archivo debe estar en la misma carpeta
+lbl = Label(ventana, image=imagen)
+lbl.pack()
+
+ventana.mainloop()</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<p>Solo se puede cambiar el tamaño por factores enteros:</p>
+<div class="ex" data-n="101" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">pequena = imagen.subsample(2, 2)   # la mitad de tamaño
+grande = imagen.zoom(2, 2)         # el doble de tamaño</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<p>Si la imagen está dentro de una función, guárdala también en una variable que no desaparezca (por ejemplo <code>lbl.imagen = imagen</code>). Si no, Python la borra de la memoria y el Label sale vacío.</p>
+<h3>15.10 Colocar los widgets: pack, grid y place</h3>
+<p>Todo widget necesita un <strong>gestor de geometría</strong> para aparecer. No mezcles <code>pack</code> y <code>grid</code> en la misma ventana.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Gestor</th>
+<th>Cómo coloca</th>
+<th>Cuándo usarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pack()</code></td>
+<td>Uno detrás de otro, apilados (arriba, abajo, izquierda o derecha)</td>
+<td>Ventanas sencillas, en columna</td>
+</tr>
+<tr>
+<td><code>grid()</code></td>
+<td>En una tabla de filas y columnas</td>
+<td>Formularios y calculadoras (el más útil)</td>
+</tr>
+<tr>
+<td><code>place()</code></td>
+<td>En coordenadas exactas (x, y)</td>
+<td>Casos muy concretos</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>pack</strong>:</p>
+<div class="ex" data-n="102" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">from tkinter import *
+
+ventana = Tk()
+ventana.geometry("300x200")
+
+Label(ventana, text="Arriba", bg="lightblue").pack(side=TOP, fill=X)
+Label(ventana, text="Abajo", bg="lightgreen").pack(side=BOTTOM, fill=X)
+Label(ventana, text="Izquierda", bg="khaki").pack(side=LEFT, fill=Y)
+Label(ventana, text="Centro", bg="white").pack(expand=True)
+
+ventana.mainloop()</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<figure class="shot"><img src="../assets/img/t15_10_pack.png" alt="Cuatro etiquetas colocadas con pack"><figcaption>Captura: resultado de pack con side, fill y expand.</figcaption></figure>
+<p><code>fill=X</code> estira el widget a lo ancho; <code>expand=True</code> le da el espacio sobrante.</p>
+<p><strong>grid</strong> (un formulario):</p>
+<div class="ex" data-n="103" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">from tkinter import *
+
+ventana = Tk()
+ventana.title("Formulario")
+
+Label(ventana, text="Nombre:").grid(row=0, column=0, sticky=E, padx=5, pady=5)
+Entry(ventana).grid(row=0, column=1, padx=5, pady=5)
+Label(ventana, text="Email:").grid(row=1, column=0, sticky=E, padx=5, pady=5)
+Entry(ventana).grid(row=1, column=1, padx=5, pady=5)
+Button(ventana, text="Enviar").grid(row=2, column=0, columnspan=2, pady=10)
+
+ventana.mainloop()</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<figure class="shot"><img src="../assets/img/t15_10_grid.png" alt="Formulario con Nombre, Email y botón Enviar"><figcaption>Captura: el formulario colocado con grid.</figcaption></figure>
+<ul>
+<li><code>sticky</code> pega el widget a un borde de su celda: <code>N</code> (arriba), <code>S</code> (abajo), <code>E</code> (derecha), <code>W</code> (izquierda).</li>
+<li><code>columnspan=2</code> hace que ocupe dos columnas (<code>rowspan</code> para filas).</li>
+<li><code>padx</code> / <code>pady</code> dejan un margen alrededor.</li>
+</ul>
+<p><strong>place</strong>:</p>
+<div class="ex" data-n="104" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">Label(ventana, text="Esquina", bg="orange").place(x=10, y=10)
+Label(ventana, text="Centro", bg="lightblue").place(relx=0.5, rely=0.5, anchor=CENTER)</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<figure class="shot"><img src="../assets/img/t15_10_place.png" alt="Etiquetas colocadas con place"><figcaption>Captura: una etiqueta en (10, 10) y otra centrada con relx/rely.</figcaption></figure>
+<p><code>x</code>, <code>y</code> son píxeles; <code>relx</code>, <code>rely</code> son proporciones (0.5 = la mitad).</p>
+<h3>15.11 Ejecutar y depurar un programa Tkinter</h3>
+<ul>
+<li>Ejecútalo con ▶ en VS Code o con <code>python archivo.py</code>.</li>
+<li>Truco de Windows: si guardas el archivo como <strong><code>.pyw</code></strong>, al hacer doble clic se abre solo la ventana, sin la consola negra.</li>
+<li><strong>Depurar</strong>: pon un punto de interrupción <strong>dentro</strong> de la función del botón (por ejemplo en <code>nombre = caja.get()</code>) y pulsa <code>F5</code>. La ventana se abre normal; al pulsar el botón, el programa se para en esa línea y puedes ver en <strong>Variables</strong> qué ha escrito el usuario.</li>
+</ul>
+<h3>Ejercicios resueltos</h3>
+<p><strong>Ejercicio 15.1.</strong> Ventana con una caja de texto y un botón <em>Mayúsculas</em> que muestre en una etiqueta lo escrito en mayúsculas.</p>
+<div class="ex" data-n="105" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">from tkinter import *
+
+ventana = Tk()
+ventana.title("Mayúsculas")
+
+caja = Entry(ventana, width=25)
+caja.grid(row=0, column=0, padx=5, pady=5)
+
+resultado = Label(ventana, text="")
+resultado.grid(row=1, column=0, columnspan=2)
+
+def convertir():
+    resultado.config(text=caja.get().upper())
+
+Button(ventana, text="Mayúsculas", command=convertir).grid(row=0, column=1, padx=5)
+
+ventana.mainloop()</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<figure class="shot"><img src="../assets/img/t15_e1_mayus.png" alt="Programa Mayúsculas mostrando HOLA MUNDO"><figcaption>Captura: «hola mundo» convertido a mayúsculas.</figcaption></figure>
+<p><strong>Ejercicio 15.2.</strong> Un semáforo: tres Radiobutton (Rojo, Ámbar, Verde) que cambian el color de fondo de una etiqueta grande.</p>
+<div class="ex" data-n="106" data-kind="tk"><div class="ex-head"><span>Ejemplo Tkinter</span><span class="tag">Se ejecuta en VS Code</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo Tkinter">from tkinter import *
+
+ventana = Tk()
+ventana.title("Semáforo")
+
+color = StringVar(value="red")
+luz = Label(ventana, text="", width=20, height=6, bg="red")
+luz.grid(row=0, column=0, columnspan=3, pady=10)
+
+def cambiar():
+    luz.config(bg=color.get())
+
+Radiobutton(ventana, text="Rojo", value="red", variable=color, command=cambiar).grid(row=1, column=0)
+Radiobutton(ventana, text="Ámbar", value="orange", variable=color, command=cambiar).grid(row=1, column=1)
+Radiobutton(ventana, text="Verde", value="green", variable=color, command=cambiar).grid(row=1, column=2)
+
+ventana.mainloop()</textarea><div class="bar"><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button></div><p class="note">Tkinter abre ventanas de escritorio y no puede ejecutarse dentro de esta página. Copia el código, pégalo en VS Code y pulsa ▶. Debajo tienes una captura de lo que verás.</p></div>
+<figure class="shot"><img src="../assets/img/t15_e2_semaforo.png" alt="Semáforo en verde"><figcaption>Captura: el semáforo con la opción Verde elegida.</figcaption></figure>
+<p>Cada Radiobutton guarda como <code>value</code> el nombre del color en inglés, que es lo que entiende <code>bg</code>.</p>
+
+<p class="dl">Los programas de este capítulo, listos para abrir en VS Code, están en la carpeta <code>codigo/15-tkinter/</code> del repositorio.</p>
+<nav class="pager"><a class="prev" href="14-modulos-paquetes.html"><small>← Anterior</small>14. Módulos y paquetes</a><a class="next" href="16-proyectos-tkinter.html"><small>Siguiente →</small>16. Proyectos resueltos con Tkinter</a></nav>
+</main>
+</div>
+<script type="application/json" id="data">{"92": {"c": "from tkinter import *\n\nventana = Tk()\nventana.title(\"Bienvenido a mi App\")\nventana.geometry(\"350x200\")   # ancho x alto en píxeles\nventana.mainloop()", "h": false, "e": null, "f": null}, "93": {"c": "from tkinter import *\n\nventana = Tk()\nventana.geometry(\"350x200\")\n\nlbl = Label(ventana, text=\"Hola\", font=(\"Arial\", 30, \"bold\"))\nlbl.grid(column=0, row=0)\n\nventana.mainloop()", "h": false, "e": null, "f": null}, "94": {"c": "from tkinter import *\n\nventana = Tk()\nventana.geometry(\"350x200\")\n\nlbl = Label(ventana, text=\"Hola\")\nlbl.grid(column=0, row=0)\n\ndef clic():\n    lbl.config(text=\"¡Has pulsado el botón!\")\n\nbtn = Button(ventana, text=\"Púlsame\", command=clic)\nbtn.grid(column=1, row=0)\n\nventana.mainloop()", "h": false, "e": null, "f": null}, "95": {"c": "from tkinter import *\n\nventana = Tk()\nventana.title(\"Mi primera App\")\nventana.geometry(\"350x200\")\n\netiqueta = Label(ventana, text=\"Escribe tu nombre:\")\netiqueta.grid(column=0, row=0)\n\ncaja = Entry(ventana, width=15)\ncaja.grid(column=1, row=0)\n\ndef saludar():\n    nombre = caja.get()\n    etiqueta.config(text=\"¡Hola, \" + nombre + \"!\")\n\nboton = Button(ventana, text=\"Saludar\", command=saludar)\nboton.grid(column=2, row=0)\n\nventana.mainloop()", "h": false, "e": null, "f": null}, "96": {"c": "from tkinter import *\n\nventana = Tk()\ncontador = IntVar(value=0)\n\ndef sumar():\n    contador.set(contador.get() + 1)\n\nLabel(ventana, textvariable=contador, font=(\"Arial\", 40)).pack(pady=10)\nButton(ventana, text=\"+1\", command=sumar).pack()\n\nventana.mainloop()", "h": false, "e": null, "f": null}, "97": {"c": "from tkinter import *\nfrom tkinter import messagebox\n\nventana = Tk()\nventana.title(\"Elige tu asignatura\")\n\nseleccion = StringVar(value=\"Mates\")\n\nRadiobutton(ventana, text=\"Matemáticas\", value=\"Mates\", variable=seleccion).grid(column=0, row=0, sticky=W)\nRadiobutton(ventana, text=\"Tecnología\", value=\"Tecno\", variable=seleccion).grid(column=0, row=1, sticky=W)\nRadiobutton(ventana, text=\"Inglés\", value=\"Inglés\", variable=seleccion).grid(column=0, row=2, sticky=W)\n\nacepto = BooleanVar()\nCheckbutton(ventana, text=\"Acepto las normas\", variable=acepto).grid(column=0, row=3, sticky=W)\n\ndef enviar():\n    if acepto.get():\n        messagebox.showinfo(\"Elección\", \"Has elegido \" + seleccion.get())\n    else:\n        messagebox.showwarning(\"Aviso\", \"Debes aceptar las normas\")\n\nButton(ventana, text=\"Enviar\", command=enviar).grid(column=0, row=4)\n\nventana.mainloop()", "h": false, "e": null, "f": null}, "98": {"c": "def salir():\n    if messagebox.askyesno(\"Salir\", \"¿Quieres cerrar el programa?\"):\n        ventana.destroy()   # cierra la ventana", "h": false, "e": null, "f": null}, "99": {"c": "from tkinter import *\n\nventana = Tk()\nventana.title(\"Estilos\")\n\nlbl = Label(ventana, text=\"Texto con estilo\")\nlbl.config(bg=\"lightblue\", fg=\"darkgreen\", font=(\"Arial\", 18, \"bold\"),\n           bd=4, relief=\"ridge\", padx=10, pady=5, cursor=\"hand2\")\nlbl.pack(pady=10)\n\nboton = Button(ventana, text=\"No disponible\", state=\"disabled\")\nboton.pack(pady=5)\n\nventana.mainloop()", "h": false, "e": null, "f": null}, "100": {"c": "from tkinter import *\n\nventana = Tk()\nventana.title(\"Imagen\")\n\nimagen = PhotoImage(file=\"logo.png\")   # el archivo debe estar en la misma carpeta\nlbl = Label(ventana, image=imagen)\nlbl.pack()\n\nventana.mainloop()", "h": false, "e": null, "f": null}, "101": {"c": "pequena = imagen.subsample(2, 2)   # la mitad de tamaño\ngrande = imagen.zoom(2, 2)         # el doble de tamaño", "h": false, "e": null, "f": null}, "102": {"c": "from tkinter import *\n\nventana = Tk()\nventana.geometry(\"300x200\")\n\nLabel(ventana, text=\"Arriba\", bg=\"lightblue\").pack(side=TOP, fill=X)\nLabel(ventana, text=\"Abajo\", bg=\"lightgreen\").pack(side=BOTTOM, fill=X)\nLabel(ventana, text=\"Izquierda\", bg=\"khaki\").pack(side=LEFT, fill=Y)\nLabel(ventana, text=\"Centro\", bg=\"white\").pack(expand=True)\n\nventana.mainloop()", "h": false, "e": null, "f": null}, "103": {"c": "from tkinter import *\n\nventana = Tk()\nventana.title(\"Formulario\")\n\nLabel(ventana, text=\"Nombre:\").grid(row=0, column=0, sticky=E, padx=5, pady=5)\nEntry(ventana).grid(row=0, column=1, padx=5, pady=5)\nLabel(ventana, text=\"Email:\").grid(row=1, column=0, sticky=E, padx=5, pady=5)\nEntry(ventana).grid(row=1, column=1, padx=5, pady=5)\nButton(ventana, text=\"Enviar\").grid(row=2, column=0, columnspan=2, pady=10)\n\nventana.mainloop()", "h": false, "e": null, "f": null}, "104": {"c": "Label(ventana, text=\"Esquina\", bg=\"orange\").place(x=10, y=10)\nLabel(ventana, text=\"Centro\", bg=\"lightblue\").place(relx=0.5, rely=0.5, anchor=CENTER)", "h": false, "e": null, "f": null}, "105": {"c": "from tkinter import *\n\nventana = Tk()\nventana.title(\"Mayúsculas\")\n\ncaja = Entry(ventana, width=25)\ncaja.grid(row=0, column=0, padx=5, pady=5)\n\nresultado = Label(ventana, text=\"\")\nresultado.grid(row=1, column=0, columnspan=2)\n\ndef convertir():\n    resultado.config(text=caja.get().upper())\n\nButton(ventana, text=\"Mayúsculas\", command=convertir).grid(row=0, column=1, padx=5)\n\nventana.mainloop()", "h": false, "e": null, "f": null}, "106": {"c": "from tkinter import *\n\nventana = Tk()\nventana.title(\"Semáforo\")\n\ncolor = StringVar(value=\"red\")\nluz = Label(ventana, text=\"\", width=20, height=6, bg=\"red\")\nluz.grid(row=0, column=0, columnspan=3, pady=10)\n\ndef cambiar():\n    luz.config(bg=color.get())\n\nRadiobutton(ventana, text=\"Rojo\", value=\"red\", variable=color, command=cambiar).grid(row=1, column=0)\nRadiobutton(ventana, text=\"Ámbar\", value=\"orange\", variable=color, command=cambiar).grid(row=1, column=1)\nRadiobutton(ventana, text=\"Verde\", value=\"green\", variable=color, command=cambiar).grid(row=1, column=2)\n\nventana.mainloop()", "h": false, "e": null, "f": null}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

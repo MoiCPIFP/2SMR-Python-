@@ -1,0 +1,8 @@
+# Manual de Python 4º ESO · 6. Bucles: while y for
+
+for n in range(1, 6):
+    if n == 3:
+        continue      # se salta el 3
+    if n == 5:
+        break         # se para en el 5
+    print(n)

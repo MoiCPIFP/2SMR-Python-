@@ -1,0 +1,14 @@
+# Manual de Python 4º ESO · 6. Bucles: while y for
+# Ejercicio 6.3 (solución)
+
+inicio = int(input("Introduce el número de inicio: "))
+fin = int(input("Introduce el número de fin: "))
+
+pares = 0
+impares = 0
+for n in range(inicio, fin + 1):
+    if n % 2 == 0:
+        pares += n
+    else:
+        impares += n
+print(f"Los pares suman {pares} y los impares {impares}")
