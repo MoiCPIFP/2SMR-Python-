@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 14. Módulos y paquetes
+# Manual de Python 2º SMR (módulo optativo) · 14. Módulos y paquetes
 
 def hola_mundo():
     print("¡Hola Mundo!")

@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 8. Listas y tuplas
+# Manual de Python 2º SMR (módulo optativo) · 8. Listas y tuplas
 
 letras = ['a', 'b', 'c', 'd', 'e', 'f']
 print(letras[1:3])   # ['b', 'c']

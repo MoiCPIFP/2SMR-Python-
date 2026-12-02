@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 9. Diccionarios
+# Manual de Python 2º SMR (módulo optativo) · 9. Diccionarios
 
 estudiante = {"nombre": "Iñaki", "edad": 15, "nota_media": 7.25, "repetidor": False}
 

@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 9. Diccionarios
+# Manual de Python 2º SMR (módulo optativo) · 9. Diccionarios
 # Ejercicio 9.1 (solución)
 
 numeros = [12, 23, 5, 12, 92, 5, 12, 5, 29, 92, 64, 23]

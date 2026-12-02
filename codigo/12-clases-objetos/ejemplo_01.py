@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 12. Clases y objetos
+# Manual de Python 2º SMR (módulo optativo) · 12. Clases y objetos
 
 class Persona:
     def __init__(self, nombre, edad):

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150" width="512" height="512" role="img" aria-label="Python de Cero a Experto"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3554"/><stop offset="1" stop-color="#25507c"/></linearGradient>
+<linearGradient id="badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d5f8f"/><stop offset="1" stop-color="#173252"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b8bbe"/><stop offset="1" stop-color="#ffd43b"/></linearGradient>
+</defs><g transform="translate(0,0) scale(1.0)">
+<rect x="0" y="0" width="150" height="150" rx="34" fill="url(#badge)"/>
+<rect x="0" y="0" width="150" height="150" rx="34" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="2"/>
+<rect x="28" y="92" width="28" height="32" rx="6" fill="#4b8bbe"/>
+<rect x="61" y="66" width="28" height="58" rx="6" fill="#7db3e3"/>
+<rect x="94" y="38" width="28" height="86" rx="6" fill="#ffd43b"/>
+<path d="M36 100 l9 8 -9 8" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108 16 l3.2 8.3 8.3 3.2 -8.3 3.2 -3.2 8.3 -3.2 -8.3 -8.3 -3.2 8.3 -3.2z" fill="#ffd43b"/>
+</g></svg>

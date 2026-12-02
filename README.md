@@ -1,4 +1,6 @@
-# Manual de Python · 4º ESO
+<p align="center"><img src="assets/img/logo-banner.png" alt="Python de Cero a Experto" width="560"></p>
+
+# Manual de Python · 2º SMR (módulo optativo)
 
 Manual de iniciación a Python con **ejemplos interactivos**, uso del **depurador de Visual Studio Code** e **interfaces gráficas con Tkinter**.
 

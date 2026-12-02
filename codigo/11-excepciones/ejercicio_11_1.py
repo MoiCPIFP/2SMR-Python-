@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 11. Excepciones: try y except
+# Manual de Python 2º SMR (módulo optativo) · 11. Excepciones: try y except
 # Ejercicio 11.1 (solución)
 
 numeros = [6, 14, 11, 3, 2, 1, 15, 19]

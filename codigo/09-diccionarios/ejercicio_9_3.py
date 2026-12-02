@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 9. Diccionarios
+# Manual de Python 2º SMR (módulo optativo) · 9. Diccionarios
 # Ejercicio 9.3 (solución)
 
 usuarios = {

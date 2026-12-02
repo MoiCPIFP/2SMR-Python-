@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 16. Proyectos resueltos con Tkinter
+# Manual de Python 2º SMR (módulo optativo) · 16. Proyectos resueltos con Tkinter
 
 from tkinter import *
 from tkinter import messagebox

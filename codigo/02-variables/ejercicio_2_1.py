@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 2. Variables y tipos de datos
+# Manual de Python 2º SMR (módulo optativo) · 2. Variables y tipos de datos
 # Ejercicio 2.1 (solución)
 
 nombre = "Michael Jordan"

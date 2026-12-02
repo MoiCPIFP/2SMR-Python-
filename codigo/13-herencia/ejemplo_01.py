@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 13. Herencia
+# Manual de Python 2º SMR (módulo optativo) · 13. Herencia
 
 class Dispositivo:
     def __init__(self, identificador, marca):

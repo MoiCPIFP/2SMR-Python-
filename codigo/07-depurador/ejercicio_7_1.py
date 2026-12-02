@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 7. El depurador de VS Code
+# Manual de Python 2º SMR (módulo optativo) · 7. El depurador de VS Code
 # Ejercicio 7.1 (solución)
 
 pares = 0

@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 11. Excepciones: try y except
+# Manual de Python 2º SMR (módulo optativo) · 11. Excepciones: try y except
 
 edad = -3
 if edad < 0:

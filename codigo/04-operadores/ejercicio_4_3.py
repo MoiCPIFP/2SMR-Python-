@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 4. Operadores
+# Manual de Python 2º SMR (módulo optativo) · 4. Operadores
 # Ejercicio 4.3 (solución)
 
 n = int(input("Número: "))

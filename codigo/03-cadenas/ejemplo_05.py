@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 3. Cadenas de texto (strings)
+# Manual de Python 2º SMR (módulo optativo) · 3. Cadenas de texto (strings)
 
 nombre = "Nora"
 edad = 22

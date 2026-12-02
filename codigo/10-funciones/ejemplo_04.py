@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 10. Funciones
+# Manual de Python 2º SMR (módulo optativo) · 10. Funciones
 
 def suma_todo(*numeros):
     total = 0

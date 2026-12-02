@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 6. Bucles: while y for
+# Manual de Python 2º SMR (módulo optativo) · 6. Bucles: while y for
 # Ejercicio 6.3 (solución)
 
 inicio = int(input("Introduce el número de inicio: "))

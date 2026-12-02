@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 14. Módulos y paquetes
+# Manual de Python 2º SMR (módulo optativo) · 14. Módulos y paquetes
 
 from geometria import area_circulo, area_rectangulo
 

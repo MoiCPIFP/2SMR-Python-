@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 14. Módulos y paquetes
+# Manual de Python 2º SMR (módulo optativo) · 14. Módulos y paquetes
 
 import math
 print(math.sqrt(16))    # 4.0  (raíz cuadrada)

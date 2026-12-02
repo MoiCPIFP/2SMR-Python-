@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 8. Listas y tuplas
+# Manual de Python 2º SMR (módulo optativo) · 8. Listas y tuplas
 
 punto = (3, 5)
 print(punto[0])    # 3

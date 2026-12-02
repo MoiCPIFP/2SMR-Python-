@@ -1,4 +1,4 @@
-# Manual de Python 4º ESO · 13. Herencia
+# Manual de Python 2º SMR (módulo optativo) · 13. Herencia
 # Ejercicio 13.1 (solución)
 
 class Vehiculo:
