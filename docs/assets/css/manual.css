@@ -598,14 +598,14 @@ dialog.pres:fullscreen .pres-stage{max-height:calc(100vh - 170px)}
 .mp-foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-top:14px;font-size:14.5px;color:var(--mute)}
 .mp-reset{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14.5px "Source Sans 3",sans-serif;cursor:pointer}
 .mp-reset.warn{background:var(--err);border-color:var(--err);color:#fff}
-.side .side-prog{display:block;margin:2px 2px 14px;padding:10px 12px 9px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);text-decoration:none}
+.side .side-prog{display:block;margin:2px 2px 10px;padding:6px 9px 6px;border:1px solid var(--line);border-radius:9px;background:var(--soft);color:var(--ink);text-decoration:none}
 .side .side-prog:hover{border-color:var(--blue);background:var(--soft)}
-.sp-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font-size:15px}
-.sp-t span{font-size:19px;font-weight:700;color:var(--blue-d);font-variant-numeric:tabular-nums}
-.side-prog .bar-o{display:block;height:8px;background:var(--bg)}
+.sp-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;font-size:13px}
+.sp-t span{font-size:14px;font-weight:700;color:var(--blue-d);font-variant-numeric:tabular-nums}
+.side-prog .bar-o{display:block;height:5px;background:var(--bg)}
 .side-prog .bar-i{display:block}
 .side-prog.full .bar-i{background:var(--ok)}
-.sp-s{display:block;margin-top:5px;font-size:12.5px;color:var(--mute)}
+.sp-s{display:block;margin-top:3px;font-size:11px;color:var(--mute)}
 .backdrop{display:none}
 @media (max-width:960px){
  .layout{grid-template-columns:minmax(0,1fr)}
