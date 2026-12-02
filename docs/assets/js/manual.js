@@ -20,6 +20,7 @@ function initEditor(ex){
     }
   });
   cms.set(ex, cm);
+  cm.on("change", () => saveDraft(ex));
 }
 const getCode = ex => cms.has(ex) ? cms.get(ex).getValue() : ex.querySelector('textarea.src').value;
 function setCode(ex, s){ if (cms.has(ex)) cms.get(ex).setValue(s); else ex.querySelector('textarea.src').value = s; }
@@ -35,6 +36,75 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Tab') { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText('    ', s, ta.selectionEnd, 'end'); }
   if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(ta.closest('.ex')); }
 });
+
+/* ---------- progreso (guardado en este navegador) ---------- */
+const PKEY = 'py-smr-progreso', DKEY = 'py-smr-borradores';
+const pLoad = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (_) { return {}; } };
+const pSave = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+let done = pLoad(PKEY), drafts = pLoad(DKEY);
+const PI = (() => { try { return JSON.parse(document.getElementById('prog-index').textContent) || {}; } catch (_) { return {}; } })();
+const escH = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+exs.forEach(ex => { const id = ex.dataset.ex; if (id && typeof drafts[id] === 'string') ex.querySelector('textarea.src').value = drafts[id]; });
+const dTimers = {};
+function saveDraft(ex){
+  const id = ex && ex.dataset.ex; if (!id) return;
+  clearTimeout(dTimers[id]);
+  dTimers[id] = setTimeout(() => { const c = getCode(ex); if (c === startCode.get(ex)) delete drafts[id]; else drafts[id] = c; pSave(DKEY, drafts); }, 400);
+}
+function clearDraft(ex){ const id = ex && ex.dataset.ex; if (id) { clearTimeout(dTimers[id]); delete drafts[id]; pSave(DKEY, drafts); } }
+function setDone(id, on){ if (on) done[id] = Date.now(); else delete done[id]; pSave(PKEY, done); renderProgress(); }
+document.addEventListener('input', e => { if (e.target.matches && e.target.matches('textarea.src')) saveDraft(e.target.closest('.ex')); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.hecho'); if (!b) return;
+  const id = b.closest('.ex').dataset.ex; setDone(id, !done[id]);
+});
+let resetArmed = 0;
+function renderProgress(){
+  document.querySelectorAll('.ex[data-ex]').forEach(ex => {
+    const on = !!done[ex.dataset.ex], b = ex.querySelector('.hecho');
+    ex.classList.toggle('is-done', on);
+    if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '✔ Hecho' : 'Marcar como hecho'; }
+  });
+  let tot = 0, ok = 0, rows = '';
+  for (const [sid, c] of Object.entries(PI)) {
+    const n = c.ex.length, d = c.ex.filter(i => done[i]).length, pct = n ? Math.round(d * 100 / n) : 0;
+    tot += n; ok += d;
+    document.querySelectorAll('.side a[data-sid="' + sid + '"]').forEach(a => {
+      let s = a.querySelector('.pg'); if (!s) { s = document.createElement('span'); s.className = 'pg'; a.prepend(s); }
+      s.textContent = d === n ? '✔' : d + '/' + n; s.classList.toggle('full', d === n);
+      s.title = d + ' de ' + n + ' ejercicios hechos';
+    });
+    document.querySelectorAll('.cap-prog[data-sid="' + sid + '"]').forEach(el => {
+      el.hidden = false; el.classList.toggle('full', d === n);
+      el.innerHTML = '<div class="cp-t"><b>' + (d === n ? '✔ Capítulo completado' : 'Tu progreso en este capítulo') + '</b><span>' + d + ' de ' + n + ' ejercicios hechos</span></div>' +
+        '<div class="bar-o" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + d + '"><div class="bar-i" style="width:' + pct + '%"></div></div>';
+    });
+    rows += '<div class="mp-row' + (d === n ? ' full' : '') + '"><a href="' + escH(c.h) + '">' + escH(c.t) + '</a><span>' + (d === n ? '✔ ' : '') + d + '/' + n + '</span>' +
+      '<div class="bar-o"><div class="bar-i" style="width:' + pct + '%"></div></div></div>';
+  }
+  const panel = document.getElementById('mi-progreso');
+  if (panel && tot) {
+    const pct = Math.round(ok * 100 / tot), last = Math.max(0, ...Object.values(done));
+    panel.innerHTML = '<section class="mp" aria-labelledby="mp-t"><h2 id="mp-t">Mi progreso</h2>' +
+      '<div class="mp-big"><b>' + pct + '%</b><span>Has completado ' + ok + ' de ' + tot + ' ejercicios' + (last ? ' · último: ' + new Date(last).toLocaleDateString('es-ES', {day: 'numeric', month: 'long'}) : '') + '</span></div>' +
+      '<div class="bar-o" role="progressbar" aria-valuemin="0" aria-valuemax="' + tot + '" aria-valuenow="' + ok + '"><div class="bar-i" style="width:' + pct + '%"></div></div>' +
+      '<div class="mp-rows">' + rows + '</div>' +
+      '<div class="mp-foot"><span>Tu progreso y lo que escribes en los ejercicios se guardan en este navegador. En otro ordenador empezarás de cero.</span>' +
+      '<button type="button" class="mp-reset">Reiniciar mi progreso</button></div></section>';
+  }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.mp-reset'); if (!b) return;
+  if (!resetArmed) {
+    resetArmed = setTimeout(() => { resetArmed = 0; const x = document.querySelector('.mp-reset'); if (x) { x.textContent = 'Reiniciar mi progreso'; x.classList.remove('warn'); } }, 4000);
+    b.textContent = '¿Seguro? Pulsa otra vez para borrarlo todo'; b.classList.add('warn'); return;
+  }
+  clearTimeout(resetArmed); resetArmed = 0;
+  done = {}; drafts = {}; pSave(PKEY, done); pSave(DKEY, drafts);
+  exs.forEach(ex => setCode(ex, startCode.get(ex)));
+  renderProgress();
+});
+renderProgress();
 
 /* ---------- Python runner (Web Worker, fallback in page) ---------- */
 const PRELUDE = `
@@ -203,7 +273,7 @@ function finish(ex){
   if (d.e && !scr.querySelector('.e')) {
     const norm = s => s.replace(/\r/g, '').split('\n').map(l => l.replace(/\s+$/, '')).join('\n').trim();
     const ok = norm(scr.textContent) === norm(d.e);
-    if (ok) { v.textContent = '✔ Coincide con el resultado esperado.'; v.className = 'verdict good'; v.hidden = false; }
+    if (ok) { v.textContent = '✔ Coincide con el resultado esperado.' + (ex.dataset.ex ? ' Ejercicio marcado como hecho.' : ''); v.className = 'verdict good'; v.hidden = false; if (ex.dataset.ex && !done[ex.dataset.ex]) setDone(ex.dataset.ex, true); }
     else if (d.h) { v.textContent = 'Aún no coincide con el resultado esperado: ábrelo abajo y compara (mira también las Entradas).'; v.className = 'verdict meh'; v.hidden = false; }
   }
 }
@@ -221,7 +291,7 @@ document.addEventListener('click', e => {
   const ex = b.closest('.ex'), a = b.dataset.a, d = DATA[+ex.dataset.n];
   if (a === 'run') run(ex);
   else if (a === 'stop') stop(ex);
-  else if (a === 'reset') setCode(ex, startCode.get(ex));
+  else if (a === 'reset') { setCode(ex, startCode.get(ex)); clearDraft(ex); }
   else if (a === 'sol') { setCode(ex, d.c); b.textContent = 'Solución cargada'; }
   else if (a === 'copy') {
     const txt = getCode(ex), done = () => { b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1500); };
