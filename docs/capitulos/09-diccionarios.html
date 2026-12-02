@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. Diccionarios · Python de Cero a Experto</title>
+<meta name="description" content="Manual de Python para 2º SMR (módulo optativo) con ejemplos interactivos, depurador de VS Code y Tkinter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/manual.css">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icono.svg">
+<link rel="apple-touch-icon" href="../assets/img/icono.png">
+</head>
+<body>
+<header class="top">
+ <button class="menu" id="menu" aria-expanded="false" aria-controls="side">Índice</button>
+ <a href="../index.html"><img class="brand" src="../assets/img/cabecera.jpg" alt="Python de Cero a Experto" width="226" height="44"></a>
+ <span class="sp"></span>
+ <span class="status" id="status">Python se carga al ejecutar el primer ejemplo</span>
+</header>
+<div class="backdrop" id="backdrop"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="Capítulos del manual"><a class="home" href="../index.html">Portada e índice</a><span class="grp">Primeros pasos</span><a href="../capitulos/01-introduccion.html">1. Introducción y preparación del entorno</a><span class="grp">Fundamentos</span><a href="../capitulos/02-variables.html">2. Variables y tipos de datos</a><a href="../capitulos/03-cadenas.html">3. Cadenas de texto (strings)</a><a href="../capitulos/04-operadores.html">4. Operadores</a><a href="../capitulos/05-condicionales.html">5. Condicionales: if, elif, else</a><a href="../capitulos/06-bucles.html">6. Bucles: while y for</a><a href="../capitulos/07-depurador.html">7. El depurador de VS Code</a><span class="grp">Estructuras de datos y funciones</span><a href="../capitulos/08-listas-tuplas.html">8. Listas y tuplas</a><a class="on" aria-current="page" href="../capitulos/09-diccionarios.html">9. Diccionarios</a><a href="../capitulos/10-funciones.html">10. Funciones</a><a href="../capitulos/11-excepciones.html">11. Excepciones: try y except</a><span class="grp">Programación orientada a objetos</span><a href="../capitulos/12-clases-objetos.html">12. Clases y objetos</a><a href="../capitulos/13-herencia.html">13. Herencia</a><a href="../capitulos/14-modulos-paquetes.html">14. Módulos y paquetes</a><span class="grp">Interfaces gráficas</span><a href="../capitulos/15-tkinter.html">15. Interfaces gráficas con Tkinter</a><a href="../capitulos/16-proyectos-tkinter.html">16. Proyectos resueltos con Tkinter</a><span class="grp">Repaso</span><a href="../capitulos/17-chuleta.html">Chuleta final</a></nav>
+<main>
+<p class="crumb"><a href="../index.html">Manual de Python</a> › Capítulo 9</p>
+<h2 id="tema-9">9. Diccionarios</h2>
+<p>Un <strong>diccionario</strong> guarda parejas <strong>clave: valor</strong>. En vez de buscar por posición, se busca por la clave, como en un diccionario de verdad. Se escribe entre llaves <code>{ }</code>.</p>
+<div class="ex" data-n="56" data-kind="run"><div class="ex-head"><span>Ejemplo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo">estudiante = {
+    "nombre": "Iñaki",
+    "edad": 15,
+    "nota_media": 7.25,
+    "repetidor": False
+}
+
+print(estudiante["nombre"])        # Iñaki
+print(estudiante.get("edad"))      # 15</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><a class="dlb" href="../descargas/09-diccionarios/ejemplo_01.py" download>Descargar .py</a><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div></div>
+<p>Las claves no se pueden repetir y suelen ser textos o números.</p>
+<h3>Añadir, cambiar y borrar</h3>
+<div class="ex" data-n="57" data-kind="run"><div class="ex-head"><span>Ejemplo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo">estudiante = {"nombre": "Iñaki", "edad": 15, "nota_media": 7.25, "repetidor": False}
+
+estudiante["edad"] = 16          # cambia un valor existente
+estudiante["suspensos"] = 1      # añade una pareja nueva
+del estudiante["repetidor"]      # borra una pareja
+print(estudiante)</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><a class="dlb" href="../descargas/09-diccionarios/ejemplo_02.py" download>Descargar .py</a><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>{'nombre': 'Iñaki', 'edad': 16, 'nota_media': 7.25, 'suspensos': 1}</code></pre></details></div>
+<h3>Métodos útiles</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d.keys()</code></td>
+<td>Todas las claves</td>
+</tr>
+<tr>
+<td><code>d.values()</code></td>
+<td>Todos los valores</td>
+</tr>
+<tr>
+<td><code>d.items()</code></td>
+<td>Todas las parejas (clave, valor)</td>
+</tr>
+<tr>
+<td><code>d.get(clave, defecto)</code></td>
+<td>El valor de la clave, o <code>defecto</code> si no existe (sin dar error)</td>
+</tr>
+<tr>
+<td><code>d.pop(clave)</code></td>
+<td>Borra la clave y devuelve su valor</td>
+</tr>
+<tr>
+<td><code>clave in d</code></td>
+<td><code>True</code> si la clave existe</td>
+</tr>
+<tr>
+<td><code>d.clear()</code></td>
+<td>Vacía el diccionario</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Recorrer un diccionario</h3>
+<div class="ex" data-n="58" data-kind="run"><div class="ex-head"><span>Ejemplo</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejemplo">edades = {"Ane": 22, "Jokin": 27, "Aitor": 15}
+
+for nombre in edades:                  # recorre las claves
+    print(nombre)
+
+for nombre, edad in edades.items():    # claves y valores a la vez
+    print(f"{nombre} tiene {edad} años")</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><a class="dlb" href="../descargas/09-diccionarios/ejemplo_03.py" download>Descargar .py</a><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>Ane
+Jokin
+Aitor
+Ane tiene 22 años
+Jokin tiene 27 años
+Aitor tiene 15 años</code></pre></details></div>
+<h3>Ejercicios resueltos</h3>
+<p><strong>Ejercicio 9.1.</strong> Recorre una lista y crea un diccionario con cuántas veces aparece cada número.</p>
+<div class="ex" data-n="59" data-kind="run"><div class="ex-head"><span>Ejercicio 9.1 · tu solución</span><span class="tag">Escribe y ejecuta</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejercicio 9.1 · tu solución"># Ejercicio 9.1: escribe aquí tu solución
+
+</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="sol">Ver solución</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><a class="dlb" href="../descargas/09-diccionarios/ejercicio_9_1.py" download>Descargar solución</a><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>{12: 3, 23: 2, 5: 3, 92: 2, 29: 1, 64: 1}</code></pre></details></div>
+<p><strong>Ejercicio 9.2.</strong> Recorre un diccionario y crea una lista con sus valores, sin repetidos.</p>
+<div class="ex" data-n="60" data-kind="run"><div class="ex-head"><span>Ejercicio 9.2 · tu solución</span><span class="tag">Escribe y ejecuta</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejercicio 9.2 · tu solución"># Ejercicio 9.2: escribe aquí tu solución
+
+</textarea><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="sol">Ver solución</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><a class="dlb" href="../descargas/09-diccionarios/ejercicio_9_2.py" download>Descargar solución</a><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>[3, 8, 12, 5, 7]</code></pre></details></div>
+<p><strong>Ejercicio 9.3.</strong> Login que comprueba usuario y contraseña en un diccionario, con 3 intentos. Al entrar, saluda con nombre y apellido.</p>
+<div class="ex" data-n="61" data-kind="run"><div class="ex-head"><span>Ejercicio 9.3 · tu solución</span><span class="tag">Escribe y ejecuta</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejercicio 9.3 · tu solución"># Ejercicio 9.3: escribe aquí tu solución
+
+</textarea><label class="inp"><span>Entradas: lo que el usuario teclea en cada <code>input()</code>, una línea por cada una</span><textarea rows="3" spellcheck="false" placeholder="Escribe aquí las respuestas, una por línea">aolaizola
+000000
+aolaizola
+123456</textarea></label><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="sol">Ver solución</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><a class="dlb" href="../descargas/09-diccionarios/ejercicio_9_3.py" download>Descargar solución</a><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div></div>
+<p>Un diccionario puede tener otros diccionarios dentro: <code>usuarios[usuario]["password"]</code> entra primero en el usuario y después en su contraseña.</p>
+<p><strong>Ejercicio 9.4.</strong> Un profesor introduce nombre y nota de sus alumnos (hasta 10, o escribe <code>fin</code>). Muestra aprobados, suspensos y la nota media.</p>
+<div class="ex" data-n="62" data-kind="run"><div class="ex-head"><span>Ejercicio 9.4 · tu solución</span><span class="tag">Escribe y ejecuta</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejercicio 9.4 · tu solución"># Ejercicio 9.4: escribe aquí tu solución
+
+</textarea><label class="inp"><span>Entradas: lo que el usuario teclea en cada <code>input()</code>, una línea por cada una</span><textarea rows="3" spellcheck="false" placeholder="Escribe aquí las respuestas, una por línea">Lorea
+8
+Markel
+4.2
+Julen
+6.5
+fin</textarea></label><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="sol">Ver solución</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><a class="dlb" href="../descargas/09-diccionarios/ejercicio_9_4.py" download>Descargar solución</a><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>Nombre del alumno (o 'fin'): Lorea
+Nota: 8
+Nombre del alumno (o 'fin'): Markel
+Nota: 4.2
+Nombre del alumno (o 'fin'): Julen
+Nota: 6.5
+Nombre del alumno (o 'fin'): fin
+Aprobados: ['Lorea', 'Julen']
+Suspensos: ['Markel']
+Nota media: 6.23</code></pre></details></div>
+
+<section class="downloads"><h3>Descargar los programas de este capítulo</h3><p><a class="btn" href="../descargas/09-diccionarios.zip" download>Descargar todo (7 archivos, .zip)</a></p><ul><li><a href="../descargas/09-diccionarios/ejemplo_01.py" download>ejemplo_01.py</a> · Ejemplo 1</li><li><a href="../descargas/09-diccionarios/ejemplo_02.py" download>ejemplo_02.py</a> · Ejemplo 2</li><li><a href="../descargas/09-diccionarios/ejemplo_03.py" download>ejemplo_03.py</a> · Ejemplo 3</li><li><a href="../descargas/09-diccionarios/ejercicio_9_1.py" download>ejercicio_9_1.py</a> · Ejercicio 9.1 (solución)</li><li><a href="../descargas/09-diccionarios/ejercicio_9_2.py" download>ejercicio_9_2.py</a> · Ejercicio 9.2 (solución)</li><li><a href="../descargas/09-diccionarios/ejercicio_9_3.py" download>ejercicio_9_3.py</a> · Ejercicio 9.3 (solución)</li><li><a href="../descargas/09-diccionarios/ejercicio_9_4.py" download>ejercicio_9_4.py</a> · Ejercicio 9.4 (solución)</li></ul></section>
+<nav class="pager"><a class="prev" href="08-listas-tuplas.html"><small>← Anterior</small>8. Listas y tuplas</a><a class="next" href="10-funciones.html"><small>Siguiente →</small>10. Funciones</a></nav>
+</main>
+</div>
+<script type="application/json" id="data">{"56": {"c": "estudiante = {\n    \"nombre\": \"Iñaki\",\n    \"edad\": 15,\n    \"nota_media\": 7.25,\n    \"repetidor\": False\n}\n\nprint(estudiante[\"nombre\"])        # Iñaki\nprint(estudiante.get(\"edad\"))      # 15", "h": false, "e": null, "f": null}, "57": {"c": "estudiante = {\"nombre\": \"Iñaki\", \"edad\": 15, \"nota_media\": 7.25, \"repetidor\": False}\n\nestudiante[\"edad\"] = 16          # cambia un valor existente\nestudiante[\"suspensos\"] = 1      # añade una pareja nueva\ndel estudiante[\"repetidor\"]      # borra una pareja\nprint(estudiante)", "h": false, "e": "{'nombre': 'Iñaki', 'edad': 16, 'nota_media': 7.25, 'suspensos': 1}", "f": null}, "58": {"c": "edades = {\"Ane\": 22, \"Jokin\": 27, \"Aitor\": 15}\n\nfor nombre in edades:                  # recorre las claves\n    print(nombre)\n\nfor nombre, edad in edades.items():    # claves y valores a la vez\n    print(f\"{nombre} tiene {edad} años\")", "h": false, "e": "Ane\nJokin\nAitor\nAne tiene 22 años\nJokin tiene 27 años\nAitor tiene 15 años", "f": null}, "59": {"c": "numeros = [12, 23, 5, 12, 92, 5, 12, 5, 29, 92, 64, 23]\nveces = {}\n\nfor n in numeros:\n    if n in veces:\n        veces[n] += 1\n    else:\n        veces[n] = 1\n\nprint(veces)", "h": true, "e": "{12: 3, 23: 2, 5: 3, 92: 2, 29: 1, 64: 1}", "f": null}, "60": {"c": "notas = {'Mikel': 3, 'Ane': 8, 'Amaia': 12, 'Unai': 5, 'Jon': 8, 'Ainhoa': 7, 'Maite': 5}\nvalores = []\n\nfor v in notas.values():\n    if v not in valores:\n        valores.append(v)\n\nprint(valores)", "h": true, "e": "[3, 8, 12, 5, 7]", "f": null}, "61": {"c": "usuarios = {\n    \"iperurena\": {\"nombre\": \"Iñaki\", \"apellido\": \"Perurena\", \"password\": \"123123\"},\n    \"fmuguruza\": {\"nombre\": \"Fermín\", \"apellido\": \"Muguruza\", \"password\": \"654321\"},\n    \"aolaizola\": {\"nombre\": \"Aimar\", \"apellido\": \"Olaizola\", \"password\": \"123456\"}\n}\n\nintentos = 3\nwhile intentos > 0:\n    usuario = input(\"Usuario: \")\n    clave = input(\"Contraseña: \")\n    if usuario in usuarios and usuarios[usuario][\"password\"] == clave:\n        datos = usuarios[usuario]\n        print(f\"Bienvenido, {datos['nombre']} {datos['apellido']}\")\n        break\n    intentos -= 1\n    print(f\"Datos incorrectos. Te quedan {intentos} intentos.\")\nelse:\n    print(\"Has agotado todos tus intentos.\")", "h": true, "e": null, "f": null}, "62": {"c": "estudiantes = {}\n\nfor i in range(1, 11):\n    nombre = input(\"Nombre del alumno (o 'fin'): \")\n    if nombre == \"fin\":\n        break\n    nota = float(input(\"Nota: \"))\n    estudiantes[str(i)] = {\"nombre\": nombre, \"nota\": nota}\n\naprobados = []\nsuspensos = []\nsuma = 0\nfor datos in estudiantes.values():\n    suma += datos[\"nota\"]\n    if datos[\"nota\"] >= 5:\n        aprobados.append(datos[\"nombre\"])\n    else:\n        suspensos.append(datos[\"nombre\"])\n\nprint(\"Aprobados:\", aprobados)\nprint(\"Suspensos:\", suspensos)\nif len(estudiantes) > 0:\n    print(\"Nota media:\", round(suma / len(estudiantes), 2))", "h": true, "e": "Nombre del alumno (o 'fin'): Lorea\nNota: 8\nNombre del alumno (o 'fin'): Markel\nNota: 4.2\nNombre del alumno (o 'fin'): Julen\nNota: 6.5\nNombre del alumno (o 'fin'): fin\nAprobados: ['Lorea', 'Julen']\nSuspensos: ['Markel']\nNota media: 6.23", "f": null}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

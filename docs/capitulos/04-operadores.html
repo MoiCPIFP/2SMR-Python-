@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Operadores · Python de Cero a Experto</title>
+<meta name="description" content="Manual de Python para 2º SMR (módulo optativo) con ejemplos interactivos, depurador de VS Code y Tkinter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/manual.css">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icono.svg">
+<link rel="apple-touch-icon" href="../assets/img/icono.png">
+</head>
+<body>
+<header class="top">
+ <button class="menu" id="menu" aria-expanded="false" aria-controls="side">Índice</button>
+ <a href="../index.html"><img class="brand" src="../assets/img/cabecera.jpg" alt="Python de Cero a Experto" width="226" height="44"></a>
+ <span class="sp"></span>
+ <span class="status" id="status">Python se carga al ejecutar el primer ejemplo</span>
+</header>
+<div class="backdrop" id="backdrop"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="Capítulos del manual"><a class="home" href="../index.html">Portada e índice</a><span class="grp">Primeros pasos</span><a href="../capitulos/01-introduccion.html">1. Introducción y preparación del entorno</a><span class="grp">Fundamentos</span><a href="../capitulos/02-variables.html">2. Variables y tipos de datos</a><a href="../capitulos/03-cadenas.html">3. Cadenas de texto (strings)</a><a class="on" aria-current="page" href="../capitulos/04-operadores.html">4. Operadores</a><a href="../capitulos/05-condicionales.html">5. Condicionales: if, elif, else</a><a href="../capitulos/06-bucles.html">6. Bucles: while y for</a><a href="../capitulos/07-depurador.html">7. El depurador de VS Code</a><span class="grp">Estructuras de datos y funciones</span><a href="../capitulos/08-listas-tuplas.html">8. Listas y tuplas</a><a href="../capitulos/09-diccionarios.html">9. Diccionarios</a><a href="../capitulos/10-funciones.html">10. Funciones</a><a href="../capitulos/11-excepciones.html">11. Excepciones: try y except</a><span class="grp">Programación orientada a objetos</span><a href="../capitulos/12-clases-objetos.html">12. Clases y objetos</a><a href="../capitulos/13-herencia.html">13. Herencia</a><a href="../capitulos/14-modulos-paquetes.html">14. Módulos y paquetes</a><span class="grp">Interfaces gráficas</span><a href="../capitulos/15-tkinter.html">15. Interfaces gráficas con Tkinter</a><a href="../capitulos/16-proyectos-tkinter.html">16. Proyectos resueltos con Tkinter</a><span class="grp">Repaso</span><a href="../capitulos/17-chuleta.html">Chuleta final</a></nav>
+<main>
+<p class="crumb"><a href="../index.html">Manual de Python</a> › Capítulo 4</p>
+<h2 id="tema-4">4. Operadores</h2>
+<p>Los <strong>operadores</strong> son símbolos que hacen operaciones: cuentas, comparaciones o combinaciones lógicas.</p>
+<h3>Operadores aritméticos</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Significado</th>
+<th>Ejemplo</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>Suma</td>
+<td><code>7 + 2</code></td>
+<td><code>9</code></td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Resta</td>
+<td><code>7 - 2</code></td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Multiplicación</td>
+<td><code>7 * 2</code></td>
+<td><code>14</code></td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>División (siempre da decimal)</td>
+<td><code>7 / 2</code></td>
+<td><code>3.5</code></td>
+</tr>
+<tr>
+<td><code>//</code></td>
+<td>División entera</td>
+<td><code>7 // 2</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Resto de la división (módulo)</td>
+<td><code>7 % 2</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>**</code></td>
+<td>Potencia</td>
+<td><code>7 ** 2</code></td>
+<td><code>49</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Truco: <code>n % 2 == 0</code> es la forma de saber si un número es par.</p>
+<p>Abreviaturas: <code>x += 3</code> equivale a <code>x = x + 3</code>. También existen <code>-=</code>, <code>*=</code> y <code>/=</code>.</p>
+<h3>Operadores de comparación</h3>
+<p>Comparan dos valores y devuelven <code>True</code> o <code>False</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Significado</th>
+<th>Ejemplo</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>==</code></td>
+<td>Igual</td>
+<td><code>5 == 5</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>Distinto</td>
+<td><code>5 != 3</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>Mayor que</td>
+<td><code>5 &gt; 3</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>Menor que</td>
+<td><code>5 &lt; 3</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>Mayor o igual</td>
+<td><code>5 &gt;= 5</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>Menor o igual</td>
+<td><code>3 &lt;= 2</code></td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>No confundas <code>=</code> (guardar un valor) con <code>==</code> (comparar).</p>
+<h3>Operadores lógicos</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Da <code>True</code> cuando…</th>
+<th>Ejemplo</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>and</code></td>
+<td>las dos condiciones son ciertas</td>
+<td><code>5 &gt; 3 and 2 &gt; 1</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>or</code></td>
+<td>al menos una es cierta</td>
+<td><code>5 &gt; 3 or 2 &gt; 9</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>not</code></td>
+<td>la condición es falsa</td>
+<td><code>not 5 &gt; 3</code></td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Ejercicios resueltos</h3>
+<p><strong>Ejercicio 4.1.</strong> Pide dos números enteros y muestra la suma, la resta, la multiplicación y la división.</p>
+<div class="ex" data-n="27" data-kind="run"><div class="ex-head"><span>Ejercicio 4.1 · tu solución</span><span class="tag">Escribe y ejecuta</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejercicio 4.1 · tu solución"># Ejercicio 4.1: escribe aquí tu solución
+
+</textarea><label class="inp"><span>Entradas: lo que el usuario teclea en cada <code>input()</code>, una línea por cada una</span><textarea rows="3" spellcheck="false" placeholder="Escribe aquí las respuestas, una por línea">8
+2</textarea></label><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="sol">Ver solución</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><a class="dlb" href="../descargas/04-operadores/ejercicio_4_1.py" download>Descargar solución</a><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>Introduce el primer número: 8
+Introduce el segundo número: 2
+La suma es: 10
+La resta es: 6
+La multiplicación es: 16
+La división es: 4.0</code></pre></details></div>
+<p><strong>Ejercicio 4.2.</strong> Pide el radio de un círculo y calcula su área (usa 3.14159 como π).</p>
+<div class="ex" data-n="28" data-kind="run"><div class="ex-head"><span>Ejercicio 4.2 · tu solución</span><span class="tag">Escribe y ejecuta</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejercicio 4.2 · tu solución"># Ejercicio 4.2: escribe aquí tu solución
+
+</textarea><label class="inp"><span>Entradas: lo que el usuario teclea en cada <code>input()</code>, una línea por cada una</span><textarea rows="3" spellcheck="false" placeholder="Escribe aquí las respuestas, una por línea">3</textarea></label><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="sol">Ver solución</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><a class="dlb" href="../descargas/04-operadores/ejercicio_4_2.py" download>Descargar solución</a><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>Introduce el radio: 3
+El área es: 28.27431</code></pre></details></div>
+<p>Para redondear a 2 decimales: <code>round(area, 2)</code> da <code>28.27</code>.</p>
+<p><strong>Ejercicio 4.3.</strong> Pide un número y di si es par (muestra <code>True</code> o <code>False</code>).</p>
+<div class="ex" data-n="29" data-kind="run"><div class="ex-head"><span>Ejercicio 4.3 · tu solución</span><span class="tag">Escribe y ejecuta</span></div><textarea class="src" spellcheck="false" aria-label="Editor de código: Ejercicio 4.3 · tu solución"># Ejercicio 4.3: escribe aquí tu solución
+
+</textarea><label class="inp"><span>Entradas: lo que el usuario teclea en cada <code>input()</code>, una línea por cada una</span><textarea rows="3" spellcheck="false" placeholder="Escribe aquí las respuestas, una por línea">7</textarea></label><div class="bar"><button class="run" data-a="run">▶ Ejecutar</button><button class="stop" data-a="stop" hidden>■ Detener</button><button data-a="sol">Ver solución</button><button data-a="reset">Restablecer</button><button data-a="copy">Copiar</button><a class="dlb" href="../descargas/04-operadores/ejercicio_4_3.py" download>Descargar solución</a><span class="kbd">Ctrl+Intro ejecuta</span></div><div class="out"><div class="out-head">Resultado</div><pre class="screen" aria-live="polite"><span class="dim">Pulsa ▶ Ejecutar para ver aquí el resultado.</span></pre><div class="verdict" hidden></div></div><details class="expected"><summary>Resultado esperado</summary><pre class="console"><code>Número: 7
+¿Es par? False</code></pre></details></div>
+
+<section class="downloads"><h3>Descargar los programas de este capítulo</h3><p><a class="btn" href="../descargas/04-operadores.zip" download>Descargar todo (3 archivos, .zip)</a></p><ul><li><a href="../descargas/04-operadores/ejercicio_4_1.py" download>ejercicio_4_1.py</a> · Ejercicio 4.1 (solución)</li><li><a href="../descargas/04-operadores/ejercicio_4_2.py" download>ejercicio_4_2.py</a> · Ejercicio 4.2 (solución)</li><li><a href="../descargas/04-operadores/ejercicio_4_3.py" download>ejercicio_4_3.py</a> · Ejercicio 4.3 (solución)</li></ul></section>
+<nav class="pager"><a class="prev" href="03-cadenas.html"><small>← Anterior</small>3. Cadenas de texto (strings)</a><a class="next" href="05-condicionales.html"><small>Siguiente →</small>5. Condicionales: if, elif, else</a></nav>
+</main>
+</div>
+<script type="application/json" id="data">{"27": {"c": "a = int(input(\"Introduce el primer número: \"))\nb = int(input(\"Introduce el segundo número: \"))\n\nprint(\"La suma es:\", a + b)\nprint(\"La resta es:\", a - b)\nprint(\"La multiplicación es:\", a * b)\nprint(\"La división es:\", a / b)", "h": true, "e": "Introduce el primer número: 8\nIntroduce el segundo número: 2\nLa suma es: 10\nLa resta es: 6\nLa multiplicación es: 16\nLa división es: 4.0", "f": null}, "28": {"c": "PI = 3.14159\nradio = float(input(\"Introduce el radio: \"))\narea = PI * radio ** 2\nprint(\"El área es:\", area)", "h": true, "e": "Introduce el radio: 3\nEl área es: 28.27431", "f": null}, "29": {"c": "n = int(input(\"Número: \"))\nprint(\"¿Es par?\", n % 2 == 0)", "h": true, "e": "Número: 7\n¿Es par? False", "f": null}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="../assets/js/manual.js"></script>
+</body>
+</html>

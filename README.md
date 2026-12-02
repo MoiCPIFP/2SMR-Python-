@@ -1,65 +1,64 @@
-<p align="center"><img src="assets/img/logo-banner.png" alt="Python de Cero a Experto" width="560"></p>
+<p align="center"><img src="docs/assets/img/cabecera.jpg" alt="Python de Cero a Experto" width="520"></p>
 
-# Manual de Python · 2º SMR (módulo optativo)
+# Python de Cero a Experto · 2º SMR (módulo optativo)
 
-Manual de iniciación a Python con **ejemplos interactivos**, uso del **depurador de Visual Studio Code** e **interfaces gráficas con Tkinter**.
+Manual de Python con **ejemplos interactivos**, uso del **depurador de Visual Studio Code** e **interfaces gráficas con Tkinter**.
 
-Cada ejemplo de la web es un editor: se puede cambiar el código y pulsar **▶ Ejecutar** para ver el resultado debajo. Python se ejecuta dentro del navegador con [Pyodide](https://pyodide.org), sin instalar nada.
+🌐 **Web del manual:** (se activará al publicar con GitHub Pages)
 
-🌐 **Web:** se publica con GitHub Pages en `https://<usuario>.github.io/<repositorio>/`
+En la web cada ejemplo es un editor: se cambia el código y se pulsa **▶ Ejecutar** para ver el resultado, con Python funcionando dentro del navegador. En este repositorio están además todos los programas en archivos `.py`, separados por capítulos, para descargarlos y abrirlos en VS Code.
 
 ## Capítulos
 
-| Nº | Capítulo | Página | Código |
+| Nº | Capítulo | Teoría | Programas |
 | --- | --- | --- | --- |
-| 1 | Introducción y preparación del entorno (Python + VS Code) | [ver](capitulos/01-introduccion.html) | [código](codigo/01-introduccion) |
-| 2 | Variables y tipos de datos | [ver](capitulos/02-variables.html) | [código](codigo/02-variables) |
-| 3 | Cadenas de texto (strings) | [ver](capitulos/03-cadenas.html) | [código](codigo/03-cadenas) |
-| 4 | Operadores | [ver](capitulos/04-operadores.html) | [código](codigo/04-operadores) |
-| 5 | Condicionales: if, elif, else | [ver](capitulos/05-condicionales.html) | [código](codigo/05-condicionales) |
-| 6 | Bucles: while y for | [ver](capitulos/06-bucles.html) | [código](codigo/06-bucles) |
-| 7 | El depurador de VS Code | [ver](capitulos/07-depurador.html) | [código](codigo/07-depurador) |
-| 8 | Listas y tuplas | [ver](capitulos/08-listas-tuplas.html) | [código](codigo/08-listas-tuplas) |
-| 9 | Diccionarios | [ver](capitulos/09-diccionarios.html) | [código](codigo/09-diccionarios) |
-| 10 | Funciones | [ver](capitulos/10-funciones.html) | [código](codigo/10-funciones) |
-| 11 | Excepciones: try y except | [ver](capitulos/11-excepciones.html) | [código](codigo/11-excepciones) |
-| 12 | Clases y objetos | [ver](capitulos/12-clases-objetos.html) | [código](codigo/12-clases-objetos) |
-| 13 | Herencia | [ver](capitulos/13-herencia.html) | [código](codigo/13-herencia) |
-| 14 | Módulos y paquetes | [ver](capitulos/14-modulos-paquetes.html) | [código](codigo/14-modulos-paquetes) |
-| 15 | Interfaces gráficas con Tkinter | [ver](capitulos/15-tkinter.html) | [código](codigo/15-tkinter) |
-| 16 | Proyectos resueltos con Tkinter | [ver](capitulos/16-proyectos-tkinter.html) | [código](codigo/16-proyectos-tkinter) |
-| 17 | Chuleta final | [ver](capitulos/17-chuleta.html) | — |
+| 1 | Introducción y preparación del entorno | [web](docs/capitulos/01-introduccion.html) | [4 archivos](capitulos/01-introduccion) |
+| 2 | Variables y tipos de datos | [web](docs/capitulos/02-variables.html) | [7 archivos](capitulos/02-variables) |
+| 3 | Cadenas de texto (strings) | [web](docs/capitulos/03-cadenas.html) | [10 archivos](capitulos/03-cadenas) |
+| 4 | Operadores | [web](docs/capitulos/04-operadores.html) | [3 archivos](capitulos/04-operadores) |
+| 5 | Condicionales: if, elif, else | [web](docs/capitulos/05-condicionales.html) | [7 archivos](capitulos/05-condicionales) |
+| 6 | Bucles: while y for | [web](docs/capitulos/06-bucles.html) | [10 archivos](capitulos/06-bucles) |
+| 7 | El depurador de VS Code | [web](docs/capitulos/07-depurador.html) | [3 archivos](capitulos/07-depurador) |
+| 8 | Listas y tuplas | [web](docs/capitulos/08-listas-tuplas.html) | [6 archivos](capitulos/08-listas-tuplas) |
+| 9 | Diccionarios | [web](docs/capitulos/09-diccionarios.html) | [7 archivos](capitulos/09-diccionarios) |
+| 10 | Funciones | [web](docs/capitulos/10-funciones.html) | [8 archivos](capitulos/10-funciones) |
+| 11 | Excepciones: try y except | [web](docs/capitulos/11-excepciones.html) | [5 archivos](capitulos/11-excepciones) |
+| 12 | Clases y objetos | [web](docs/capitulos/12-clases-objetos.html) | [6 archivos](capitulos/12-clases-objetos) |
+| 13 | Herencia | [web](docs/capitulos/13-herencia.html) | [3 archivos](capitulos/13-herencia) |
+| 14 | Módulos y paquetes | [web](docs/capitulos/14-modulos-paquetes.html) | [6 archivos](capitulos/14-modulos-paquetes) |
+| 15 | Interfaces gráficas con Tkinter | [web](docs/capitulos/15-tkinter.html) | [13 archivos](capitulos/15-tkinter) |
+| 16 | Proyectos resueltos con Tkinter | [web](docs/capitulos/16-proyectos-tkinter.html) | [4 archivos](capitulos/16-proyectos-tkinter) |
+| — | Chuleta final | [web](docs/capitulos/17-chuleta.html) | — |
 
-## Estructura del repositorio
+## Estructura
 
 ```
-├── index.html              Portada e índice
-├── capitulos/              Una página HTML por capítulo
-├── codigo/                 Los programas de cada capítulo (.py), listos para VS Code
+├── capitulos/                 Programas de cada capítulo (.py) + README
+│   ├── 01-introduccion/
 │   ├── 06-bucles/
 │   │   ├── ejemplo_01.py
-│   │   └── ejercicio_6_4.py
+│   │   ├── ejercicio_6_4.py   (solución)
+│   │   └── README.md
 │   └── ...
-├── assets/
-│   ├── css/manual.css      Estilos
-│   ├── js/manual.js        Editor (CodeMirror) y ejecución de Python (Pyodide)
-│   └── img/                Portada y capturas de las ventanas Tkinter
-└── .nojekyll               Indica a GitHub Pages que sirva los archivos tal cual
+└── docs/                      La web (GitHub Pages publica esta carpeta)
+    ├── index.html             Portada e índice
+    ├── capitulos/             Una página por capítulo
+    ├── descargas/             Los .py y un .zip por capítulo, para descargar desde la web
+    └── assets/                Estilos, código del editor e imágenes
 ```
 
-## Usar el código en VS Code
+## Descargar los programas
 
-1. Descarga el repositorio (botón **Code → Download ZIP**) o clónalo con `git clone`.
-2. En VS Code: **Archivo → Abrir carpeta** y elige la carpeta `codigo`.
-3. Abre cualquier `.py` y pulsa ▶. Los ejemplos de Tkinter (capítulos 15 y 16) solo funcionan así, en el ordenador, porque abren ventanas de escritorio.
+- **Todo el curso:** botón verde **Code → Download ZIP** de esta página, o desde la web.
+- **Un capítulo:** al final de cada página de la web hay un botón «Descargar todo (.zip)».
+- **Un programa:** cada ejemplo de la web tiene su botón «Descargar .py».
 
-Los archivos `ejercicio_X_Y.py` contienen la **solución**. Intenta resolver el ejercicio en la web antes de mirarla.
+Para usarlos: en VS Code, **Archivo → Abrir carpeta**, elige la carpeta del capítulo, abre un `.py` y pulsa ▶. Los de Tkinter (capítulos 15 y 16) solo funcionan así, porque abren ventanas de escritorio. Los archivos `ejercicio_X_Y.py` son las soluciones.
 
-## Publicar en GitHub Pages
+## Publicar la web (GitHub Pages)
 
-En el repositorio: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, rama `main`, carpeta `/ (root)` y **Save**. En uno o dos minutos la web aparece en la dirección indicada arriba.
+**Settings → Pages → Build and deployment → Source: Deploy from a branch**, rama `main`, carpeta **`/docs`**, y **Save**.
 
 ## Créditos
 
-- Estilo inspirado en la sencillez del [tutorial de Python de W3Schools](https://www.w3schools.com/python/).
-- Editor: [CodeMirror 5](https://codemirror.net/5/). Python en el navegador: [Pyodide](https://pyodide.org).
+Editor: [CodeMirror 5](https://codemirror.net/5/) · Python en el navegador: [Pyodide](https://pyodide.org) · Estilo inspirado en la sencillez del [tutorial de Python de W3Schools](https://www.w3schools.com/python/).

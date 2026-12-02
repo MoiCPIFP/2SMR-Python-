@@ -1,0 +1,12 @@
+# 1. Introducción y preparación del entorno
+
+📖 Teoría y ejemplos interactivos: [1. Introducción y preparación del entorno](../../docs/capitulos/01-introduccion.html)
+
+| Archivo | Qué es |
+| --- | --- |
+| [`ejemplo_01.py`](ejemplo_01.py) | Ejemplo 1 |
+| [`ejemplo_02.py`](ejemplo_02.py) | Ejemplo 2 |
+| [`ejemplo_03.py`](ejemplo_03.py) | Ejemplo 3 |
+| [`ejemplo_04.py`](ejemplo_04.py) | Ejemplo 4 |
+
+Abre cualquier archivo en VS Code y pulsa ▶. Los `ejercicio_*.py` son las **soluciones**: intenta resolverlos antes.
