@@ -375,11 +375,20 @@ if (dlg && Object.keys(decks).length) {
   stage.addEventListener('pointerdown', e => { x0 = e.clientX; });
   stage.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); });
   document.addEventListener('fullscreenchange', () => requestAnimationFrame(() => fit(box)));
-  if (!document.fullscreenEnabled || !dlg.requestFullscreen) fsBtn.hidden = true;
+  /* un <dialog> modal no puede ir a pantalla completa: se pide para su contenido.
+     Si el navegador no lo permite (iPhone, página incrustada), se maximiza la ventana. */
+  const inner = dlg.querySelector('.pres-in');
+  const fsLabel = on => { const t = on ? 'Salir de pantalla completa' : 'Pantalla completa'; fsBtn.title = t; fsBtn.setAttribute('aria-label', t); fsBtn.setAttribute('aria-pressed', on); };
+  const maxi = on => { dlg.classList.toggle('max', on); fsLabel(on); requestAnimationFrame(() => fit(box)); };
+  document.addEventListener('fullscreenchange', () => fsLabel(!!document.fullscreenElement));
   fsBtn.addEventListener('click', () => {
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    else dlg.requestFullscreen().catch(() => { fsBtn.hidden = true; });
+    if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+    if (dlg.classList.contains('max')) { maxi(false); return; }
+    const req = inner.requestFullscreen || inner.webkitRequestFullscreen;
+    let p; try { p = req && document.fullscreenEnabled !== false ? req.call(inner) : null; } catch (_) { p = null; }
+    if (p && p.catch) p.catch(() => maxi(true)); else if (!p && !document.fullscreenElement) maxi(true);
   });
+  dlg.addEventListener('close', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); maxi(false); });
 }
 
 /* ---------- portada parallax ---------- */
