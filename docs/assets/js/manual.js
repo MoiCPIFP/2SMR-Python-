@@ -236,6 +236,50 @@ function fallbackCopy(ex){
   setTimeout(() => b.textContent = 'Copiar', 2500);
 }
 
+/* ---------- presentación del módulo ---------- */
+const presData = document.getElementById('pres-data'), dlg = document.getElementById('pres');
+if (presData && dlg) {
+  const S = JSON.parse(presData.textContent);
+  const img = dlg.querySelector('.pres-stage img'), cnt = dlg.querySelector('.pres-count');
+  const prev = dlg.querySelector('.pres-nav.prev'), next = dlg.querySelector('.pres-nav.next');
+  const strip = dlg.querySelector('.pres-thumbs'), fsBtn = dlg.querySelector('[data-fs]');
+  let cur = 0;
+  strip.innerHTML = S.map((s, k) => '<button type="button" data-k="' + k + '" aria-label="Ir a la diapositiva ' + (k + 1) + '"><img loading="lazy" alt="" src="' + s.src + '"></button>').join('');
+  const thumbs = [...strip.children];
+  function show(k){
+    cur = Math.max(0, Math.min(S.length - 1, k));
+    img.src = S[cur].src; img.alt = 'Diapositiva ' + (cur + 1) + ': ' + S[cur].alt;
+    cnt.textContent = (cur + 1) + ' / ' + S.length;
+    prev.disabled = cur === 0; next.disabled = cur === S.length - 1;
+    thumbs.forEach((t, j) => t.setAttribute('aria-current', j === cur));
+    thumbs[cur].scrollIntoView({block: 'nearest', inline: 'center'});
+    if (S[cur + 1]) { const p = new Image(); p.src = S[cur + 1].src; }
+  }
+  const open = () => { show(cur); try { dlg.showModal(); } catch (_) { dlg.setAttribute('open', ''); } next.focus(); };
+  const close = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); dlg.close ? dlg.close() : dlg.removeAttribute('open'); };
+  document.querySelectorAll('[data-pres-open]').forEach(b => b.addEventListener('click', open));
+  prev.addEventListener('click', () => show(cur - 1));
+  next.addEventListener('click', () => show(cur + 1));
+  strip.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.k); });
+  dlg.querySelector('[data-close]').addEventListener('click', close);
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  dlg.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(S.length - 1); }
+  });
+  let x0 = null;
+  const stage = dlg.querySelector('.pres-stage');
+  stage.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  stage.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); });
+  if (!document.fullscreenEnabled || !dlg.requestFullscreen) fsBtn.hidden = true;
+  fsBtn.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else dlg.requestFullscreen().catch(() => { fsBtn.hidden = true; });
+  });
+}
+
 /* ---------- navigation ---------- */
 const side = document.getElementById('side'), menu = document.getElementById('menu');
 const toggleNav = on => { document.body.classList.toggle('nav-open', on); menu.setAttribute('aria-expanded', on); };
