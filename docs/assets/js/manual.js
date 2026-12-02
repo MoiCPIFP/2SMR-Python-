@@ -236,28 +236,49 @@ function fallbackCopy(ex){
   setTimeout(() => b.textContent = 'Copiar', 2500);
 }
 
-/* ---------- presentación del módulo ---------- */
-const presData = document.getElementById('pres-data'), dlg = document.getElementById('pres');
-if (presData && dlg) {
-  const S = JSON.parse(presData.textContent);
-  const img = dlg.querySelector('.pres-stage img'), cnt = dlg.querySelector('.pres-count');
-  const prev = dlg.querySelector('.pres-nav.prev'), next = dlg.querySelector('.pres-nav.next');
+/* ---------- presentaciones (modal) ---------- */
+const decks = {};
+document.querySelectorAll('script.pres-deck').forEach(s => { try { decks[s.dataset.deck] = JSON.parse(s.textContent); } catch (_) {} });
+const fit = box => { const w = box.clientWidth; if (w) box.style.setProperty('--k', w / 1280); };
+const fitRO = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => fit(e.target))) : null;
+const watch = box => { fit(box); if (fitRO) fitRO.observe(box); };
+document.querySelectorAll('.sl-box').forEach(watch);
+const dlg = document.getElementById('pres');
+if (dlg && Object.keys(decks).length) {
+  const img = dlg.querySelector('.pres-stage img'), box = dlg.querySelector('.pres-box'), cnt = dlg.querySelector('.pres-count');
+  const ttl = dlg.querySelector('.pres-title'), prev = dlg.querySelector('.pres-nav.prev'), next = dlg.querySelector('.pres-nav.next');
   const strip = dlg.querySelector('.pres-thumbs'), fsBtn = dlg.querySelector('[data-fs]');
-  let cur = 0;
-  strip.innerHTML = S.map((s, k) => '<button type="button" data-k="' + k + '" aria-label="Ir a la diapositiva ' + (k + 1) + '"><img loading="lazy" alt="" src="' + s.src + '"></button>').join('');
-  const thumbs = [...strip.children];
-  function show(k){
-    cur = Math.max(0, Math.min(S.length - 1, k));
-    img.src = S[cur].src; img.alt = 'Diapositiva ' + (cur + 1) + ': ' + S[cur].alt;
-    cnt.textContent = (cur + 1) + ' / ' + S.length;
-    prev.disabled = cur === 0; next.disabled = cur === S.length - 1;
-    thumbs.forEach((t, j) => t.setAttribute('aria-current', j === cur));
-    thumbs[cur].scrollIntoView({block: 'nearest', inline: 'center'});
-    if (S[cur + 1]) { const p = new Image(); p.src = S[cur + 1].src; }
+  let deck = null, cur = 0, thumbs = [];
+  const list = () => deck.images || deck.slides;
+  function load(id){
+    deck = decks[id]; cur = 0; ttl.textContent = deck.title;
+    img.hidden = !deck.images; box.hidden = !!deck.images;
+    strip.innerHTML = list().map((s, k) => '<button type="button" data-k="' + k + '" aria-label="Ir a la diapositiva ' + (k + 1) + '">' +
+      (deck.images ? '<img loading="lazy" alt="" src="' + s.src + '">' : '<div class="sl-box" aria-hidden="true">' + s.html + '</div>') + '</button>').join('');
+    thumbs = [...strip.children];
+    strip.querySelectorAll('.sl-box').forEach(watch);
+    watch(box);
   }
-  const open = () => { show(cur); try { dlg.showModal(); } catch (_) { dlg.setAttribute('open', ''); } next.focus(); };
+  function show(k){
+    const L = list();
+    cur = Math.max(0, Math.min(L.length - 1, k));
+    const s = L[cur], label = 'Diapositiva ' + (cur + 1) + ': ' + s.alt;
+    if (deck.images) { img.src = s.src; img.alt = label; if (L[cur + 1]) { const p = new Image(); p.src = L[cur + 1].src; } }
+    else { box.innerHTML = s.html; box.setAttribute('aria-label', label); fit(box); }
+    cnt.textContent = (cur + 1) + ' / ' + L.length;
+    prev.disabled = cur === 0; next.disabled = cur === L.length - 1;
+    thumbs.forEach((t, j) => t.setAttribute('aria-current', j === cur));
+    if (thumbs[cur]) thumbs[cur].scrollIntoView({block: 'nearest', inline: 'center'});
+  }
+  const open = id => {
+    if (!decks[id]) return;
+    if (deck !== decks[id]) load(id);
+    try { dlg.showModal(); } catch (_) { dlg.setAttribute('open', ''); }
+    requestAnimationFrame(() => { fit(box); strip.querySelectorAll('.sl-box').forEach(fit); show(cur); });
+    next.focus();
+  };
   const close = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); dlg.close ? dlg.close() : dlg.removeAttribute('open'); };
-  document.querySelectorAll('[data-pres-open]').forEach(b => b.addEventListener('click', open));
+  document.addEventListener('click', e => { const o = e.target.closest('[data-pres-open]'); if (o) open(o.dataset.presOpen); });
   prev.addEventListener('click', () => show(cur - 1));
   next.addEventListener('click', () => show(cur + 1));
   strip.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.k); });
@@ -267,12 +288,13 @@ if (presData && dlg) {
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(cur + 1); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(cur - 1); }
     else if (e.key === 'Home') { e.preventDefault(); show(0); }
-    else if (e.key === 'End') { e.preventDefault(); show(S.length - 1); }
+    else if (e.key === 'End') { e.preventDefault(); show(list().length - 1); }
   });
   let x0 = null;
   const stage = dlg.querySelector('.pres-stage');
   stage.addEventListener('pointerdown', e => { x0 = e.clientX; });
   stage.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); });
+  document.addEventListener('fullscreenchange', () => requestAnimationFrame(() => fit(box)));
   if (!document.fullscreenEnabled || !dlg.requestFullscreen) fsBtn.hidden = true;
   fsBtn.addEventListener('click', () => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
