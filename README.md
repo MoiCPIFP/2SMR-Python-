@@ -61,6 +61,5 @@ En el repositorio: **Settings → Pages → Build and deployment → Source: Dep
 
 ## Créditos
 
-- Basado en *Aprende Python desde cero a experto*, de Jon Vadillo (Leanpub, 2020), y en los apuntes *Interfaces gráficas en Python con Tkinter*.
 - Estilo inspirado en la sencillez del [tutorial de Python de W3Schools](https://www.w3schools.com/python/).
 - Editor: [CodeMirror 5](https://codemirror.net/5/). Python en el navegador: [Pyodide](https://pyodide.org).
