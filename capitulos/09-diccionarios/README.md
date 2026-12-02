@@ -1,6 +1,6 @@
 # 9. Diccionarios
 
-📖 Teoría y ejemplos interactivos: [9. Diccionarios](../../docs/capitulos/09-diccionarios.html)
+📖 Teoría y ejemplos interactivos: [9. Diccionarios](https://moicpifp.github.io/2SMR-Python-/capitulos/09-diccionarios.html)
 
 | Archivo | Qué es |
 | --- | --- |

@@ -1,6 +1,6 @@
 # 14. Módulos y paquetes
 
-📖 Teoría y ejemplos interactivos: [14. Módulos y paquetes](../../docs/capitulos/14-modulos-paquetes.html)
+📖 Teoría y ejemplos interactivos: [14. Módulos y paquetes](https://moicpifp.github.io/2SMR-Python-/capitulos/14-modulos-paquetes.html)
 
 | Archivo | Qué es |
 | --- | --- |

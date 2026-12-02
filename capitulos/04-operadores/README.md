@@ -1,6 +1,6 @@
 # 4. Operadores
 
-📖 Teoría y ejemplos interactivos: [4. Operadores](../../docs/capitulos/04-operadores.html)
+📖 Teoría y ejemplos interactivos: [4. Operadores](https://moicpifp.github.io/2SMR-Python-/capitulos/04-operadores.html)
 
 | Archivo | Qué es |
 | --- | --- |

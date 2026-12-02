@@ -1,6 +1,6 @@
 # 11. Excepciones: try y except
 
-📖 Teoría y ejemplos interactivos: [11. Excepciones: try y except](../../docs/capitulos/11-excepciones.html)
+📖 Teoría y ejemplos interactivos: [11. Excepciones: try y except](https://moicpifp.github.io/2SMR-Python-/capitulos/11-excepciones.html)
 
 | Archivo | Qué es |
 | --- | --- |

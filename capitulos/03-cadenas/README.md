@@ -1,6 +1,6 @@
 # 3. Cadenas de texto (strings)
 
-📖 Teoría y ejemplos interactivos: [3. Cadenas de texto (strings)](../../docs/capitulos/03-cadenas.html)
+📖 Teoría y ejemplos interactivos: [3. Cadenas de texto (strings)](https://moicpifp.github.io/2SMR-Python-/capitulos/03-cadenas.html)
 
 | Archivo | Qué es |
 | --- | --- |

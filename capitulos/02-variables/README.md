@@ -1,6 +1,6 @@
 # 2. Variables y tipos de datos
 
-📖 Teoría y ejemplos interactivos: [2. Variables y tipos de datos](../../docs/capitulos/02-variables.html)
+📖 Teoría y ejemplos interactivos: [2. Variables y tipos de datos](https://moicpifp.github.io/2SMR-Python-/capitulos/02-variables.html)
 
 | Archivo | Qué es |
 | --- | --- |

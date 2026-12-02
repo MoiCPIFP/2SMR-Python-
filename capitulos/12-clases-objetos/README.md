@@ -1,6 +1,6 @@
 # 12. Clases y objetos
 
-📖 Teoría y ejemplos interactivos: [12. Clases y objetos](../../docs/capitulos/12-clases-objetos.html)
+📖 Teoría y ejemplos interactivos: [12. Clases y objetos](https://moicpifp.github.io/2SMR-Python-/capitulos/12-clases-objetos.html)
 
 | Archivo | Qué es |
 | --- | --- |

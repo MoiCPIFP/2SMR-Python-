@@ -1,6 +1,6 @@
 # 16. Proyectos resueltos con Tkinter
 
-📖 Teoría y ejemplos interactivos: [16. Proyectos resueltos con Tkinter](../../docs/capitulos/16-proyectos-tkinter.html)
+📖 Teoría y ejemplos interactivos: [16. Proyectos resueltos con Tkinter](https://moicpifp.github.io/2SMR-Python-/capitulos/16-proyectos-tkinter.html)
 
 | Archivo | Qué es |
 | --- | --- |

@@ -1,6 +1,6 @@
 # 10. Funciones
 
-📖 Teoría y ejemplos interactivos: [10. Funciones](../../docs/capitulos/10-funciones.html)
+📖 Teoría y ejemplos interactivos: [10. Funciones](https://moicpifp.github.io/2SMR-Python-/capitulos/10-funciones.html)
 
 | Archivo | Qué es |
 | --- | --- |

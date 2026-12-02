@@ -1,6 +1,6 @@
 # 15. Interfaces gráficas con Tkinter
 
-📖 Teoría y ejemplos interactivos: [15. Interfaces gráficas con Tkinter](../../docs/capitulos/15-tkinter.html)
+📖 Teoría y ejemplos interactivos: [15. Interfaces gráficas con Tkinter](https://moicpifp.github.io/2SMR-Python-/capitulos/15-tkinter.html)
 
 | Archivo | Qué es |
 | --- | --- |

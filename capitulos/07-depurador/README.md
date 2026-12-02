@@ -1,6 +1,6 @@
 # 7. El depurador de VS Code
 
-📖 Teoría y ejemplos interactivos: [7. El depurador de VS Code](../../docs/capitulos/07-depurador.html)
+📖 Teoría y ejemplos interactivos: [7. El depurador de VS Code](https://moicpifp.github.io/2SMR-Python-/capitulos/07-depurador.html)
 
 | Archivo | Qué es |
 | --- | --- |

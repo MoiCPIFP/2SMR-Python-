@@ -1,6 +1,6 @@
 # 5. Condicionales: if, elif, else
 
-📖 Teoría y ejemplos interactivos: [5. Condicionales: if, elif, else](../../docs/capitulos/05-condicionales.html)
+📖 Teoría y ejemplos interactivos: [5. Condicionales: if, elif, else](https://moicpifp.github.io/2SMR-Python-/capitulos/05-condicionales.html)
 
 | Archivo | Qué es |
 | --- | --- |

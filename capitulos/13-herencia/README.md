@@ -1,6 +1,6 @@
 # 13. Herencia
 
-📖 Teoría y ejemplos interactivos: [13. Herencia](../../docs/capitulos/13-herencia.html)
+📖 Teoría y ejemplos interactivos: [13. Herencia](https://moicpifp.github.io/2SMR-Python-/capitulos/13-herencia.html)
 
 | Archivo | Qué es |
 | --- | --- |

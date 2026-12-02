@@ -1,6 +1,6 @@
 # 6. Bucles: while y for
 
-📖 Teoría y ejemplos interactivos: [6. Bucles: while y for](../../docs/capitulos/06-bucles.html)
+📖 Teoría y ejemplos interactivos: [6. Bucles: while y for](https://moicpifp.github.io/2SMR-Python-/capitulos/06-bucles.html)
 
 | Archivo | Qué es |
 | --- | --- |

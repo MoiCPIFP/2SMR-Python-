@@ -1,6 +1,6 @@
 # 1. Introducción y preparación del entorno
 
-📖 Teoría y ejemplos interactivos: [1. Introducción y preparación del entorno](../../docs/capitulos/01-introduccion.html)
+📖 Teoría y ejemplos interactivos: [1. Introducción y preparación del entorno](https://moicpifp.github.io/2SMR-Python-/capitulos/01-introduccion.html)
 
 | Archivo | Qué es |
 | --- | --- |

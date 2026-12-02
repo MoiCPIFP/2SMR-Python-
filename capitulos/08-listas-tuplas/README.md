@@ -1,6 +1,6 @@
 # 8. Listas y tuplas
 
-📖 Teoría y ejemplos interactivos: [8. Listas y tuplas](../../docs/capitulos/08-listas-tuplas.html)
+📖 Teoría y ejemplos interactivos: [8. Listas y tuplas](https://moicpifp.github.io/2SMR-Python-/capitulos/08-listas-tuplas.html)
 
 | Archivo | Qué es |
 | --- | --- |
