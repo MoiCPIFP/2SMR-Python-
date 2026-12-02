@@ -302,6 +302,35 @@ if (dlg && Object.keys(decks).length) {
   });
 }
 
+/* ---------- portada parallax ---------- */
+const ph = document.querySelector('.phero');
+if (ph) {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ph.classList.add('ph-pre');
+  requestAnimationFrame(() => requestAnimationFrame(() => ph.classList.remove('ph-pre')));
+  if (!still) {
+    const layers = [...ph.querySelectorAll('[data-depth]')].map(el => ({el, d: +el.dataset.depth, tilt: !!el.dataset.tilt}));
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    const frame = () => {
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+      const W = ph.clientWidth, H = ph.clientHeight;
+      for (const L of layers) {
+        const x = -cx * L.d * W, y = -cy * L.d * H;
+        L.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)' +
+          (L.tilt ? ' rotateY(' + (cx * 7).toFixed(2) + 'deg) rotateX(' + (-cy * 6).toFixed(2) + 'deg)' : '');
+      }
+      raf = (Math.abs(tx - cx) > 0.0005 || Math.abs(ty - cy) > 0.0005) ? requestAnimationFrame(frame) : 0;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    ph.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = ph.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width - 0.5; ty = (e.clientY - r.top) / r.height - 0.5; kick();
+    });
+    ph.addEventListener('pointerleave', () => { tx = 0; ty = 0; kick(); });
+  }
+}
+
 /* ---------- navigation ---------- */
 const side = document.getElementById('side'), menu = document.getElementById('menu');
 const narrow = window.matchMedia('(max-width:960px)');
