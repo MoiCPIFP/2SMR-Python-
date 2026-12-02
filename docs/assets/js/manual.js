@@ -82,6 +82,16 @@ function renderProgress(){
     rows += '<div class="mp-row' + (d === n ? ' full' : '') + '"><a href="' + escH(c.h) + '">' + escH(c.t) + '</a><span>' + (d === n ? '✔ ' : '') + d + '/' + n + '</span>' +
       '<div class="bar-o"><div class="bar-i" style="width:' + pct + '%"></div></div></div>';
   }
+  if (tot) {
+    const pp = Math.round(ok * 100 / tot);
+    document.querySelectorAll('.side-prog').forEach(a => {
+      a.hidden = false; a.classList.toggle('full', ok === tot);
+      a.setAttribute('aria-label', 'Mi progreso: ' + pp + ' %, ' + ok + ' de ' + tot + ' ejercicios hechos');
+      a.innerHTML = '<span class="sp-t"><b>Mi progreso</b><span>' + pp + '%</span></span>' +
+        '<span class="bar-o"><span class="bar-i" style="width:' + pp + '%"></span></span>' +
+        '<span class="sp-s">' + ok + ' de ' + tot + ' ejercicios hechos</span>';
+    });
+  }
   const panel = document.getElementById('mi-progreso');
   if (panel && tot) {
     const pct = Math.round(ok * 100 / tot), last = Math.max(0, ...Object.values(done));
