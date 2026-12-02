@@ -304,8 +304,18 @@ if (dlg && Object.keys(decks).length) {
 
 /* ---------- navigation ---------- */
 const side = document.getElementById('side'), menu = document.getElementById('menu');
-const toggleNav = on => { document.body.classList.toggle('nav-open', on); menu.setAttribute('aria-expanded', on); };
-menu.addEventListener('click', () => toggleNav(!document.body.classList.contains('nav-open')));
+const narrow = window.matchMedia('(max-width:960px)');
+const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch (_) { v = null; } return v; };
+const label = open => { const t = open ? 'Ocultar el menú' : 'Mostrar el menú'; menu.setAttribute('aria-label', t); menu.title = t; menu.setAttribute('aria-expanded', open); };
+const sync = () => label(narrow.matches ? document.body.classList.contains('nav-open') : !document.body.classList.contains('side-hidden'));
+const toggleNav = on => { document.body.classList.toggle('nav-open', on); sync(); };
+if (store('menu-oculto') === '1') document.body.classList.add('side-hidden');
+sync();
+(narrow.addEventListener ? narrow.addEventListener('change', sync) : narrow.addListener(sync));
+menu.addEventListener('click', () => {
+  if (narrow.matches) toggleNav(!document.body.classList.contains('nav-open'));
+  else { const hide = !document.body.classList.contains('side-hidden'); document.body.classList.toggle('side-hidden', hide); store('menu-oculto', hide ? '1' : '0'); sync(); }
+});
 document.getElementById('backdrop').addEventListener('click', () => toggleNav(false));
 side.addEventListener('click', e => { if (e.target.closest('a')) toggleNav(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleNav(false); });

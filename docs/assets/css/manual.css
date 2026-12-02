@@ -367,7 +367,11 @@ a{color:var(--blue)}
 @media (max-width:420px){.brand{height:36px}}
 .top .sp{flex:1}
 .top .status{font-size:14px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.menu{display:none;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:8px;height:40px;padding:0 14px;font:inherit;font-size:15px}
+.menu{display:inline-flex;align-items:center;gap:8px;flex:none;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:10px;height:44px;padding:0 14px;font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.menu:hover{background:rgba(255,255,255,.12)}
+.layout,.side{transition:grid-template-columns .2s}
+@media (min-width:961px){body.side-hidden .layout{grid-template-columns:minmax(0,1fr)}body.side-hidden .side{display:none}body.side-hidden main{margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.layout,.side{transition:none}}
 .layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1240px;margin:0 auto}
 .side{position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;padding:20px 10px 40px 16px;border-right:1px solid var(--line)}
 .side a{display:block;padding:7px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35}
@@ -515,7 +519,6 @@ dialog.pres:fullscreen .pres-stage{max-height:calc(100vh - 170px)}
 .backdrop{display:none}
 @media (max-width:960px){
  .layout{grid-template-columns:minmax(0,1fr)}
- .menu{display:inline-block}
  .side{position:fixed;left:0;top:64px;bottom:0;width:min(86vw,320px);height:auto;background:var(--bg);z-index:30;transform:translateX(-102%);
   transition:transform .2s;border-right:1px solid var(--line);box-shadow:4px 0 20px rgba(0,0,0,.2)}
  body.nav-open .side{transform:none}
