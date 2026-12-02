@@ -369,8 +369,8 @@ a{color:var(--blue)}
 .top .status{font-size:14px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .menu{display:inline-flex;align-items:center;gap:8px;flex:none;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:10px;height:44px;padding:0 14px;font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
 .menu:hover{background:rgba(255,255,255,.12)}
-.subbar{position:sticky;top:64px;z-index:19;display:flex;align-items:center;gap:14px;height:52px;padding:0 max(3vw,14px);background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(15,30,51,.06)}
-.subbar .menu{color:var(--ink);border-color:var(--line);background:var(--bg)}
+.subbar{position:sticky;top:64px;z-index:19;display:flex;align-items:center;height:52px;padding:0 max(3vw,14px);background:transparent;pointer-events:none}
+.subbar .menu{pointer-events:auto;width:44px;padding:0;justify-content:center;color:var(--ink);border-color:var(--line);background:var(--bg);box-shadow:0 3px 10px rgba(15,30,51,.14)}
 .subbar .menu:hover{background:var(--soft);border-color:var(--blue)}
 .subbar-t{font-weight:600;font-size:15px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (min-width:961px){
