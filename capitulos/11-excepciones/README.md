@@ -9,5 +9,8 @@
 | [`ejercicio_11_1.py`](ejercicio_11_1.py) | Ejercicio 11.1 (solución) |
 | [`ejercicio_11_2.py`](ejercicio_11_2.py) | Ejercicio 11.2 (solución) |
 | [`ejercicio_11_3.py`](ejercicio_11_3.py) | Ejercicio 11.3 (solución) |
+| [`reto_11_1.py`](reto_11_1.py) | Reto 11.1 (enunciado para resolver) |
+| [`reto_11_2.py`](reto_11_2.py) | Reto 11.2 (enunciado para resolver) |
+| [`reto_11_3.py`](reto_11_3.py) | Reto 11.3 (enunciado para resolver) |
 
-Abre cualquier archivo en VS Code y pulsa ▶. Los `ejercicio_*.py` son las **soluciones**: intenta resolverlos antes.
+Abre cualquier archivo en VS Code y pulsa ▶. Los `ejercicio_*.py` son las **soluciones**: intenta resolverlos antes. Los `reto_*.py` son **enunciados sin solución**: para que cuenten en la nota hay que resolverlos en la web.

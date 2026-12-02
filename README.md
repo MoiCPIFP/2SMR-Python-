@@ -8,26 +8,28 @@ Manual de Python con **ejemplos interactivos**, uso del **depurador de Visual St
 
 En la web cada ejemplo es un editor: se cambia el código y se pulsa **▶ Ejecutar** para ver el resultado, con Python funcionando dentro del navegador. En este repositorio están además todos los programas en archivos `.py`, separados por capítulos, para descargarlos y abrirlos en VS Code.
 
+Al final de cada capítulo hay **retos con nota** que se corrigen solos en la web: prueban el programa con varias entradas, dan pistas cuando falla y ponen una nota ponderada (los intentos fallidos y ver la solución restan). La nota se guarda en el navegador del alumno, que puede copiar un informe desde «Mi progreso».
+
 ## Capítulos
 
 | Nº | Capítulo | Teoría | Programas |
 | --- | --- | --- | --- |
-| 1 | Introducción y preparación del entorno | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/01-introduccion.html) | [5 archivos](capitulos/01-introduccion) |
-| 2 | Variables y tipos de datos | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/02-variables.html) | [7 archivos](capitulos/02-variables) |
-| 3 | Cadenas de texto (strings) | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/03-cadenas.html) | [10 archivos](capitulos/03-cadenas) |
-| 4 | Operadores | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/04-operadores.html) | [3 archivos](capitulos/04-operadores) |
-| 5 | Condicionales: if, elif, else | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/05-condicionales.html) | [7 archivos](capitulos/05-condicionales) |
-| 6 | Bucles: while y for | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/06-bucles.html) | [10 archivos](capitulos/06-bucles) |
-| 7 | El depurador de VS Code | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/07-depurador.html) | [3 archivos](capitulos/07-depurador) |
-| 8 | Listas y tuplas | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/08-listas-tuplas.html) | [6 archivos](capitulos/08-listas-tuplas) |
-| 9 | Diccionarios | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/09-diccionarios.html) | [7 archivos](capitulos/09-diccionarios) |
-| 10 | Funciones | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/10-funciones.html) | [8 archivos](capitulos/10-funciones) |
-| 11 | Excepciones: try y except | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/11-excepciones.html) | [5 archivos](capitulos/11-excepciones) |
-| 12 | Clases y objetos | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/12-clases-objetos.html) | [6 archivos](capitulos/12-clases-objetos) |
-| 13 | Herencia | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/13-herencia.html) | [3 archivos](capitulos/13-herencia) |
-| 14 | Módulos y paquetes | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/14-modulos-paquetes.html) | [6 archivos](capitulos/14-modulos-paquetes) |
-| 15 | Interfaces gráficas con Tkinter | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/15-tkinter.html) | [13 archivos](capitulos/15-tkinter) |
-| 16 | Proyectos resueltos con Tkinter | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/16-proyectos-tkinter.html) | [4 archivos](capitulos/16-proyectos-tkinter) |
+| 1 | Introducción y preparación del entorno | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/01-introduccion.html) | [7 archivos](capitulos/01-introduccion) |
+| 2 | Variables y tipos de datos | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/02-variables.html) | [10 archivos](capitulos/02-variables) |
+| 3 | Cadenas de texto (strings) | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/03-cadenas.html) | [13 archivos](capitulos/03-cadenas) |
+| 4 | Operadores | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/04-operadores.html) | [6 archivos](capitulos/04-operadores) |
+| 5 | Condicionales: if, elif, else | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/05-condicionales.html) | [10 archivos](capitulos/05-condicionales) |
+| 6 | Bucles: while y for | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/06-bucles.html) | [13 archivos](capitulos/06-bucles) |
+| 7 | El depurador de VS Code | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/07-depurador.html) | [5 archivos](capitulos/07-depurador) |
+| 8 | Listas y tuplas | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/08-listas-tuplas.html) | [9 archivos](capitulos/08-listas-tuplas) |
+| 9 | Diccionarios | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/09-diccionarios.html) | [10 archivos](capitulos/09-diccionarios) |
+| 10 | Funciones | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/10-funciones.html) | [11 archivos](capitulos/10-funciones) |
+| 11 | Excepciones: try y except | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/11-excepciones.html) | [8 archivos](capitulos/11-excepciones) |
+| 12 | Clases y objetos | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/12-clases-objetos.html) | [9 archivos](capitulos/12-clases-objetos) |
+| 13 | Herencia | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/13-herencia.html) | [6 archivos](capitulos/13-herencia) |
+| 14 | Módulos y paquetes | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/14-modulos-paquetes.html) | [9 archivos](capitulos/14-modulos-paquetes) |
+| 15 | Interfaces gráficas con Tkinter | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/15-tkinter.html) | [15 archivos](capitulos/15-tkinter) |
+| 16 | Proyectos resueltos con Tkinter | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/16-proyectos-tkinter.html) | [6 archivos](capitulos/16-proyectos-tkinter) |
 | — | Chuleta final | [web](https://moicpifp.github.io/2SMR-Python-/capitulos/17-chuleta.html) | — |
 
 ## Estructura

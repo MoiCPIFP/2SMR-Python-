@@ -17,6 +17,8 @@
 | [`ejemplo_11.py`](ejemplo_11.py) | Ejemplo 11 |
 | [`ejercicio_15_1.py`](ejercicio_15_1.py) | Ejercicio 15.1 (solución) |
 | [`ejercicio_15_2.py`](ejercicio_15_2.py) | Ejercicio 15.2 (solución) |
+| [`reto_15_1.py`](reto_15_1.py) | Reto 15.1 (enunciado para resolver) |
+| [`reto_15_2.py`](reto_15_2.py) | Reto 15.2 (enunciado para resolver) |
 | [`logo.png`](logo.png) | Imagen que carga el ejemplo de `PhotoImage` |
 
 Estos programas abren ventanas con **Tkinter**: ejecútalos en VS Code (botón ▶), no funcionan en la web.

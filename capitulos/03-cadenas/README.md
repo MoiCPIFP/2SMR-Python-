@@ -14,5 +14,8 @@
 | [`ejercicio_3_1.py`](ejercicio_3_1.py) | Ejercicio 3.1 (solución) |
 | [`ejercicio_3_2.py`](ejercicio_3_2.py) | Ejercicio 3.2 (solución) |
 | [`ejercicio_3_3.py`](ejercicio_3_3.py) | Ejercicio 3.3 (solución) |
+| [`reto_3_1.py`](reto_3_1.py) | Reto 3.1 (enunciado para resolver) |
+| [`reto_3_2.py`](reto_3_2.py) | Reto 3.2 (enunciado para resolver) |
+| [`reto_3_3.py`](reto_3_3.py) | Reto 3.3 (enunciado para resolver) |
 
-Abre cualquier archivo en VS Code y pulsa ▶. Los `ejercicio_*.py` son las **soluciones**: intenta resolverlos antes.
+Abre cualquier archivo en VS Code y pulsa ▶. Los `ejercicio_*.py` son las **soluciones**: intenta resolverlos antes. Los `reto_*.py` son **enunciados sin solución**: para que cuenten en la nota hay que resolverlos en la web.

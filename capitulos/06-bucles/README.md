@@ -14,5 +14,8 @@
 | [`ejercicio_6_4.py`](ejercicio_6_4.py) | Ejercicio 6.4 (solución) |
 | [`ejercicio_6_5.py`](ejercicio_6_5.py) | Ejercicio 6.5 (solución) |
 | [`ejercicio_6_6.py`](ejercicio_6_6.py) | Ejercicio 6.6 (solución) |
+| [`reto_6_1.py`](reto_6_1.py) | Reto 6.1 (enunciado para resolver) |
+| [`reto_6_2.py`](reto_6_2.py) | Reto 6.2 (enunciado para resolver) |
+| [`reto_6_3.py`](reto_6_3.py) | Reto 6.3 (enunciado para resolver) |
 
-Abre cualquier archivo en VS Code y pulsa ▶. Los `ejercicio_*.py` son las **soluciones**: intenta resolverlos antes.
+Abre cualquier archivo en VS Code y pulsa ▶. Los `ejercicio_*.py` son las **soluciones**: intenta resolverlos antes. Los `reto_*.py` son **enunciados sin solución**: para que cuenten en la nota hay que resolverlos en la web.
