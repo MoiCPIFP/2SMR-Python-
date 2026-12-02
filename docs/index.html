@@ -11,12 +11,14 @@
 <link rel="stylesheet" href="assets/css/manual.css">
 <link rel="icon" type="image/svg+xml" href="assets/img/icono.svg">
 <link rel="apple-touch-icon" href="assets/img/icono.png">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem("acceso-g.educaand.es"));if(s&&s.exp>Date.now())return;}catch(e){}document.documentElement.classList.add("locked");})();</script>
 </head>
 <body>
 <header class="top">
  <a href="index.html"><img class="brand" src="assets/img/cabecera.jpg" alt="Python de Cero a Experto" width="226" height="44"></a>
  <span class="sp"></span>
  <span class="status" id="status">Python se carga al ejecutar el primer ejemplo</span>
+ <button class="salir" id="salir" type="button" hidden>Salir</button>
 </header>
 <div class="subbar"><button class="menu" id="menu" type="button" aria-expanded="true" aria-controls="side" aria-label="Ocultar el menú" title="Ocultar el menú"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
 <section class="phero" aria-label="Portada: Manual de Python. De cero a experto. Módulo optativo">
@@ -29,7 +31,7 @@
   <div class="ph-title">Python <img class="ph-logo-b" src="assets/img/python-logo.png" alt="" width="120" height="122"></div>
   <div class="ph-sub">De cero a experto</div>
   <span class="ph-rule"></span>
-  <div class="ph-mod">Módulo optativo</div>
+  <div class="ph-mod">Módulo optativo</div><div class="ph-gate" role="region" aria-label="Acceso al manual"><p class="ph-gate-t">Contenido reservado al alumnado y profesorado con cuenta <b>@g.educaand.es</b>. Inicia sesión para entrar.</p><div class="ph-gate-btn"></div><p class="ph-gate-msg" hidden></p></div>
  </div>
  <div class="ph-visual" aria-hidden="true">
   <div class="ph-layer ph-editor" data-depth="0.05" data-tilt="1">
@@ -86,6 +88,8 @@
 <script type="application/json" id="data">{}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="assets/js/acceso-config.js"></script>
+<script src="assets/js/acceso.js"></script>
 <script src="assets/js/manual.js"></script>
 </body>
 </html>

@@ -314,7 +314,9 @@ if (ph) {
     const frame = () => {
       cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
       const W = ph.clientWidth, H = ph.clientHeight;
+      const locked = document.documentElement.classList.contains('locked');
       for (const L of layers) {
+        if (locked && L.el.classList.contains('ph-text')) { L.el.style.transform = ''; continue; }
         const x = -cx * L.d * W, y = -cy * L.d * H;
         L.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)' +
           (L.tilt ? ' rotateY(' + (cx * 7).toFixed(2) + 'deg) rotateX(' + (-cy * 6).toFixed(2) + 'deg)' : '');

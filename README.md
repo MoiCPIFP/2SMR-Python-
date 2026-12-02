@@ -55,6 +55,17 @@ En la web cada ejemplo es un editor: se cambia el código y se pulsa **▶ Ejecu
 
 Para usarlos: en VS Code, **Archivo → Abrir carpeta**, elige la carpeta del capítulo, abre un `.py` y pulsa ▶. Los de Tkinter (capítulos 15 y 16) solo funcionan así, porque abren ventanas de escritorio. Los archivos `ejercicio_X_Y.py` son las soluciones.
 
+## Acceso solo con cuentas @g.educaand.es
+
+La web pide **iniciar sesión con Google** y solo deja pasar cuentas `@g.educaand.es`; sin sesión se ve únicamente la portada. Para activarlo hay que crear un «ID de cliente» de Google (una vez):
+
+1. Entra en [Google Cloud Console](https://console.cloud.google.com/) y crea un proyecto (por ejemplo «Manual Python SMR»).
+2. **APIs y servicios → Pantalla de consentimiento de OAuth**: tipo *Externo*, nombre de la app y correo de soporte. Publica la app (estado *En producción*). Solo usa datos básicos (nombre y correo), así que no necesita verificación.
+3. **APIs y servicios → Credenciales → Crear credenciales → ID de cliente de OAuth**, tipo **Aplicación web**. En **Orígenes de JavaScript autorizados** añade `https://moicpifp.github.io`.
+4. Copia el ID de cliente (termina en `.apps.googleusercontent.com`) y pégalo en [`docs/assets/js/acceso-config.js`](docs/assets/js/acceso-config.js), en `clientId`.
+
+> **Importante:** es una puerta en el navegador, no una protección real. El repositorio es público (GitHub Pages gratis lo exige), así que el código y los textos se pueden ver en GitHub o en el código fuente de la página. Si el administrador de `g.educaand.es` bloquea apps de terceros, tendrá que autorizar este ID de cliente.
+
 ## Publicar la web (GitHub Pages)
 
 **Settings → Pages → Build and deployment → Source: Deploy from a branch**, rama `main`, carpeta **`/docs`**, y **Save**.

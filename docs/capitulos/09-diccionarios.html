@@ -11,15 +11,45 @@
 <link rel="stylesheet" href="../assets/css/manual.css">
 <link rel="icon" type="image/svg+xml" href="../assets/img/icono.svg">
 <link rel="apple-touch-icon" href="../assets/img/icono.png">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem("acceso-g.educaand.es"));if(s&&s.exp>Date.now())return;}catch(e){}document.documentElement.classList.add("locked");})();</script>
 </head>
 <body>
 <header class="top">
  <a href="../index.html"><img class="brand" src="../assets/img/cabecera.jpg" alt="Python de Cero a Experto" width="226" height="44"></a>
  <span class="sp"></span>
  <span class="status" id="status">Python se carga al ejecutar el primer ejemplo</span>
+ <button class="salir" id="salir" type="button" hidden>Salir</button>
 </header>
 <div class="subbar"><button class="menu" id="menu" type="button" aria-expanded="true" aria-controls="side" aria-label="Ocultar el menú" title="Ocultar el menú"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
-
+<section class="phero ph-gate-only" aria-label="Portada: Manual de Python. De cero a experto. Módulo optativo">
+<div class="ph-layer ph-bg" data-depth="0.012" aria-hidden="true"><span class="ph-band b1"></span><span class="ph-band b2"></span><span class="ph-band b3"></span><span class="ph-glow"></span></div>
+<div class="ph-layer ph-deco" data-depth="0.035" aria-hidden="true"><span style="left:6%;top:72%">{ }</span><span style="left:41%;top:12%">def</span><span style="left:47%;top:82%">[ ]</span><span style="left:88%;top:10%">#</span><span style="left:93%;top:78%">( )</span><span style="left:30%;top:90%">import</span></div>
+<div class="ph-inner">
+ <div class="ph-layer ph-text" data-depth="0.022">
+  <img class="ph-logo-s" src="../assets/img/python-logo.png" alt="" width="92" height="94">
+  <div class="ph-kicker">Manual de</div>
+  <div class="ph-title">Python <img class="ph-logo-b" src="../assets/img/python-logo.png" alt="" width="120" height="122"></div>
+  <div class="ph-sub">De cero a experto</div>
+  <span class="ph-rule"></span>
+  <div class="ph-mod">Módulo optativo</div><div class="ph-gate" role="region" aria-label="Acceso al manual"><p class="ph-gate-t">Contenido reservado al alumnado y profesorado con cuenta <b>@g.educaand.es</b>. Inicia sesión para entrar.</p><div class="ph-gate-btn"></div><p class="ph-gate-msg" hidden></p></div>
+ </div>
+ <div class="ph-visual" aria-hidden="true">
+  <div class="ph-layer ph-editor" data-depth="0.05" data-tilt="1">
+   <div class="ph-ed-top"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>hola.py</span></div>
+   <pre class="ph-code"><b>1</b><em class="k">def</em> <em class="f">saludar</em>(nombre):
+<b>2</b>    <em class="r">return</em> <em class="s">f"¡Hola, {nombre}!"</em>
+<b>3</b>
+<b>4</b><em class="r">for</em> <em class="v">alumno</em> <em class="r">in</em> [<em class="s">"Ane"</em>, <em class="s">"Jon"</em>]:
+<b>5</b>    <em class="f">print</em>(saludar(alumno))</pre>
+   <div class="ph-term"><span>&gt; ¡Hola, Ane!</span><span>&gt; ¡Hola, Jon!</span></div>
+  </div>
+  <div class="ph-layer ph-tk" data-depth="0.09" data-tilt="1">
+   <div class="ph-tk-top">Mi primera App</div>
+   <div class="ph-tk-body"><div>¡Hola, Ane!</div><div class="ph-tk-row"><span class="ph-tk-in">Ane</span><span class="ph-tk-btn">Saludar</span></div></div>
+  </div>
+ </div>
+</div>
+</section>
 <div class="backdrop" id="backdrop"></div>
 <div class="layout">
 <nav class="side" id="side" aria-label="Capítulos del manual"><a class="home" href="../index.html">Portada e índice</a><span class="grp">Primeros pasos</span><a href="../capitulos/01-introduccion.html">1. Introducción y preparación del entorno</a><span class="grp">Fundamentos</span><a href="../capitulos/02-variables.html">2. Variables y tipos de datos</a><a href="../capitulos/03-cadenas.html">3. Cadenas de texto (strings)</a><a href="../capitulos/04-operadores.html">4. Operadores</a><a href="../capitulos/05-condicionales.html">5. Condicionales: if, elif, else</a><a href="../capitulos/06-bucles.html">6. Bucles: while y for</a><a href="../capitulos/07-depurador.html">7. El depurador de VS Code</a><span class="grp">Estructuras de datos y funciones</span><a href="../capitulos/08-listas-tuplas.html">8. Listas y tuplas</a><a class="on" aria-current="page" href="../capitulos/09-diccionarios.html">9. Diccionarios</a><a href="../capitulos/10-funciones.html">10. Funciones</a><a href="../capitulos/11-excepciones.html">11. Excepciones: try y except</a><span class="grp">Programación orientada a objetos</span><a href="../capitulos/12-clases-objetos.html">12. Clases y objetos</a><a href="../capitulos/13-herencia.html">13. Herencia</a><a href="../capitulos/14-modulos-paquetes.html">14. Módulos y paquetes</a><span class="grp">Interfaces gráficas</span><a href="../capitulos/15-tkinter.html">15. Interfaces gráficas con Tkinter</a><a href="../capitulos/16-proyectos-tkinter.html">16. Proyectos resueltos con Tkinter</a><span class="grp">Repaso</span><a href="../capitulos/17-chuleta.html">Chuleta final</a></nav>
@@ -141,6 +171,8 @@ Nota media: 6.23</code></pre></details></div>
 <script type="application/json" id="data">{"57": {"c": "estudiante = {\n    \"nombre\": \"Iñaki\",\n    \"edad\": 15,\n    \"nota_media\": 7.25,\n    \"repetidor\": False\n}\n\nprint(estudiante[\"nombre\"])        # Iñaki\nprint(estudiante.get(\"edad\"))      # 15", "h": false, "e": null, "f": null}, "58": {"c": "estudiante = {\"nombre\": \"Iñaki\", \"edad\": 15, \"nota_media\": 7.25, \"repetidor\": False}\n\nestudiante[\"edad\"] = 16          # cambia un valor existente\nestudiante[\"suspensos\"] = 1      # añade una pareja nueva\ndel estudiante[\"repetidor\"]      # borra una pareja\nprint(estudiante)", "h": false, "e": "{'nombre': 'Iñaki', 'edad': 16, 'nota_media': 7.25, 'suspensos': 1}", "f": null}, "59": {"c": "edades = {\"Ane\": 22, \"Jokin\": 27, \"Aitor\": 15}\n\nfor nombre in edades:                  # recorre las claves\n    print(nombre)\n\nfor nombre, edad in edades.items():    # claves y valores a la vez\n    print(f\"{nombre} tiene {edad} años\")", "h": false, "e": "Ane\nJokin\nAitor\nAne tiene 22 años\nJokin tiene 27 años\nAitor tiene 15 años", "f": null}, "60": {"c": "numeros = [12, 23, 5, 12, 92, 5, 12, 5, 29, 92, 64, 23]\nveces = {}\n\nfor n in numeros:\n    if n in veces:\n        veces[n] += 1\n    else:\n        veces[n] = 1\n\nprint(veces)", "h": true, "e": "{12: 3, 23: 2, 5: 3, 92: 2, 29: 1, 64: 1}", "f": null}, "61": {"c": "notas = {'Mikel': 3, 'Ane': 8, 'Amaia': 12, 'Unai': 5, 'Jon': 8, 'Ainhoa': 7, 'Maite': 5}\nvalores = []\n\nfor v in notas.values():\n    if v not in valores:\n        valores.append(v)\n\nprint(valores)", "h": true, "e": "[3, 8, 12, 5, 7]", "f": null}, "62": {"c": "usuarios = {\n    \"iperurena\": {\"nombre\": \"Iñaki\", \"apellido\": \"Perurena\", \"password\": \"123123\"},\n    \"fmuguruza\": {\"nombre\": \"Fermín\", \"apellido\": \"Muguruza\", \"password\": \"654321\"},\n    \"aolaizola\": {\"nombre\": \"Aimar\", \"apellido\": \"Olaizola\", \"password\": \"123456\"}\n}\n\nintentos = 3\nwhile intentos > 0:\n    usuario = input(\"Usuario: \")\n    clave = input(\"Contraseña: \")\n    if usuario in usuarios and usuarios[usuario][\"password\"] == clave:\n        datos = usuarios[usuario]\n        print(f\"Bienvenido, {datos['nombre']} {datos['apellido']}\")\n        break\n    intentos -= 1\n    print(f\"Datos incorrectos. Te quedan {intentos} intentos.\")\nelse:\n    print(\"Has agotado todos tus intentos.\")", "h": true, "e": null, "f": null}, "63": {"c": "estudiantes = {}\n\nfor i in range(1, 11):\n    nombre = input(\"Nombre del alumno (o 'fin'): \")\n    if nombre == \"fin\":\n        break\n    nota = float(input(\"Nota: \"))\n    estudiantes[str(i)] = {\"nombre\": nombre, \"nota\": nota}\n\naprobados = []\nsuspensos = []\nsuma = 0\nfor datos in estudiantes.values():\n    suma += datos[\"nota\"]\n    if datos[\"nota\"] >= 5:\n        aprobados.append(datos[\"nombre\"])\n    else:\n        suspensos.append(datos[\"nombre\"])\n\nprint(\"Aprobados:\", aprobados)\nprint(\"Suspensos:\", suspensos)\nif len(estudiantes) > 0:\n    print(\"Nota media:\", round(suma / len(estudiantes), 2))", "h": true, "e": "Nombre del alumno (o 'fin'): Lorea\nNota: 8\nNombre del alumno (o 'fin'): Markel\nNota: 4.2\nNombre del alumno (o 'fin'): Julen\nNota: 6.5\nNombre del alumno (o 'fin'): fin\nAprobados: ['Lorea', 'Julen']\nSuspensos: ['Markel']\nNota media: 6.23", "f": null}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="../assets/js/acceso-config.js"></script>
+<script src="../assets/js/acceso.js"></script>
 <script src="../assets/js/manual.js"></script>
 </body>
 </html>

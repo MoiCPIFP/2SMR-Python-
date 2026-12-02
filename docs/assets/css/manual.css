@@ -593,6 +593,17 @@ dialog.pres:fullscreen .pres-stage{max-height:calc(100vh - 170px)}
 .dl{font-size:15px;color:var(--mute)}
 main h2:first-of-type{border-top:0;margin-top:8px;padding-top:0}
 .top a{color:inherit;text-decoration:none}
+.ph-gate,.salir{display:none}
+html:not(.locked) .salir:not([hidden]){display:inline-flex;align-items:center;height:36px;padding:0 14px;margin-left:12px;border-radius:9px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:600 14px "Source Sans 3",sans-serif;cursor:pointer}
+.salir:hover{background:rgba(255,255,255,.12)}
+html.locked body{overflow:hidden}
+html.locked .top,html.locked .subbar,html.locked .layout,html.locked .backdrop{display:none!important}
+html.locked .phero{position:fixed;inset:0;z-index:100;margin:0;min-height:100vh;min-height:100dvh;overflow-y:auto}
+html:not(.locked) .phero.ph-gate-only{display:none}
+html.locked .ph-gate{display:block;margin-top:clamp(20px,2.6vw,34px);padding:18px 20px;max-width:470px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(4px)}
+.ph-gate-t{margin:0 0 14px;font-size:16px;line-height:1.45;color:#dbe6f3}
+.ph-gate-btn{min-height:44px}
+.ph-gate-msg{margin:12px 0 0;font-size:15px;line-height:1.4;color:#ffd43b}.ph-gate-msg.bad{color:#ffb4a8}
 .bar a.dlb{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Source Sans 3",sans-serif;text-decoration:none}
 .bar a.dlb:hover{border-color:var(--blue)}
 .downloads{border:1px solid var(--line);border-radius:12px;padding:6px 18px 14px;margin:40px 0 0;background:var(--soft)}
