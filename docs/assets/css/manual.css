@@ -618,8 +618,17 @@ dialog.pres.max .pres-in{height:100%;display:flex;flex-direction:column;justify-
 .retos{margin:44px 0 10px}
 .retos>h3{font-size:25px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
 .retos>h3::before{content:"";width:12px;height:26px;border-radius:4px;background:var(--yel)}
-.retos-intro{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:2px 18px;margin:12px 0 18px;font-size:15.5px}
+.retos-intro{background:var(--soft);border:1px solid var(--line);border-radius:12px;margin:12px 0 18px;font-size:15.5px;overflow:hidden}
+.retos-intro>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 18px;font-weight:700;font-size:16px;color:var(--blue-d)}
+.retos-intro>summary::-webkit-details-marker{display:none}
+.retos-intro>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+.retos-intro[open]>summary::after{transform:rotate(225deg) translateY(-1px)}
+.retos-intro>summary:hover{background:light-dark(#e9eef5,#1d2633)}
+.retos-intro>summary:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.ri-body{padding:0 18px 4px;border-top:1px solid var(--line)}
 .retos-intro p{margin:10px 0}
+@media (prefers-reduced-motion:no-preference){.retos-intro[open] .ri-body{animation:riIn .25s ease}}
+@keyframes riIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .retos>.note{border:0;padding:0 2px 8px}
 .reto-nota{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--bg)}
 .reto-nota:empty{display:none}
